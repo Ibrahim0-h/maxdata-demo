@@ -13,58 +13,30 @@ import { qs, qsa } from './dom';
  */
 
 const STORAGE_KEY = 'maxdata.theme';
-const DEFAULT_PREFERENCE = 'blue';
+const DEFAULT_PREFERENCE = 'light';
 
 /** Themes in menu order. `bg` is also used for the mobile browser chrome. */
 export const THEMES = [
   {
-    id: 'blue',
-    name: 'MaxData Blue',
-    note: 'Marine surfaces, electric blue',
-    bg: '#040b1c',
-    swatch: ['#040b1c', '#38b6ff', '#7a92b8'],
+    id: 'light',
+    name: 'Paper',
+    note: 'Ink on white, for long sessions',
+    bg: '#e3e6e9',
+    swatch: ['#ffffff', '#1b222b', '#ffe14d'],
   },
   {
-    id: 'graphite',
-    name: 'Graphite & Amber',
-    note: 'Industrial control panel',
-    bg: '#0b0d10',
-    swatch: ['#14171c', '#f5a524', '#808b99'],
+    id: 'dark',
+    name: 'Graphite',
+    note: 'Chalk on graphite, for dim rooms',
+    bg: '#1d2024',
+    swatch: ['#262a2f', '#eef0f2', '#ffe14d'],
   },
   {
-    id: 'carbon',
-    name: 'Carbon Dark',
-    note: 'IBM Carbon grey, Maximo-native',
-    bg: '#0d0d0d',
-    swatch: ['#161616', '#4589ff', '#8d8d8d'],
-  },
-  {
-    id: 'teal',
-    name: 'Control Room Teal',
-    note: 'Operations-room green',
-    bg: '#04120f',
-    swatch: ['#071a16', '#34d399', '#77a396'],
-  },
-  {
-    id: 'violet',
-    name: 'Violet Ink',
-    note: 'Indigo, analytics feel',
-    bg: '#08061a',
-    swatch: ['#0e0b26', '#a78bfa', '#8d80b8'],
-  },
-  {
-    id: 'daylight',
-    name: 'Daylight',
-    note: 'Light theme for bright rooms',
-    bg: '#eef2f7',
-    swatch: ['#ffffff', '#0d5cb8', '#46586f'],
-  },
-  {
-    id: 'contrast',
-    name: 'High Contrast',
-    note: 'Black and yellow, no glow',
-    bg: '#000000',
-    swatch: ['#000000', '#ffd400', '#ffffff'],
+    id: 'maximo',
+    name: 'Maximo',
+    note: 'Carbon grey and blue, square',
+    bg: '#161616',
+    swatch: ['#f4f4f4', '#161616', '#0f62fe'],
   },
 ];
 
@@ -73,7 +45,7 @@ const AUTO = {
   id: 'auto',
   name: 'Auto',
   note: 'Match system setting',
-  swatch: ['#040b1c', '#eef2f7', '#38b6ff'],
+  swatch: ['#ffffff', '#262a2f', '#ffe14d'],
 };
 
 const OPTIONS = [...THEMES, AUTO];
@@ -106,7 +78,7 @@ export function getThemePreference() {
 /** Resolve `auto` against the OS preference. */
 export function resolveTheme(preference = getThemePreference()) {
   if (preference !== 'auto') return preference;
-  return lightQuery && lightQuery.matches ? 'daylight' : 'blue';
+  return lightQuery && lightQuery.matches ? 'light' : 'dark';
 }
 
 /** Apply a preference (not persisted) and return the concrete theme id. */

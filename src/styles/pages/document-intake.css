@@ -1,67 +1,102 @@
 @import "../main.css";
 
 /* ==========================================================================
-   Document Intake
-   Page-specific work on top of the shared workbench shell.
+   Document Intake: page details on top of the workbench shell
    ========================================================================== */
 
-/* Let the document queue take the remaining height of the workspace */
+/* the documents area takes the rest of the workspace height */
 .wk-intake .wk-files {
   flex: 1;
-  min-height: 260px;
+  min-height: 280px;
 }
 .wk-intake .in-panel {
   flex: 1;
   min-height: 0;
 }
 
-/* File queue */
-.wk-intake .md-table td:nth-child(1) {
-  max-width: 260px;
+/* File queue: the name column takes the slack and cuts long names */
+.wk-intake #queue td:first-child {
+  width: 100%;
+  max-width: 0;
   overflow: hidden;
+  font-weight: 500;
+  text-align: left;
   text-overflow: ellipsis;
+  unicode-bidi: plaintext;
 }
-.wk-intake .md-table .c-act .md-btn {
-  width: 22px;
-  height: 22px;
+.wk-intake #queue td.md-state {
+  max-width: none;
+  font-weight: 400;
+  unicode-bidi: normal;
 }
 
-/* Extraction result: one count per field of the run's result */
+/* child folder rows: the name is a button that opens the folder */
+.wk-intake #queue [data-open-folder] .md-btn {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: -4px -6px;
+  padding: 4px 6px;
+  overflow: hidden;
+  font-weight: 600;
+  font-size: inherit;
+  line-height: 20px;
+  text-align: left;
+  text-overflow: ellipsis;
+  unicode-bidi: plaintext;
+}
+.wk-intake #queue [data-open-folder] .md-ic {
+  width: 17px;
+  height: 17px;
+  margin-right: 8px;
+  vertical-align: -3px;
+  color: var(--ink-2);
+}
+.wk-intake #queue [data-open-folder] td {
+  color: var(--ink-2);
+}
+
+/* Extraction result: one count per field of the run */
 .wk-intake .in-result {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 28px;
-  padding: 10px 12px;
-  border: 1px solid var(--line-100);
-  border-radius: var(--radius-sm);
-  background: var(--bg-800);
+  gap: 8px 32px;
+  padding: 12px 16px;
+  border: 1px solid var(--rule-2);
+  border-left: 4px solid var(--signal-ok);
+  border-radius: var(--r-2);
+  background: var(--paper);
 }
 .wk-intake .in-result span {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  color: var(--ink-subtle);
-  font-size: 10.5px;
+  align-items: baseline;
+  gap: 7px;
+  color: var(--ink-2);
+  font-size: 13.5px;
 }
 .wk-intake .in-result b {
   color: var(--ink);
-  font: 600 16px/1 var(--font-sans);
-  font-variant-numeric: tabular-nums;
-}
-.wk-intake .in-fd__children {
-  margin-left: 16px;
-  border-left: 1px solid var(--line-100);
+  font: 700 semi-expanded 20px/1 var(--font);
 }
 
-/* Classification view */
-.wk-intake .in-cls__r {
-  grid-template-columns: minmax(110px, 150px) minmax(0, 1fr) 48px;
+/* Locations tab */
+#tp-locations {
+  overflow: auto;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r-2);
+  background: var(--paper);
 }
-
-#tp-locations { overflow: auto; }
-.wk-location-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; color: var(--ink-subtle); }
-.wk-locations { list-style: none; margin: 0; padding: 0 12px; }
-.wk-locations .wk-locations { margin-left: 12px; border-left: 1px solid var(--line-100); }
-.wk-location { padding: 10px 0; overflow-wrap: anywhere; }
-.wk-location small { color: var(--ink-subtle); margin-left: 10px; }
-.wk-location p { color: var(--ink-subtle); margin: 4px 0; }
+.wk-location-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.wk-location-toolbar .wk-tsearch {
+  margin-left: 0;
+}
+#locations {
+  padding: 12px 16px 20px;
+}

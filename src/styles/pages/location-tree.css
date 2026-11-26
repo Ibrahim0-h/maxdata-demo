@@ -1,52 +1,183 @@
+/* ==========================================================================
+   Location hierarchy as a stacking plan
+   building: an outlined block holding its levels
+   level:    a datum line (the section-drawing level marker) over its rooms
+   room:     a tile in a grid, like a room schedule
+   Roles come from shape (location-tree.js), not from the data's labels.
+   ========================================================================== */
 .location-tree {
-  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));
+  gap: 8px;
   margin: 0;
-  padding: 0 8px;
-}
-.location-tree--nested {
-  margin-inline-start: 16px;
   padding: 0;
-  border-inline-start: 1px solid var(--line-100);
+  list-style: none;
 }
+.location-tree__node--building,
+.location-tree__node--level {
+  grid-column: 1 / -1;
+}
+
 .location-tree__row {
   display: flex;
-  align-items: flex-start;
-  min-height: 28px;
+  align-items: center;
+  gap: 4px;
 }
-.location-tree__row .location-tree__toggle {
-  flex: 0 0 28px;
+.location-tree__toggle {
+  flex: none;
+  width: 32px;
+}
+.location-tree__toggle .md-ic {
+  width: 16px;
+  height: 16px;
 }
 .location-tree__label {
   display: flex;
   flex: 1;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 2px 8px;
+  gap: 2px 10px;
   min-width: 0;
-  padding: 6px;
-  overflow-wrap: anywhere;
-}
-button.location-tree__label {
+  padding: 6px 4px;
   border: 0;
   background: transparent;
   color: inherit;
   font: inherit;
-  text-align: start;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+button.location-tree__label {
   cursor: pointer;
 }
-button.location-tree__label:hover {
-  background: var(--row-hover);
+.location-tree__label b {
+  font-weight: 650;
 }
-button.location-tree__label[aria-current="true"] {
-  background: var(--accent-soft);
+.location-tree__label span {
+  color: var(--ink-2);
+}
+.location-tree__label code {
+  color: var(--ink-3);
+  font: 400 semi-condensed 12.5px/16px var(--font-code);
 }
 .location-tree__label small {
-  color: var(--ink-subtle);
+  color: var(--ink-3);
+  font-size: 12.5px;
 }
-.wk-toolbar [data-filter][hidden] {
+
+/* --------------------------------------------------------------------------
+   Level: ▽ name, description, code ———————— count
+   -------------------------------------------------------------------------- */
+.location-tree__node--level > .location-tree__row,
+.location-tree__node--building > .location-tree__row {
+  min-height: 38px;
+}
+.location-tree__node--level > .location-tree__row .location-tree__toggle,
+.location-tree__node--building > .location-tree__row .location-tree__toggle {
+  color: var(--ink-3);
+}
+.location-tree__node--level > .location-tree__row b {
+  font: 700 semi-expanded 15px/20px var(--font);
+}
+.location-tree__node--level > .location-tree__row b::before {
+  content: "";
+  display: inline-block;
+  margin-right: 8px;
+  border-top: 9px solid var(--ink);
+  border-right: 6px solid transparent;
+  border-left: 6px solid transparent;
+  vertical-align: 1px;
+}
+/* datum line between the name and the counts */
+.location-tree__node--level > .location-tree__row .location-tree__label::after {
+  content: "";
+  order: 3;
+  flex: 1 1 40px;
+  align-self: center;
+  border-top: 1.5px solid var(--ink);
+}
+.location-tree__node--level > .location-tree__row small {
+  order: 4;
+}
+.location-tree__node--level > div {
+  padding: 2px 0 14px 40px;
+}
+
+/* --------------------------------------------------------------------------
+   Building: outlined block, levels stacked inside
+   -------------------------------------------------------------------------- */
+.location-tree__node--building {
+  margin: 4px 0 8px;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: var(--r-1);
+}
+.location-tree__node--building > .location-tree__row {
+  padding: 4px 8px 4px 4px;
+  border-bottom: 1px solid var(--rule-2);
+  background: var(--paper-2);
+}
+.location-tree__node--building > .location-tree__row b {
+  font: 750 semi-expanded 17px/22px var(--font);
+}
+.location-tree__node--building > div {
+  padding: 8px 12px 6px 8px;
+}
+
+/* --------------------------------------------------------------------------
+   Room tile
+   -------------------------------------------------------------------------- */
+.location-tree__node--room > .location-tree__row {
+  height: 100%;
+}
+.location-tree__node--room .location-tree__toggle {
   display: none;
 }
-#bundleSwitch {
-  flex: none;
-  flex-wrap: nowrap;
+.location-tree__node--room .location-tree__label {
+  display: grid;
+  align-content: start;
+  gap: 1px;
+  height: 100%;
+  padding: 8px 10px 9px;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r-1);
+  background: var(--paper);
+  font-stretch: semi-condensed;
+}
+.location-tree__node--room b {
+  justify-self: start;
+  font-size: 14px;
+  line-height: 19px;
+}
+.location-tree__node--room span {
+  font-size: 13px;
+  line-height: 17px;
+}
+.location-tree__node--room small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* hover and the picked location (Review) */
+button.location-tree__label:hover {
+  background: var(--paper-3);
+}
+.location-tree__node--room button.location-tree__label:hover {
+  border-color: var(--rule-3);
+  background: var(--paper-2);
+}
+.location-tree__node--room .location-tree__label[aria-current="true"],
+.location-tree__node--room button.location-tree__label[aria-current="true"]:hover {
+  border-color: var(--mark);
+  background: var(--mark-soft);
+  box-shadow: inset 3px 0 0 var(--mark-edge), inset 0 0 0 1px var(--mark);
+}
+.location-tree__row .location-tree__label[aria-current="true"] b {
+  border-radius: var(--mark-shape);
+  background: var(--mark);
+  color: var(--mark-ink);
+  box-shadow: 0 0 0 3px var(--mark);
+}
+/* meta lines keep AA on every theme's selection fill */
+.location-tree__label[aria-current="true"] :is(code, small) {
+  color: var(--ink-2);
 }

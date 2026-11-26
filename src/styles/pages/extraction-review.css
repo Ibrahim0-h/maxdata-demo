@@ -1,57 +1,27 @@
 @import "../main.css";
 
 /* ==========================================================================
-   Extraction Review
-   The document stage, record drawer and inspector are styled by the
-   workbench shell; these are the page-specific details.
+   Extraction Review: page details on top of the workbench shell
    ========================================================================== */
 
-@media (min-width: 641px) {
-  .wk-review .wk-kpis {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.wk-records .in-tabs {
-  flex: none;
-  padding-inline: 4px;
-}
-.wk-records .in-tab span {
-  color: var(--ink-subtle);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Record table: any dataset's columns, long cells cut (full text in the title) */
+/* any dataset's columns: long cells cut, full text in the title */
 .wk-review .md-table td {
-  max-width: 220px;
+  max-width: 280px;
   overflow: hidden;
+  text-align: left;
   text-overflow: ellipsis;
+  unicode-bidi: plaintext;
 }
-.wk-review .md-table .c-act .md-btn {
-  width: 22px;
-  height: 22px;
+.wk-review .md-table td.c-check,
+.wk-review .md-table td.c-act {
+  text-align: center;
 }
-
-/* Drawer header counts and meta stay on one line */
-.wk-review .wk-drawer__h h2 {
-  white-space: nowrap;
-}
-
-/* Inspector empty state */
-.wk-review .wk-fields > .md-state {
-  padding: 10px 2px;
+/* record id: the column people scan by */
+.wk-review .md-table td.c-check + td {
+  font-weight: 650;
 }
 
-/* Export / import row stays visible at the bottom of the inspector */
-.wk-review .wk-commit {
-  position: sticky;
-  bottom: 0;
-  padding-bottom: 2px;
-  background: var(--bg-800);
-}
-
-@media (max-width: 640px) {
-  .wk-review .wk-viewer__page {
-    display: none;
-  }
+/* Locations dataset: the hierarchy replaces the table */
+#locationRows {
+  padding: 12px 16px 20px;
 }

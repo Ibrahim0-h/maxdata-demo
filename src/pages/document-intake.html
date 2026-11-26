@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="en" data-theme="blue">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#040b1c">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b63d6'/%3E%3Cpath d='M8 23V9l8 9 8-9v14' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#e3e6e9">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b222b'/%3E%3Cpath d='M8 23V9l8 9 8-9v14' fill='none' stroke='%23ffe14d' stroke-width='3'/%3E%3C/svg%3E">
   <script>
     // Apply the stored theme before first paint so the default palette never flashes.
     (function () {
       var root = document.documentElement;
-      var pref = 'blue';
-      try { pref = localStorage.getItem('maxdata.theme') || 'blue'; } catch (e) {}
-      var system = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'daylight' : 'blue';
-      root.setAttribute('data-theme', pref === 'auto' ? system : pref);
+      var pref = 'light';
+      try { pref = localStorage.getItem('maxdata.theme') || 'light'; } catch (e) {}
+      var system = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', pref === 'auto' ? system : /^(dark|maximo)$/.test(pref) ? pref : 'light');
     })();
   </script>
   <script>
@@ -29,7 +29,7 @@
   <title><%= htmlWebpackPlugin.options.title %></title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Noto+Sans+Arabic:wght@400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
 <%= icons %>
@@ -108,8 +108,9 @@
       <div class="wk-main__h">
         <svg class="in-fd__ic" id="dtIcon" aria-hidden="true"><use href="#i-folder"/></svg>
         <div class="wk-main__title">
+          <p class="wk-crumbs" id="dtPath" hidden></p>
           <h1 id="dtTitle">O&amp;M Manuals</h1>
-          <p><span id="dtFiles">245 files in this folder</span><span class="wk-sep">·</span><span id="dtTypes">PDF, DWG, XLS, DOC, JPG</span></p>
+          <p class="wk-main__meta"><span id="dtFiles">245 files in this folder</span><span class="wk-sep" aria-hidden="true"></span><span id="dtTypes">PDF, DWG, XLS, DOC, JPG</span></p>
         </div>
       </div>
 

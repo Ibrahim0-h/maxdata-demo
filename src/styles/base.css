@@ -4,7 +4,7 @@
 html,
 body {
   margin: 0;
-  background: var(--bg-900);
+  background: var(--desk);
 }
 
 .md-root,
@@ -13,12 +13,15 @@ body {
 }
 
 .md-root {
-  font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 20px;
+  font: 400 14px/20px var(--font);
   color: var(--ink);
-  background: var(--bg-900);
+  background: var(--desk);
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
+}
+
+.md-root :where(button, input, select, textarea) {
+  font-family: inherit;
 }
 
 .md-ic {
@@ -27,14 +30,19 @@ body {
   flex: none;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
+  stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 :where(.md-root) :focus-visible {
-  outline: 2px solid var(--brand-400);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
+}
+
+/* the hidden attribute always wins over component display rules */
+.md-root [hidden] {
+  display: none !important;
 }
 
 .sr-only {
@@ -46,15 +54,11 @@ body {
   white-space: nowrap;
 }
 
-/* Simple loading / empty state used while services resolve */
+/* Loading / empty state while services resolve */
 .md-state {
   padding: var(--space-4);
-  color: var(--ink-muted);
+  color: var(--ink-2);
   font-size: 13px;
-}
-
-.md-state--error {
-  color: var(--danger);
 }
 
 @media (prefers-reduced-motion: reduce) {

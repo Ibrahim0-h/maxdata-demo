@@ -45,14 +45,13 @@ function selectedFolder() {
   return findFolder(state.selectedFolderId);
 }
 
+// tab + body; fill and stroke come from the stylesheet
 function folderIcon(svgId) {
-  const color = '#3aa0ff';
   const id = svgId ? ` id="${svgId}"` : '';
 
   return `<svg class="in-fd__ic"${id} viewBox="0 0 36 30" aria-hidden="true">
-    <path d="M2 5a2 2 0 0 1 2-2h9l3 3h16a2 2 0 0 1 2 2v3H2z" fill="${color}" opacity=".7"/>
-    <path d="M2 9h32v17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="${color}"/>
-    <path d="M2 9h32v3H2z" fill="#fff" opacity=".18"/>
+    <path d="M2 5a2 2 0 0 1 2-2h9l3 3h16a2 2 0 0 1 2 2v3H2z"/>
+    <path d="M2 9h32v17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/>
   </svg>`;
 }
 
@@ -105,7 +104,11 @@ function renderDetail() {
   if (!folder) return;
 
   byId('dtIcon').outerHTML = folderIcon('dtIcon');
-  setText(byId('dtTitle'), folder.id.includes('/') ? folder.id : folder.name);
+  // parents as a breadcrumb, each name isolated so Arabic segments keep their order
+  const parents = folder.id.split('/').slice(0, -1);
+  byId('dtPath').innerHTML = parents.map((name) => `<bdi>${escapeHtml(name)}</bdi>`).join('<span aria-hidden="true">/</span>');
+  byId('dtPath').hidden = !parents.length;
+  setText(byId('dtTitle'), folder.name);
   setText(byId('dtFiles'), `${formatCount(folder.fileCount, 'file')} including subfolders`);
   setText(byId('dtTypes'), folder.types.join(', '));
 

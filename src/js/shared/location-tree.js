@@ -21,7 +21,14 @@ export function renderLocationTree(container, locations, onSelect) {
     nodes.get(row.parent).children.push(node);
   }
 
-  const expanded = new Set();
+  // role by shape, not by label: building = holds levels, level = holds rooms, room = leaf
+  const role = ({ children }) => {
+    if (children.some((child) => child.children.length)) return 'building';
+    return children.length ? 'level' : 'room';
+  };
+
+  // buildings start open, so the first view is their levels
+  const expanded = new Set(roots.filter((node) => role(node) === 'building').map((node) => node.id));
   let open = expanded;
   let visible = null;
   let selectedId = null;
@@ -32,16 +39,17 @@ export function renderLocationTree(container, locations, onSelect) {
       .map(renderNode).join('')}</ul>`;
   }
 
-  function renderNode({ id, row, children }) {
+  function renderNode(node) {
+    const { id, row, children } = node;
     const label = escapeHtml(row?.location || id);
     const isOpen = open.has(id);
     const expandable = children.some((child) => !visible || visible.has(child.id));
     const content = `<b>${label}</b>
       ${row?.description ? `<span>${escapeHtml(row.description)}</span>` : ''}
       ${row?.location_code ? `<code>${escapeHtml(row.location_code)}</code>` : ''}
-      ${children.length ? `<small>${formatCount(children.length, 'child', 'children')}</small>` : ''}
-      ${row ? (row.encoding_note ? `<small>${escapeHtml(row.encoding_note)}</small>` : '') : '<small>Synthetic root</small>'}`;
-    return `<li>
+      ${children.length ? `<small>${formatCount(children.length, 'location')}</small>` : ''}
+      ${row ? (row.encoding_note ? `<small>${escapeHtml(row.encoding_note)}</small>` : '') : '<small>Parent only, no record</small>'}`;
+    return `<li class="location-tree__node location-tree__node--${role(node)}">
       <div class="location-tree__row">
         ${expandable ? `
           <button type="button" class="md-btn md-btn--icon md-btn--ghost location-tree__toggle"
