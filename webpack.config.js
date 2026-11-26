@@ -56,7 +56,8 @@ module.exports = (environment = {}, argv = {}) => {
       rules: [
         {
           test: /\.css$/i,
-          use: [isProduction ? MiniCssExtractPlugin.loader : 'style-loader', 'css-loader'],
+          // real <link> in dev too: style-loader painted pages unstyled for a frame on every navigation
+          use: [MiniCssExtractPlugin.loader, 'css-loader'],
         },
         {
           test: /\.(png|jpe?g|gif|svg|webp|ico|woff2?|ttf|eot)$/i,
@@ -85,7 +86,9 @@ module.exports = (environment = {}, argv = {}) => {
           })
       ),
 
-      ...(isProduction ? [new MiniCssExtractPlugin({ filename: 'assets/css/[name].[contenthash:8].css' })] : []),
+      new MiniCssExtractPlugin({
+        filename: isProduction ? 'assets/css/[name].[contenthash:8].css' : 'assets/css/[name].css',
+      }),
     ],
 
     devtool: isProduction ? false : 'eval-cheap-module-source-map',
