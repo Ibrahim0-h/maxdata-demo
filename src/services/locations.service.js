@@ -1,7 +1,7 @@
-import { endpoints } from './endpoints';
-import { http } from './http';
+import { bundle, load } from './demo-api';
 
+// location row, e.g. {"id": "1ST-001", "parent": "1ST", "description": "STAIR (1)", "location_code": "CUCGNBFFS001", ...}
+// a bundle without a locations dataset has none yet
 export async function list() {
-  const { locations } = await http.get(endpoints.locations());
-  return locations.map((location) => ({ ...location, id: location._id ?? location.id }));
+  return bundle.datasets.includes('locations') ? (await load('locations')).rows : [];
 }

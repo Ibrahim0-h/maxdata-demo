@@ -6,11 +6,9 @@
    workbench shell; these are the page-specific details.
    ========================================================================== */
 
-/* Record table */
-.wk-review .md-table td:nth-child(3),
-.wk-review .md-table td:nth-child(10),
-.wk-review .md-table td.c-file {
-  max-width: 170px;
+/* Record table: any dataset's columns, long cells cut (full text in the title) */
+.wk-review .md-table td {
+  max-width: 220px;
   overflow: hidden;
   text-overflow: ellipsis;
 }

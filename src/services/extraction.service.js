@@ -1,17 +1,12 @@
-import { config } from '../config';
-import { list as listAssets, get as getAsset } from './assets.service';
-import { mockApi } from './mocks';
+import { get, list } from './assets.service';
 
 /**
- * Status counters for the extraction review header.
+ * Status counters for the extraction review header; every row shows as valid.
  */
-export async function getReviewSummary(projectId = config.defaultProjectId) {
-  if (config.useMocks) return mockApi.extraction.getReviewSummary(projectId);
-
-  // counted from GET /assets; every asset shows as valid. Documents stay unknown: a file that gave no assets leaves no record
-  const { total } = await listAssets(projectId);
+export async function getReviewSummary(dataset = 'assets') {
+  const { items, total } = await list({}, dataset);
   return {
-    documentsProcessed: null,
+    documentsProcessed: new Set(items.map((row) => row.source_doc).filter(Boolean)).size,
     assetsExtracted: total,
     readyForImport: total,
     needsReview: 0,
@@ -21,33 +16,22 @@ export async function getReviewSummary(projectId = config.defaultProjectId) {
 }
 
 /**
- * Field-level extraction results for one asset.
+ * Every column of one row, as the inspector's read-only fields.
  *
- * @returns {Promise<Array<{field:string,key:string,value:string|null,confidence:number|null,suggestedValue:string|null,suggestions:string[]}>>}
+ * @returns {Promise<Array<{field:string, key:string, value:string|number|null}>>}
  */
-export async function getExtractedValues(assetId) {
-  if (config.useMocks) return mockApi.extraction.getExtractedValues(assetId);
-
-  // the four fields the backend extracts, then where it read them; confidence null = shown as "—"
-  const asset = await getAsset(assetId);
-  return [
-    { field: 'Asset Tag', key: 'tag', value: asset.tag },
-    { field: 'Name', key: 'description', value: asset.description },
-    { field: 'System', key: 'system', value: asset.system },
-    { field: 'Subsystem', key: 'subsystem', value: asset.subsystem },
-    { field: 'Source File', key: 'sourceFile', value: asset.sourceFile },
-    { field: 'Page', key: 'page', value: String(asset.page) },
-  ].map((field) => ({ ...field, confidence: null, suggestedValue: null, suggestions: [] }));
+export async function getExtractedValues(id, dataset = 'assets') {
+  const [{ columns }, row] = await Promise.all([list({}, dataset), get(id, dataset)]);
+  return columns.map((column) => ({ field: column.label, key: column.key, value: row[column.key] }));
 }
 
 /**
- * Source document metadata used by the preview panel.
+ * Where the row was read: file and page are recorded, but no PDFs ship with the demo, so there is no preview.
+ * path = that file in the bundle tree, null when the name did not match exactly one file.
  */
-export async function getSourceDocument(assetId) {
-  if (config.useMocks) return mockApi.extraction.getSourceDocument(assetId);
-  // file and page are recorded, but no endpoint serves the file, so there is no preview; page count unknown
-  const asset = await getAsset(assetId);
-  return { assetId, fileName: asset.sourceFile, page: asset.page, pageCount: null };
+export async function getSourceDocument(id, dataset = 'assets') {
+  const row = await get(id, dataset);
+  return { fileName: row.source_doc, page: row.source_page, path: row.source_path };
 }
 
 export default { getReviewSummary, getExtractedValues, getSourceDocument };

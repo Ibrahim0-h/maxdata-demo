@@ -41,13 +41,14 @@
       <span class="wk-wordmark">Max<b>Data</b></span>
     </a>
 
-    <button class="wk-project" type="button" aria-label="Switch project">
+    <label class="wk-project">
       <span class="wk-project__text">
-        <span class="wk-project__name" id="projName">Riverside Medical Campus</span>
-        <span class="wk-project__meta" id="projMeta">Healthcare <span>|</span> New Build <span>|</span> Handover Phase</span>
+        <span class="wk-project__name" id="projName"></span>
+        <span class="wk-project__meta" id="projMeta"></span>
       </span>
       <svg class="md-ic" aria-hidden="true"><use href="#i-chev-d"/></svg>
-    </button>
+      <select class="wk-project__select" id="bundlePicker" aria-label="Switch bundle"></select>
+    </label>
 
     <label class="md-search wk-search">
       <svg class="md-ic" aria-hidden="true"><use href="#i-search"/></svg>
@@ -96,15 +97,10 @@
       <div class="wk-panel__h">
         <h2>Project folders</h2>
         <span id="fdCount">8 folders</span>
-        <button class="wk-add" id="btnAddFolder" aria-label="Upload folder" title="Upload folder">
-          <svg class="md-ic" aria-hidden="true"><use href="#i-plus"/></svg>
-        </button>
       </div>
 
       <dl class="wk-facts">
-        <div><dt>Project</dt><dd id="projId">RMC-001</dd></div>
-        <div><dt>Started</dt><dd id="projStart">12 Mar 2024</dd></div>
-        <div><dt>Go-live</dt><dd id="projGoLive">30 Apr 2024</dd></div>
+        <div><dt>Project</dt><dd id="projId"></dd></div>
       </dl>
 
       <div id="folderList" role="list" aria-busy="true"></div>
@@ -117,7 +113,6 @@
           <h1 id="dtTitle">O&amp;M Manuals</h1>
           <p><span id="dtFiles">245 files in this folder</span><span class="wk-sep">·</span><span id="dtTypes">PDF, DWG, XLS, DOC, JPG</span></p>
         </div>
-        <button class="md-btn wk-upload-file" id="btnUploadFile" type="button"><svg class="md-ic" aria-hidden="true"><use href="#i-upload"/></svg>Upload file</button>
       </div>
 
       <ol class="in-steps" id="steps" aria-label="Intake progress">
@@ -181,7 +176,7 @@
           <div class="in-thumbs" id="thumbs"></div>
         </div>
         <div class="in-panel" role="tabpanel" id="tp-locations" aria-labelledby="tb-locations" hidden>
-          <div class="wk-location-toolbar"><span>All project locations</span><button class="md-btn md-btn--ghost" id="btnRefreshLocations" type="button">Refresh</button></div>
+          <div class="wk-location-toolbar"><span>All project locations</span></div>
           <div id="locations" aria-live="polite"></div>
         </div>
       </section>
@@ -205,12 +200,12 @@
         <div class="wk-stat wk-stat--meter wk-stat--ok">
           <dt><svg class="md-ic" aria-hidden="true"><use href="#i-doc-check"/></svg>Classified<span id="kClassifiedPct">74%</span></dt>
           <dd id="kClassified">1,096</dd>
-          <div class="wk-meter"><i id="kClassifiedBar" style="width:74%"></i></div>
+          <div class="wk-meter"><i id="kClassifiedBar" style="width:0%"></i></div>
         </div>
         <div class="wk-stat wk-stat--meter">
           <dt><svg class="md-ic" aria-hidden="true"><use href="#i-docs"/></svg>Extraction ready<span id="kReadyPct">66%</span></dt>
           <dd id="kReady">975</dd>
-          <div class="wk-meter"><i id="kReadyBar" style="width:66%"></i></div>
+          <div class="wk-meter"><i id="kReadyBar" style="width:0%"></i></div>
         </div>
         <div class="wk-stat wk-stat--danger">
           <dt><svg class="md-ic" aria-hidden="true"><use href="#i-warn"/></svg>Exceptions<span id="kExceptionsPct">3%</span></dt>
@@ -229,24 +224,6 @@
       </div>
     </aside>
   </div>
-  <dialog class="wk-upload" id="uploadDialog" aria-labelledby="uploadTitle">
-    <form id="uploadForm">
-      <h2 id="uploadTitle">Upload file</h2>
-      <label>Destination folder<input class="md-cell-input" id="uploadPath" placeholder="Upload root"></label>
-      <p class="wk-upload__hint">Leave the destination empty to upload at the root. A folder upload keeps the selected folder and its subfolders.</p>
-      <label id="uploadFileLabel">Choose a file<input id="uploadFileInput" type="file"></label>
-      <label id="uploadFolderLabel" hidden>Choose a folder<input id="uploadFolderInput" type="file" webkitdirectory multiple></label>
-      <p class="wk-upload__hint" id="uploadLimits">Loading upload limits…</p>
-      <p id="uploadSelection"></p>
-      <progress id="uploadProgress" max="100" value="0" hidden aria-label="Upload progress"></progress>
-      <p id="uploadStatus" role="status" aria-live="polite"></p>
-      <ul id="uploadResults"></ul>
-      <div class="wk-upload__actions">
-        <button class="md-btn" id="uploadClose" type="button">Close</button>
-        <button class="md-btn md-btn--primary" id="uploadSubmit" type="submit" disabled>Upload</button>
-      </div>
-    </form>
-  </dialog>
 </div>
 </body>
 </html>

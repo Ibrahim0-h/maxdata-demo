@@ -2,33 +2,10 @@
 
 const fs = require('fs');
 const path = require('path');
-const webpack = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 
 const root = __dirname;
-
-/**
- * Minimal .env reader so the build does not need an extra dependency.
- * Existing process.env values always win.
- */
-function loadEnv(fileName) {
-  const file = path.resolve(root, fileName);
-  if (!fs.existsSync(file)) return {};
-
-  return fs
-    .readFileSync(file, 'utf8')
-    .split(/\r?\n/)
-    .reduce((env, line) => {
-      const match = /^\s*([\w.-]+)\s*=\s*(.*)\s*$/.exec(line);
-      if (!match || line.trim().startsWith('#')) return env;
-      env[match[1]] = match[2].replace(/^["']|["']$/g, '');
-      return env;
-    }, {});
-}
-
-const fileEnv = loadEnv('.env');
-const env = (key, fallback) => process.env[key] || fileEnv[key] || fallback;
 
 /** SVG sprite (all <symbol> icons) is injected into every page template. */
 const icons = fs.readFileSync(path.resolve(root, 'src/partials/icons.html'), 'utf8');
@@ -109,13 +86,6 @@ module.exports = (environment = {}, argv = {}) => {
       ),
 
       ...(isProduction ? [new MiniCssExtractPlugin({ filename: 'assets/css/[name].[contenthash:8].css' })] : []),
-
-      new webpack.DefinePlugin({
-        'process.env.API_BASE_URL': JSON.stringify(env('API_BASE_URL', '/api')),
-        'process.env.USE_MOCKS': JSON.stringify(env('USE_MOCKS', 'false')),
-        'process.env.API_TIMEOUT_MS': JSON.stringify(env('API_TIMEOUT_MS', '15000')),
-        'process.env.API_TOKEN_STORAGE_KEY': JSON.stringify(env('API_TOKEN_STORAGE_KEY', 'maxdata.api.token')),
-      }),
     ],
 
     devtool: isProduction ? false : 'eval-cheap-module-source-map',
@@ -136,17 +106,6 @@ module.exports = (environment = {}, argv = {}) => {
 
     devServer: {
       port: 3000,
-      // /api -> FastAPI, prefix stripped; browser sees one origin, so no CORS in dev
-      proxy: [
-        {
-          context: ['/api'],
-          // not localhost: Windows resolves it to ::1 first, the backend listens on IPv4 only
-          target: 'http://127.0.0.1:8000',
-          pathRewrite: { '^/api': '' },
-        },
-      ],
-      // gzip holds small writes back, so /process_folder's progress events would arrive in bursts
-      compress: false,
       open: true,
       hot: true,
       static: {

@@ -58,6 +58,7 @@
 }
 
 .wk-project {
+  position: relative;
   display: flex;
   flex: none;
   align-items: center;
@@ -104,6 +105,14 @@
   width: 14px;
   height: 14px;
   color: var(--ink-subtle);
+}
+/* bundle picker: native select over the whole button, invisible, so a click opens its list */
+.wk-project__select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
 }
 
 .wk-search {

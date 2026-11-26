@@ -1,7 +1,7 @@
 /**
  * Demo authentication for the MaxData prototype.
  *
- * There is no backend session endpoint yet, so the signed-in user is kept in
+ * No backend: any credentials sign in, and the signed-in user is kept in
  * storage: localStorage when “Keep me signed in” is checked, sessionStorage
  * otherwise. Both workbench pages call `requireAuth()` before loading data and
  * redirect to the login screen when no session exists.
@@ -11,14 +11,13 @@ const SESSION_KEY = 'maxdata.session';
 const LOGIN_PAGE = 'login.html';
 const NEXT_PAGES = ['document-intake.html', 'extraction-review.html'];
 
-/** Credentials accepted by the demo login form. */
+/** Demo user; the login form's "Use demo" fills these, but any credentials sign in. */
 export const DEMO_ACCOUNT = {
   email: 'jane.doe@maxdata.app',
   password: 'maxdata',
   name: 'Jane Doe',
   initials: 'JD',
   role: 'Project Manager',
-  workspace: 'Riverside Medical Campus',
 };
 
 function readSession(storage) {
@@ -51,7 +50,6 @@ export function signIn({ email = DEMO_ACCOUNT.email, remember = false, method = 
     name: DEMO_ACCOUNT.name,
     initials: DEMO_ACCOUNT.initials,
     role: DEMO_ACCOUNT.role,
-    workspace: DEMO_ACCOUNT.workspace,
     method,
     signedInAt: new Date().toISOString(),
   };
@@ -105,12 +103,4 @@ export function initSignOut(root = document) {
       window.location.assign(LOGIN_PAGE);
     });
   });
-}
-
-/** Check submitted credentials against the demo account. */
-export function validateCredentials(email, password) {
-  return (
-    String(email || '').trim().toLowerCase() === DEMO_ACCOUNT.email.toLowerCase() &&
-    String(password || '') === DEMO_ACCOUNT.password
-  );
 }

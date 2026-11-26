@@ -1,12 +1,11 @@
 import '../../styles/pages/login.css';
 
-import { DEMO_ACCOUNT, getSession, safeNext, signIn, validateCredentials } from '../shared/auth';
+import { DEMO_ACCOUNT, getSession, safeNext, signIn } from '../shared/auth';
 import { byId, qs } from '../shared/dom';
 import { initThemePicker } from '../shared/theme';
 
 const params = new URLSearchParams(window.location.search);
 const next = safeNext(params.get('next'));
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const form = byId('loginForm');
 const card = qs('.lg-card');
@@ -62,27 +61,19 @@ function handleSubmit(event) {
   const email = emailInput.value.trim();
   const password = passwordInput.value;
 
+  // demo: any email and password sign in
   if (!email) {
     showError('Enter your work email address.', emailInput);
-    return;
-  }
-  if (!EMAIL_PATTERN.test(email)) {
-    showError('That email address doesn’t look right.', emailInput);
     return;
   }
   if (!password) {
     showError('Enter your password.', passwordInput);
     return;
   }
-  if (!validateCredentials(email, password)) {
-    showError('Email or password is incorrect. Use the demo access details below.', emailInput);
-    passwordInput.select();
-    return;
-  }
 
   lockForm('Signing in…');
   window.setTimeout(() => {
-    signIn({ email: DEMO_ACCOUNT.email, remember: rememberInput.checked });
+    signIn({ email, remember: rememberInput.checked });
     window.location.assign(next);
   }, 650);
 }
