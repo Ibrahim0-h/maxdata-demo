@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Base / reset
+   ========================================================================== */
+html,
+body {
+  margin: 0;
+  background: var(--bg-900);
+}
+
+.md-root,
+.md-root * {
+  box-sizing: border-box;
+}
+
+.md-root {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink);
+  background: var(--bg-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+.md-ic {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:where(.md-root) :focus-visible {
+  outline: 2px solid var(--brand-400);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Simple loading / empty state used while services resolve */
+.md-state {
+  padding: var(--space-4);
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.md-state--error {
+  color: var(--danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

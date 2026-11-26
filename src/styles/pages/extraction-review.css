@@ -1,0 +1,44 @@
+@import "../main.css";
+
+/* ==========================================================================
+   Extraction Review
+   The document stage, record drawer and inspector are styled by the
+   workbench shell; these are the page-specific details.
+   ========================================================================== */
+
+/* Record table */
+.wk-review .md-table td:nth-child(3),
+.wk-review .md-table td:nth-child(10),
+.wk-review .md-table td.c-file {
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wk-review .md-table .c-act .md-btn {
+  width: 22px;
+  height: 22px;
+}
+
+/* Drawer header counts and meta stay on one line */
+.wk-review .wk-drawer__h h2 {
+  white-space: nowrap;
+}
+
+/* Inspector empty state */
+.wk-review .wk-fields > .md-state {
+  padding: 10px 2px;
+}
+
+/* Export / import row stays visible at the bottom of the inspector */
+.wk-review .wk-commit {
+  position: sticky;
+  bottom: 0;
+  padding-bottom: 2px;
+  background: var(--bg-800);
+}
+
+@media (max-width: 640px) {
+  .wk-review .wk-viewer__page {
+    display: none;
+  }
+}

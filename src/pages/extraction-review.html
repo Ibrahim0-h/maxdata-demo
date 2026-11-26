@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-theme="blue">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#040b1c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b63d6'/%3E%3Cpath d='M8 23V9l8 9 8-9v14' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <script>
+    // Apply the stored theme before first paint so the default palette never flashes.
+    (function () {
+      var root = document.documentElement;
+      var pref = 'blue';
+      try { pref = localStorage.getItem('maxdata.theme') || 'blue'; } catch (e) {}
+      var system = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'daylight' : 'blue';
+      root.setAttribute('data-theme', pref === 'auto' ? system : pref);
+    })();
+  </script>
+  <script>
+    // Demo session guard: redirect before paint when there is no signed-in user.
+    (function () {
+      try {
+        if (localStorage.getItem('maxdata.session') || sessionStorage.getItem('maxdata.session')) return;
+      } catch (e) {}
+      var page = location.pathname.split('/').pop();
+      if (page !== 'document-intake.html' && page !== 'extraction-review.html') page = 'document-intake.html';
+      location.replace('login.html?next=' + encodeURIComponent(page));
+    })();
+  </script>
+  <title><%= htmlWebpackPlugin.options.title %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<%= icons %>
+
+<div class="md-root wk-app wk-review">
+  <header class="wk-bar">
+    <a class="wk-brand" href="document-intake.html" aria-label="MaxData home">
+      <svg class="md-ic wk-logo" aria-hidden="true"><use href="#i-logo"/></svg>
+      <span class="wk-wordmark">Max<b>Data</b></span>
+    </a>
+
+    <button class="wk-project" type="button" aria-label="Switch project">
+      <span class="wk-project__text">
+        <span class="wk-project__name" id="projName">Riverside Medical Campus</span>
+        <span class="wk-project__meta" id="projMeta">Healthcare <span>|</span> New Build <span>|</span> Handover Phase</span>
+      </span>
+      <svg class="md-ic" aria-hidden="true"><use href="#i-chev-d"/></svg>
+    </button>
+
+    <label class="md-search wk-search">
+      <svg class="md-ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <input placeholder="Search projects, assets, documents…" aria-label="Global search">
+      <kbd>⌘K</kbd>
+    </label>
+
+    <div class="wk-bar__end">
+      <div data-theme-picker></div>
+      <button class="md-btn md-btn--icon md-btn--ghost wk-bell" aria-label="Notifications, 1 unread">
+        <svg class="md-ic" aria-hidden="true"><use href="#i-bell"/></svg><i></i>
+      </button>
+      <div class="md-user wk-user">
+        <span class="md-avatar">JD</span>
+        <div>
+          <div class="md-user__n">Jane Doe</div>
+          <div class="md-user__r">Project Manager</div>
+        </div>
+      </div>
+      <button class="md-btn md-btn--icon md-btn--ghost wk-signout" type="button" data-signout aria-label="Sign out" title="Sign out">
+        <svg class="md-ic" aria-hidden="true"><use href="#i-logout"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="wk-rail" aria-label="Primary">
+    <span class="wk-rail__item wk-rail__item--disabled" role="link" aria-disabled="true" title="Not available yet"><svg class="md-ic" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></span>
+    <span class="wk-rail__item wk-rail__item--disabled" role="link" aria-disabled="true" title="Not available yet"><svg class="md-ic" aria-hidden="true"><use href="#i-folder"/></svg><span>Projects</span></span>
+    <a class="wk-rail__item" href="document-intake.html"><svg class="md-ic" aria-hidden="true"><use href="#i-file"/></svg><span>Intake</span></a>
+    <span class="wk-rail__item wk-rail__item--disabled" role="link" aria-disabled="true" title="Not available yet"><svg class="md-ic" aria-hidden="true"><use href="#i-gear"/></svg><span>Extract</span></span>
+    <a class="wk-rail__item" href="extraction-review.html" aria-current="page"><svg class="md-ic" aria-hidden="true"><use href="#i-search"/></svg><span>Review</span></a>
+    <span class="wk-rail__item wk-rail__item--disabled" role="link" aria-disabled="true" title="Not available yet"><svg class="md-ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Validate</span></span>
+    <span class="wk-rail__item wk-rail__item--disabled" role="link" aria-disabled="true" title="Not available yet"><svg class="md-ic" aria-hidden="true"><use href="#i-upload"/></svg><span>Import</span></span>
+    <span class="wk-rail__item wk-rail__item--disabled" role="link" aria-disabled="true" title="Not available yet"><svg class="md-ic" aria-hidden="true"><use href="#i-chart"/></svg><span>Reports</span></span>
+  </nav>
+
+  <div class="wk-work wk-work--review">
+    <dl class="wk-kpis" aria-label="Run summary">
+      <div class="wk-kpi">
+        <dt>Documents</dt>
+        <dd id="kpiDocuments">245</dd>
+      </div>
+      <div class="wk-kpi">
+        <dt>Assets extracted</dt>
+        <dd id="kpiAssets">1,096</dd>
+      </div>
+      <div class="wk-kpi wk-kpi--ok">
+        <dt>Ready for import</dt>
+        <dd><span id="kpiReady">975</span> <small><span id="kpiReadyPct">89</span>%</small></dd>
+      </div>
+      <div class="wk-kpi wk-kpi--warn">
+        <dt>Needs review</dt>
+        <dd><span id="kpiReview">73</span> <small><span id="kpiReviewPct">7</span>%</small></dd>
+      </div>
+      <div class="wk-kpi wk-kpi--danger">
+        <dt>Exceptions</dt>
+        <dd><span id="kpiException">48</span> <small><span id="kpiExceptionPct">4</span>%</small></dd>
+      </div>
+    </dl>
+
+    <section class="wk-records" aria-label="Extracted records">
+      <div class="wk-records__h">
+        <h2>Records <span data-count="all">0</span></h2>
+        <span class="wk-records__hint">Select a record to review its extracted values</span>
+        <span class="wk-records__meta"><span id="projId">RMC-001</span> · <span id="projStart">12 Mar 2024</span> → <span id="projGoLive">30 Apr 2024</span></span>
+      </div>
+
+      <div class="md-chips pg-toolbar wk-toolbar">
+        <button class="md-chip" data-filter="all" aria-pressed="true"><span>All (<span data-count="all">0</span>)</span></button>
+        <button class="md-chip md-chip--valid" data-filter="valid" aria-pressed="false">
+          <svg class="md-ic" aria-hidden="true"><use href="#i-check-c"/></svg><span>Ready (<span data-count="valid">0</span>)</span>
+        </button>
+        <button class="md-chip md-chip--review" data-filter="review" aria-pressed="false">
+          <svg class="md-ic" aria-hidden="true"><use href="#i-warn"/></svg><span>Review (<span data-count="review">0</span>)</span>
+        </button>
+        <button class="md-chip md-chip--exception" data-filter="exception" aria-pressed="false">
+          <svg class="md-ic" aria-hidden="true"><use href="#i-alert"/></svg><span>Exceptions (<span data-count="exception">0</span>)</span>
+        </button>
+        <button class="md-chip md-chip--duplicate" data-filter="duplicate" aria-pressed="false">
+          <svg class="md-ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Duplicates (<span data-count="duplicate">0</span>)</span>
+        </button>
+        <label class="md-search wk-tsearch">
+          <svg class="md-ic" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="assetSearch" placeholder="Search extracted data…" aria-label="Search extracted data">
+        </label>
+        <button class="md-chip">
+          <svg class="md-ic" aria-hidden="true"><use href="#i-filter"/></svg>Filters
+        </button>
+      </div>
+
+      <div class="md-table-wrap wk-tablecard">
+        <table class="md-table">
+          <thead>
+            <tr>
+              <th class="c-check"><input type="checkbox" class="md-check" id="selectAll" aria-label="Select all"></th>
+              <th>Asset Tag</th><th>Description</th><th>Location</th><th>Asset Type</th><th>Manufacturer</th>
+              <th>Model</th><th>Serial No.</th><th>Warranty<br>Expiry</th><th>Source Document</th><th>Validation Status</th>
+              <th class="c-act">⋯</th>
+            </tr>
+          </thead>
+          <tbody id="assetRows">
+            <tr><td colspan="12">Loading extracted assets…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="wk-side" aria-label="Source and extracted values">
+      <section class="wk-viewer wk-viewer--compact" aria-label="Source document">
+        <div class="wk-viewer__bar">
+          <span class="wk-pdf">PDF</span>
+          <b id="docFileName">Pump_Curve.pdf</b>
+          <span class="wk-viewer__page" id="docPageCount">Page 1 of 3</span>
+          <div class="wk-viewer__tools">
+            <label class="wk-hl">Source highlight <input type="checkbox" class="md-toggle" id="highlightToggle" checked></label>
+            <div class="pg-pager">
+              <button class="md-btn md-btn--icon" id="prevDoc" aria-label="Previous document page">
+                <svg class="md-ic" aria-hidden="true"><use href="#i-chev-l"/></svg>
+              </button>
+              <span id="docPageLabel">1/3</span>
+              <button class="md-btn md-btn--icon" id="nextDoc" aria-label="Next document page">
+                <svg class="md-ic" aria-hidden="true"><use href="#i-chev-r"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="pg-doc">
+          <svg class="pg-sheet" viewBox="0 0 400 200" role="img" aria-label="Source document page preview">
+            <rect width="400" height="200" fill="#f4f5f2"/>
+            <g stroke="#b8bcb5" stroke-width=".6" fill="none">
+              <path d="M14 8v184M26 8v184"/>
+              <path d="M14 20h12"/><path d="M14 34h12"/><path d="M14 48h12"/><path d="M14 62h12"/><path d="M14 76h12"/>
+              <path d="M14 90h12"/><path d="M14 104h12"/><path d="M14 118h12"/><path d="M14 132h12"/><path d="M14 146h12"/>
+              <path d="M14 160h12"/><path d="M14 174h12"/>
+              <rect x="232" y="128" width="150" height="56"/>
+              <path d="M232 142h150M232 156h150M232 170h150M290 128v56"/>
+            </g>
+            <text x="94" y="30" font-family="Barlow,Arial" font-weight="700" font-size="13" fill="#1b1f24">PUMP DATA SHEET</text>
+            <g font-family="Barlow,Arial" font-weight="700" fill="#0b2a12">
+              <rect class="pg-hl-mark" x="94" y="40" width="64" height="24" rx="2" fill="#8de89c" stroke="#2fd46b"/>
+              <text x="102" y="58" font-size="17">P-101</text>
+              <text x="94" y="86" font-size="13" fill="#1b1f24">Model:</text>
+              <rect class="pg-hl-mark" x="140" y="72" width="58" height="20" rx="2" fill="#8de89c" stroke="#2fd46b"/>
+              <text x="148" y="87" font-size="13">e-SV</text>
+              <text x="94" y="114" font-size="13" fill="#1b1f24">SN:</text>
+              <rect class="pg-hl-mark" x="118" y="100" width="72" height="20" rx="2" fill="#8de89c" stroke="#2fd46b"/>
+              <text x="124" y="115" font-size="13">4587123</text>
+            </g>
+            <g fill="none" stroke="#3a3f45" stroke-width="1.1">
+              <circle cx="300" cy="78" r="34"/><circle cx="300" cy="78" r="22"/><circle cx="300" cy="78" r="6"/>
+              <rect x="246" y="64" width="20" height="28"/><rect x="334" y="64" width="30" height="28"/>
+              <path d="M270 112h60v12h-60zM286 30v14h28V30"/>
+              <path d="M276 50l-6-6M324 50l6-6M276 106l-6 6M324 106l6 6"/>
+            </g>
+            <g font-family="Barlow,Arial" font-size="6" fill="#6b7076">
+              <text x="40" y="150">Rated flow ..... 12.0 m³/h</text>
+              <text x="40" y="160">Rated head ..... 48 m</text>
+              <text x="40" y="170">Motor .......... 3.0 kW / 2900 rpm</text>
+              <text x="40" y="180">Fluid .......... Potable water</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <aside class="wk-inspector" aria-label="Extracted values">
+        <div class="wk-inspector__h">
+          <h2>Extracted values</h2>
+          <p>Verify each field, correct if needed, then approve.</p>
+        </div>
+
+        <div class="wk-fields" id="extractedRows">
+          <p class="md-state">Select an asset to review its extracted values.</p>
+        </div>
+
+        <div class="wk-inspector__acts">
+          <button class="md-btn" id="btnEditField"><svg class="md-ic" aria-hidden="true"><use href="#i-pen"/></svg>Edit</button>
+          <button class="md-btn" id="btnMarkDuplicate"><svg class="md-ic" aria-hidden="true"><use href="#i-copy"/></svg>Duplicate</button>
+          <button class="md-btn md-btn--success" id="btnApprove"><svg class="md-ic" aria-hidden="true"><use href="#i-check"/></svg>Approve</button>
+        </div>
+
+        <div class="wk-commit">
+          <button class="md-btn" id="btnExportReport"><svg class="md-ic" aria-hidden="true"><use href="#i-file"/></svg>Export report</button>
+          <button class="md-btn md-btn--primary" id="btnImport">Import to Maximo<svg class="md-ic" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+        </div>
+      </aside>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

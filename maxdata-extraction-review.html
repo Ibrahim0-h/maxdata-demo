@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MaxData — Extraction Review &amp; Import</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<style>
+/* ===== Design tokens ===== */
+:root{--bg-900:#040b1c;--bg-800:#071530;--bg-700:#0a1c3c;--bg-600:#0f2652;--line-100:#15305c;--line-200:#3169bb;--ink:#eaf2ff;--ink-muted:#9db2d4;--ink-subtle:#7a92b8;--brand-400:#38b6ff;--brand-600:#0f6fd1;--accent:#3cc8ff;--success:#2fd46b;--warning:#f5b423;--danger:#ff5a66;--violet:#b48cff;--on-fill:#03150a;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--radius-sm:4px;--radius-md:6px;--radius-lg:10px;--radius-pill:999px;--glow:0 0 0 1px #3169bb, 0 0 22px rgba(30,155,255,0.14);--glow-strong:0 0 0 1px #38b6ff, 0 0 18px rgba(56,182,255,0.45);--font-sans:"Barlow", "Segoe UI", system-ui, sans-serif;--font-condensed:"Barlow Semi Condensed", "Barlow", "Segoe UI", sans-serif;}
+/* ===== Components (MaxData design system) ===== */
+.md-root,.md-root *{box-sizing:border-box}
+.md-root{font-family:var(--font-sans);font-size:14px;line-height:20px;color:var(--ink);background:var(--bg-900);-webkit-font-smoothing:antialiased}
+.md-ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+:where(.md-root) :focus-visible{outline:2px solid var(--brand-400);outline-offset:2px}
+
+/* Button */
+.md-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);height:42px;padding:0 var(--space-4);border-radius:var(--radius-md);border:1px solid var(--line-200);background:var(--bg-700);color:var(--ink);font:600 14px/1 var(--font-sans);cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s;white-space:nowrap}
+.md-btn:hover{border-color:var(--brand-400);box-shadow:0 0 12px rgba(56,182,255,.25)}
+.md-btn--primary{background:var(--brand-600);border-color:var(--brand-400);color:#fff;box-shadow:var(--glow-strong)}
+.md-btn--primary:hover{background:#1580e8}
+.md-btn--success{background:var(--success);border-color:var(--success);color:var(--on-fill);box-shadow:0 0 16px rgba(47,212,107,.35)}
+.md-btn--success:hover{border-color:#9af0b9;box-shadow:0 0 20px rgba(47,212,107,.5)}
+.md-btn--lg{height:48px;font-size:17px;padding:0 var(--space-6)}
+.md-btn--icon{width:32px;height:32px;padding:0}
+.md-btn--ghost{background:transparent;border-color:transparent}
+.md-btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+
+/* Status badge */
+.md-badge{display:inline-flex;align-items:center;gap:6px;height:24px;min-width:96px;padding:0 10px 0 6px;border-radius:var(--radius-sm);border:1px solid;font:600 12px/1 var(--font-condensed);white-space:nowrap}
+.md-badge .md-ic{width:15px;height:15px;stroke-width:2}
+.md-badge--valid{color:var(--success);border-color:rgba(47,212,107,.55);background:rgba(47,212,107,.12)}
+.md-badge--review,.md-badge--missing{color:var(--warning);border-color:rgba(245,180,35,.6);background:rgba(245,180,35,.13)}
+.md-badge--exception{color:var(--danger);border-color:rgba(255,90,102,.6);background:rgba(255,90,102,.13)}
+.md-badge--duplicate{color:var(--violet);border-color:rgba(180,140,255,.6);background:rgba(180,140,255,.14)}
+.md-badge span{color:var(--ink)}
+
+/* Filter chip */
+.md-chips{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center}
+.md-chip{display:inline-flex;white-space:nowrap;flex:none;align-items:center;gap:var(--space-2);height:34px;padding:0 10px;border-radius:var(--radius-md);border:1px solid var(--line-200);background:var(--bg-800);color:var(--ink);font:500 12.5px/1 var(--font-sans);cursor:pointer}
+.md-chip:hover{border-color:var(--brand-400)}
+.md-chip[aria-pressed="true"]{border-color:var(--brand-400);background:rgba(30,155,255,.14);box-shadow:var(--glow-strong);font-weight:600}
+.md-chip .md-ic{width:17px;height:17px}
+.md-chip--valid .md-ic{color:var(--success)} .md-chip--review .md-ic{color:var(--warning)}
+.md-chip--exception .md-ic{color:var(--danger)} .md-chip--duplicate .md-ic{color:var(--violet)}
+
+/* Inputs */
+.md-search{display:flex;align-items:center;gap:var(--space-2);height:36px;padding:0 var(--space-3);border-radius:var(--radius-md);border:1px solid var(--line-200);background:var(--bg-800);color:var(--ink-muted)}
+.md-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:400 13px var(--font-sans)}
+.md-search input::placeholder{color:var(--ink-subtle)}
+.md-search:focus-within{border-color:var(--brand-400)}
+.md-search--lg{height:40px} .md-search--lg input{font-size:14px}
+.md-select{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);height:28px;padding:0 8px;border-radius:var(--radius-sm);border:1px solid var(--line-200);background:var(--bg-700);color:var(--ink);font:500 12px var(--font-condensed);cursor:pointer;width:100%;white-space:nowrap}
+.md-select .md-ic{width:14px;height:14px}
+
+/* Checkbox & toggle */
+.md-check{appearance:none;width:15px;height:15px;margin:0;border:1.5px solid var(--ink-subtle);border-radius:3px;background:transparent;cursor:pointer;display:inline-grid;place-content:center;vertical-align:middle}
+.md-check:checked{background:var(--brand-400);border-color:var(--brand-400)}
+.md-check:checked::after{content:"";width:8px;height:4px;border:2px solid #04213a;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.md-toggle{appearance:none;position:relative;width:38px;height:22px;margin:0;border-radius:var(--radius-pill);background:var(--line-200);cursor:pointer;transition:background .15s}
+.md-toggle::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.md-toggle:checked{background:var(--brand-400);box-shadow:0 0 10px rgba(56,182,255,.5)}
+.md-toggle:checked::after{transform:translateX(16px)}
+
+/* Card */
+.md-card{background:linear-gradient(180deg,rgba(15,38,82,.55),rgba(7,21,48,.6));border:1px solid var(--line-200);border-radius:var(--radius-lg);box-shadow:var(--glow)}
+.md-card__title{margin:0;color:var(--accent);font:600 16px/22px var(--font-sans)}
+
+/* KPI strip */
+.md-kpis{display:grid;grid-template-columns:repeat(5,1fr);padding:var(--space-3) 0}
+.md-kpi{display:flex;align-items:center;gap:var(--space-3);padding:4px var(--space-4);border-left:1px solid var(--line-200)}
+.md-kpi:first-child{border-left:0}
+.md-kpi .md-ic{width:40px;height:40px;stroke-width:1.5;color:var(--brand-400)}
+.md-kpi__v{font:600 24px/28px var(--font-sans)}
+.md-kpi__l{color:var(--ink-muted);font-size:13px;line-height:17px}
+.md-kpi--valid .md-ic{color:var(--success)} .md-kpi--valid .md-kpi__v{color:var(--success)}
+.md-kpi--review .md-ic,.md-kpi--review .md-kpi__v{color:var(--warning)}
+.md-kpi--exception .md-ic,.md-kpi--exception .md-kpi__v{color:var(--danger)}
+.md-kpi--data .md-ic{color:var(--success)}
+
+/* Table */
+.md-table-wrap{overflow:auto}
+.md-table{width:100%;border-collapse:collapse;font:500 12px/16px var(--font-condensed);color:var(--ink)}
+.md-table th{position:sticky;top:0;background:var(--bg-800);text-align:left;font:600 10.5px/13px var(--font-condensed);letter-spacing:.5px;text-transform:uppercase;color:var(--ink-muted);padding:8px 7px;border-bottom:1px solid var(--line-200);vertical-align:middle;white-space:nowrap}
+.md-table td{padding:5px 7px;height:30px;border-bottom:1px solid var(--line-100);white-space:nowrap}
+.md-table tbody tr:hover td{background:rgba(15,38,82,.6)}
+.md-table tr[aria-selected="true"] td{background:rgba(30,155,255,.18);border-top:1px solid var(--brand-400);border-bottom:1px solid var(--brand-400)}
+.md-table tr[aria-selected="true"] td:first-child{border-left:1px solid var(--brand-400)}
+.md-table tr[aria-selected="true"] td:last-child{border-right:1px solid var(--brand-400)}
+.md-table .c-check{width:34px;text-align:center} .md-table .c-act{width:30px;text-align:center;color:var(--ink-muted)}
+.md-table .md-badge{width:100%}.md-table .c-act .md-btn{width:24px;height:24px}.md-table td:nth-child(10){max-width:150px;overflow:hidden;text-overflow:ellipsis}.md-table td:nth-child(3){max-width:130px;overflow:hidden;text-overflow:ellipsis}
+
+/* Key-value grid (Extracted values) */
+.md-kv{width:100%;border-collapse:collapse;font:500 12px/16px var(--font-condensed);table-layout:fixed}.md-kv thead th:nth-child(1){width:27%}.md-kv thead th:nth-child(3){width:17%}.md-kv thead th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.md-kv th{text-align:left;font-weight:500;color:var(--ink-muted);padding:6px 6px;border-bottom:1px solid var(--line-100)}
+.md-kv td{padding:6px 6px;border-bottom:1px solid var(--line-100);border-left:1px solid var(--line-100)}
+.md-kv tbody th{color:var(--ink)}
+.md-conf{color:var(--success);font-weight:600}
+.md-notfound{display:inline-flex;align-items:center;gap:4px;color:var(--warning)} .md-notfound .md-ic{width:14px;height:14px}
+
+/* Sidebar nav */
+.md-nav{display:flex;flex-direction:column;padding:var(--space-6) 0}
+.md-nav a{position:relative;display:flex;align-items:center;gap:var(--space-4);height:59px;padding:0 var(--space-6);color:var(--ink);text-decoration:none;font:500 16px/20px var(--font-sans)}
+.md-nav a .md-ic{width:24px;height:24px;color:var(--ink-muted)}
+.md-nav a:hover{background:rgba(15,38,82,.6)}
+.md-nav a[aria-current="page"]{background:linear-gradient(90deg,rgba(30,155,255,.35),rgba(15,38,82,.4));font-weight:600}
+.md-nav a[aria-current="page"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--brand-400);box-shadow:0 0 10px var(--brand-400)}
+.md-nav a[aria-current="page"] .md-ic{color:var(--ink)}
+
+/* Avatar / user */
+.md-user{display:flex;align-items:center;gap:var(--space-3)}
+.md-avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--radius-pill);border:1.5px solid var(--brand-400);background:var(--bg-700);font:600 15px var(--font-sans)}
+.md-user__n{font-weight:500;font-size:13px;line-height:17px} .md-user__r{color:var(--ink-muted);font-size:12.5px}
+
+/* Breadcrumb */
+.md-crumbs{display:flex;align-items:center;gap:6px;color:var(--ink-muted);font-size:13px}
+.md-crumbs a{color:inherit;text-decoration:none} .md-crumbs a:hover{color:var(--ink)}
+.md-crumbs [aria-current]{color:var(--ink)} .md-crumbs .md-ic{width:13px;height:13px}
+
+/* Pipeline step */
+.md-step{display:flex;align-items:center;gap:var(--space-4)}
+.md-step .md-ic{width:52px;height:52px;stroke-width:1.3;color:var(--ink-muted)}
+.md-step__t{font:600 18px/22px var(--font-sans)} .md-step__s{color:var(--ink-muted);font-size:13.5px}
+.md-step--active .md-ic{color:var(--brand-400);filter:drop-shadow(0 0 6px rgba(56,182,255,.7))}
+.md-step--active .md-step__t{color:var(--brand-400)}
+.md-arrows{display:flex;color:var(--brand-400)} .md-arrows .md-ic{width:20px;height:28px;margin-left:-8px;stroke-width:2.2}
+.md-arrows .md-ic:nth-child(1){opacity:.45}.md-arrows .md-ic:nth-child(2){opacity:.7}
+
+/* ===== Page layout ===== */
+
+html,body{margin:0;background:var(--bg-900)}
+.pg-app{min-height:100vh;display:grid;grid-template-columns:196px minmax(0,1fr) 420px;grid-template-rows:auto 1fr auto;grid-template-areas:"head head head" "side main right" "foot foot foot";background:radial-gradient(1200px 600px at 60% -10%,rgba(30,90,180,.25),transparent 60%),var(--bg-900)}
+.pg-head{grid-area:head;display:flex;align-items:center;gap:var(--space-6);padding:14px var(--space-6);background:var(--bg-800);border-bottom:1px solid var(--line-200);box-shadow:0 1px 18px rgba(30,155,255,.15)}
+.pg-brand{display:flex;align-items:center;gap:14px;padding-right:var(--space-6);border-right:1px solid var(--line-200)}
+.pg-logo{width:62px;height:62px;stroke-width:1.2;color:var(--ink)}
+.pg-wordmark{font:700 52px/1 var(--font-sans);letter-spacing:-.5px}.pg-wordmark b{color:var(--accent);font-weight:700}
+.pg-title{flex:1;min-width:0}.pg-title h1{margin:0;font:500 28px/34px var(--font-sans)}.pg-title p{margin:2px 0 0;color:var(--brand-400);font-size:13.5px}
+.pg-gsearch{width:260px;flex:none}
+.pg-bell{position:relative;width:40px;height:40px}.pg-bell .md-ic{width:24px;height:24px}.pg-bell i{position:absolute;top:7px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--danger)}
+.pg-tag{font:600 10px/15px var(--font-sans);letter-spacing:1.6px;text-transform:uppercase;color:var(--ink-muted);padding-left:var(--space-4);border-left:1px solid var(--line-200)}
+.pg-side{grid-area:side;display:flex;flex-direction:column;justify-content:space-between;background:var(--bg-800);border-right:1px solid var(--line-200)}
+.pg-motto{margin:0;padding:var(--space-6);font:600 11px/17px var(--font-sans);letter-spacing:3px;text-transform:uppercase;color:var(--brand-400)}
+.pg-motto span{display:block;width:28px;height:1px;background:var(--ink-muted);margin-bottom:var(--space-4)}
+.pg-main{grid-area:main;display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-3);min-width:0}
+.pg-project{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-3)}
+.pg-building{width:140px;height:80px;border-radius:var(--radius-sm);flex:none}
+.pg-proj-name{flex:1}.pg-proj-name h2{margin:0;font:600 23px/28px var(--font-sans)}.pg-proj-name p{margin:6px 0 0;color:var(--ink-muted);font-size:14px}.pg-proj-name p span{margin:0 6px;color:var(--line-200)}
+.pg-meta{display:flex;margin:0}.pg-meta div{padding:0 var(--space-6);border-left:1px solid var(--line-200)}.pg-meta dt{color:var(--ink-muted);font-size:12.5px}.pg-meta dd{margin:6px 0 0;font-size:15px}
+.pg-toolbar{flex-wrap:nowrap}.pg-toolbar .pg-tsearch{flex:1;min-width:100px}
+.pg-table{flex:1}
+.pg-right{grid-area:right;min-width:0;display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-3) var(--space-3) var(--space-3) 0}
+.pg-panel{padding:var(--space-3);display:flex;flex-direction:column;gap:var(--space-3)}
+.pg-panel-h{display:flex;align-items:center;justify-content:space-between}
+.pg-pager{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink)}.pg-pager span{display:flex;align-items:center;gap:2px}.pg-pager span .md-ic{width:13px;height:13px}
+.pg-doc{border:1px solid var(--line-200);border-radius:var(--radius-md);overflow:hidden;background:var(--bg-700)}
+.pg-sheet{display:block;width:100%;height:auto}
+.pg-doc-f{display:flex;align-items:center;gap:var(--space-2);padding:8px var(--space-3);font-size:13px}
+.pg-pdf{font:700 8px/1 var(--font-sans);background:#e5323f;color:#fff;padding:4px 3px;border-radius:2px}.pg-page{margin-left:auto}
+.pg-ev{margin-top:var(--space-1)}.pg-hl{display:flex;align-items:center;gap:var(--space-2);font-size:13px}
+.pg-acts{display:grid;grid-template-columns:auto auto 1fr;gap:var(--space-2)}.pg-acts .md-btn,.pg-final .md-btn{padding:0 12px;min-width:0;font-size:13.5px}.pg-final .md-btn--lg{font-size:15px}
+.pg-final{display:grid;grid-template-columns:auto 1fr;gap:var(--space-3)}
+.pg-foot{grid-area:foot;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-4) var(--space-6) var(--space-4) 56px;background:var(--bg-800);border-top:1px solid var(--line-200)}
+.pg-target{font:700 30px/1 var(--font-sans);letter-spacing:.5px}
+.pg-partner{display:flex;flex-direction:column;line-height:1}.pg-partner b{color:var(--brand-400);font-size:20px}.pg-partner span{font-size:28px;font-weight:500}
+@media (max-width:1400px){.pg-tag{display:none}.pg-app{grid-template-columns:180px minmax(0,1fr) 400px}}
+@media (max-width:1100px){.pg-toolbar{flex-wrap:wrap}.pg-app{grid-template-columns:1fr;grid-template-areas:"head" "main" "right" "foot"}.pg-side{display:none}.pg-right{padding:0 var(--space-3) var(--space-3)}.pg-head{flex-wrap:wrap}.pg-gsearch{width:100%;order:9}.md-kpis{grid-template-columns:repeat(3,1fr);row-gap:var(--space-3)}.pg-foot{flex-wrap:wrap;padding-left:var(--space-6)}.md-arrows{display:none}}
+@media (max-width:640px){.pg-head{padding:12px 16px;gap:12px}.pg-title{flex-basis:100%;order:5}.pg-tsearch{flex-basis:100%}.pg-brand{border:0;padding:0}.pg-wordmark{font-size:34px}.pg-logo{width:40px;height:40px}.pg-title h1{font-size:20px;line-height:26px}.pg-main{padding:var(--space-3) 16px}.pg-right{padding:0 16px 16px}.pg-project{flex-wrap:wrap}.pg-meta{width:100%}.pg-meta div{padding:0 12px}.pg-meta div:first-child{border:0;padding-left:0}.md-kpis{grid-template-columns:1fr 1fr}.md-kpi{border-left:0}.pg-acts,.pg-final{grid-template-columns:1fr}}
+
+</style></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M3 10h18"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5h7M8.5 16h7"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/><circle cx="12" cy="12" r="6.5"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 10"/><path d="M12 12v8M9 14.5l3-3 3 3"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M8 16.5v-4M12 16.5v-8M16 16.5v-6"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol><symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol><symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.8 2.8L16.2 9.5"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.3" r=".6" fill="currentColor"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M3.5 5h17l-6.5 8v6l-4 1.5V13z"/></symbol><symbol id="i-dots-h" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="18" cy="12" r="1" fill="currentColor"/></symbol><symbol id="i-dots-v" viewBox="0 0 24 24"><circle cx="12" cy="6" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="18" r="1" fill="currentColor"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/><path d="M4 22h16"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></symbol><symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-docs" viewBox="0 0 24 24"><rect x="7" y="7" width="13" height="14" rx="1.5"/><path d="M4 17V4.5A1.5 1.5 0 0 1 5.5 3H16"/><path d="M10 11.5h7M10 15h7"/></symbol><symbol id="i-logo" viewBox="0 0 24 24"><path d="M7 3.5h8l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 7 20z"/><path d="M15 3.5v4h4"/><path d="M10 10h6M10 13h6M10 16h4"/><path d="M2.5 7V2.5H7M2.5 17v4.5H7M21.5 2.5v0"/></symbol><symbol id="i-doc-check" viewBox="0 0 24 24"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5h7M8.5 16h4"/></symbol></svg>
+<div class="md-root pg-app">
+<header class="pg-head">
+  <div class="pg-brand"><svg class="md-ic pg-logo" aria-hidden="true"><use href="#i-logo"/></svg><span class="pg-wordmark">Max<b>Data</b></span></div>
+  <div class="pg-title"><h1>Extraction Review &amp; <i>Import</i></h1><p>Review, validate, and approve structured asset data before loading into IBM Maximo.</p></div>
+  <label class="md-search md-search--lg pg-gsearch"><svg class="md-ic " aria-hidden="true"><use href="#i-search"/></svg><input placeholder="Search projects, files, or keywords…" aria-label="Global search"></label>
+  <button class="md-btn md-btn--icon md-btn--ghost pg-bell" aria-label="Notifications, 1 unread"><svg class="md-ic " aria-hidden="true"><use href="#i-bell"/></svg><i></i></button>
+  <div class="md-user"><span class="md-avatar">JD</span><div><div class="md-user__n">Jane Doe</div><div class="md-user__r">Project Manager</div></div><svg class="md-ic " aria-hidden="true"><use href="#i-chev-d"/></svg></div>
+  <div class="pg-tag">Build<br>Operate<br>Transform</div><div class="pg-tag">A smarter<br>tomorrow<br>with data</div>
+</header>
+<nav class="pg-side" aria-label="Primary"><div class="md-nav"><a href="#"><svg class="md-ic " aria-hidden="true"><use href="#i-home"/></svg>Dashboard</a><a href="#"><svg class="md-ic " aria-hidden="true"><use href="#i-folder"/></svg>Projects</a><a href="#"><svg class="md-ic " aria-hidden="true"><use href="#i-file"/></svg>Document Intake</a><a href="#"><svg class="md-ic " aria-hidden="true"><use href="#i-gear"/></svg>Extraction</a><a href="#" aria-current="page"><svg class="md-ic " aria-hidden="true"><use href="#i-search"/></svg>Review</a><a href="#"><svg class="md-ic " aria-hidden="true"><use href="#i-shield"/></svg>Validation</a><a href="#"><svg class="md-ic " aria-hidden="true"><use href="#i-upload"/></svg>Import</a><a href="#"><svg class="md-ic " aria-hidden="true"><use href="#i-chart"/></svg>Reports</a></div>
+  <p class="pg-motto"><span></span>Project<br>documents<br>today.<br>A smarter<br>tomorrow.</p></nav>
+<main class="pg-main">
+  <nav class="md-crumbs" aria-label="Breadcrumb"><a href="#">Projects</a><svg class="md-ic " aria-hidden="true"><use href="#i-chev-r"/></svg><a href="#">Riverside Medical Campus</a><svg class="md-ic " aria-hidden="true"><use href="#i-chev-r"/></svg><span aria-current="page">Extraction Review</span></nav>
+  <section class="md-card pg-project">
+    <svg class="pg-building" viewBox="0 0 140 80" role="img" aria-label="Project building"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa6e6"/><stop offset="1" stop-color="#cfe6f7"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a6fb3"/><stop offset="1" stop-color="#9fd0f2"/></linearGradient></defs><rect width="140" height="80" fill="url(#sky)"/><rect x="18" y="22" width="62" height="52" fill="#e9eef3"/><g fill="url(#glass)"><rect x="22" y="26" width="8" height="6"/><rect x="32" y="26" width="8" height="6"/><rect x="42" y="26" width="8" height="6"/><rect x="52" y="26" width="8" height="6"/><rect x="62" y="26" width="8" height="6"/><rect x="72" y="26" width="8" height="6"/><rect x="22" y="35" width="8" height="6"/><rect x="32" y="35" width="8" height="6"/><rect x="42" y="35" width="8" height="6"/><rect x="52" y="35" width="8" height="6"/><rect x="62" y="35" width="8" height="6"/><rect x="72" y="35" width="8" height="6"/><rect x="22" y="44" width="8" height="6"/><rect x="32" y="44" width="8" height="6"/><rect x="42" y="44" width="8" height="6"/><rect x="52" y="44" width="8" height="6"/><rect x="62" y="44" width="8" height="6"/><rect x="72" y="44" width="8" height="6"/><rect x="22" y="53" width="8" height="6"/><rect x="32" y="53" width="8" height="6"/><rect x="42" y="53" width="8" height="6"/><rect x="52" y="53" width="8" height="6"/><rect x="62" y="53" width="8" height="6"/><rect x="72" y="53" width="8" height="6"/><rect x="22" y="62" width="8" height="6"/><rect x="32" y="62" width="8" height="6"/><rect x="42" y="62" width="8" height="6"/><rect x="52" y="62" width="8" height="6"/><rect x="62" y="62" width="8" height="6"/><rect x="72" y="62" width="8" height="6"/></g><rect x="76" y="12" width="46" height="62" fill="#dfe6ec"/><g fill="url(#glass)"><rect x="80" y="16" width="7" height="5.5"/><rect x="89" y="16" width="7" height="5.5"/><rect x="98" y="16" width="7" height="5.5"/><rect x="107" y="16" width="7" height="5.5"/><rect x="116" y="16" width="7" height="5.5"/><rect x="80" y="24" width="7" height="5.5"/><rect x="89" y="24" width="7" height="5.5"/><rect x="98" y="24" width="7" height="5.5"/><rect x="107" y="24" width="7" height="5.5"/><rect x="116" y="24" width="7" height="5.5"/><rect x="80" y="32" width="7" height="5.5"/><rect x="89" y="32" width="7" height="5.5"/><rect x="98" y="32" width="7" height="5.5"/><rect x="107" y="32" width="7" height="5.5"/><rect x="116" y="32" width="7" height="5.5"/><rect x="80" y="40" width="7" height="5.5"/><rect x="89" y="40" width="7" height="5.5"/><rect x="98" y="40" width="7" height="5.5"/><rect x="107" y="40" width="7" height="5.5"/><rect x="116" y="40" width="7" height="5.5"/><rect x="80" y="48" width="7" height="5.5"/><rect x="89" y="48" width="7" height="5.5"/><rect x="98" y="48" width="7" height="5.5"/><rect x="107" y="48" width="7" height="5.5"/><rect x="116" y="48" width="7" height="5.5"/><rect x="80" y="56" width="7" height="5.5"/><rect x="89" y="56" width="7" height="5.5"/><rect x="98" y="56" width="7" height="5.5"/><rect x="107" y="56" width="7" height="5.5"/><rect x="116" y="56" width="7" height="5.5"/><rect x="80" y="64" width="7" height="5.5"/><rect x="89" y="64" width="7" height="5.5"/><rect x="98" y="64" width="7" height="5.5"/><rect x="107" y="64" width="7" height="5.5"/><rect x="116" y="64" width="7" height="5.5"/></g><rect x="0" y="72" width="140" height="8" fill="#6c8a6a"/><circle cx="10" cy="68" r="6" fill="#3f6b3c"/><circle cx="130" cy="68" r="7" fill="#3f6b3c"/></svg>
+    <div class="pg-proj-name"><h2>Riverside Medical Campus</h2><p>Healthcare <span>|</span> New Build <span>|</span> Handover Phase</p></div>
+    <dl class="pg-meta"><div><dt>Project ID</dt><dd>RMC-001</dd></div><div><dt>Start Date</dt><dd>12 Mar 2024</dd></div><div><dt>Target Go-Live</dt><dd>30 Apr 2024</dd></div></dl>
+  </section>
+  <section class="md-card md-kpis" aria-label="Summary">
+    <div class="md-kpi"><svg class="md-ic " aria-hidden="true"><use href="#i-doc-check"/></svg><div><div class="md-kpi__v">245</div><div class="md-kpi__l">Documents Processed</div></div></div>
+    <div class="md-kpi md-kpi--data"><svg class="md-ic " aria-hidden="true"><use href="#i-db"/></svg><div><div class="md-kpi__v">1,096</div><div class="md-kpi__l">Assets Extracted</div></div></div>
+    <div class="md-kpi md-kpi--valid"><svg class="md-ic " aria-hidden="true"><use href="#i-check-c"/></svg><div><div class="md-kpi__v">975</div><div class="md-kpi__l">Ready for Import<br>(89%)</div></div></div>
+    <div class="md-kpi md-kpi--review"><svg class="md-ic " aria-hidden="true"><use href="#i-warn"/></svg><div><div class="md-kpi__v">73</div><div class="md-kpi__l">Needs Review<br>(7%)</div></div></div>
+    <div class="md-kpi md-kpi--exception"><svg class="md-ic " aria-hidden="true"><use href="#i-alert"/></svg><div><div class="md-kpi__v">48</div><div class="md-kpi__l">Exceptions<br>(4%)</div></div></div>
+  </section>
+  <div class="md-chips pg-toolbar">
+    <button class="md-chip" aria-pressed="true">All Records (1,096)</button>
+    <button class="md-chip md-chip--valid" aria-pressed="false"><svg class="md-ic " aria-hidden="true"><use href="#i-check-c"/></svg>Ready for Import (975)</button>
+    <button class="md-chip md-chip--review" aria-pressed="false"><svg class="md-ic " aria-hidden="true"><use href="#i-warn"/></svg>Needs Review (73)</button>
+    <button class="md-chip md-chip--exception" aria-pressed="false"><svg class="md-ic " aria-hidden="true"><use href="#i-alert"/></svg>Exceptions (48)</button>
+    <button class="md-chip md-chip--duplicate" aria-pressed="false"><svg class="md-ic " aria-hidden="true"><use href="#i-copy"/></svg>Duplicates (12)</button>
+    <label class="md-search pg-tsearch"><svg class="md-ic " aria-hidden="true"><use href="#i-search"/></svg><input placeholder="Search extracted data…" aria-label="Search extracted data"></label>
+    <button class="md-chip"><svg class="md-ic " aria-hidden="true"><use href="#i-filter"/></svg>Filters</button>
+    <button class="md-chip" aria-label="More"><svg class="md-ic " aria-hidden="true"><use href="#i-dots-h"/></svg></button>
+  </div>
+  <section class="md-card md-table-wrap pg-table"><table class="md-table"><thead><tr><th class="c-check"><input type="checkbox" class="md-check" aria-label="Select all"></th><th>Asset Tag</th><th>Description</th><th>Location</th><th>Asset Type</th><th>Manufacturer</th><th>Model</th><th>Serial No.</th><th>Warranty<br>Expiry</th><th>Source Document</th><th>Validation Status</th><th class="c-act">⋯</th></tr></thead><tbody><tr><td class="c-check"><input type="checkbox" class="md-check" aria-label="Select AHU-001"></td><td>AHU-001</td><td>Air Handling Unit</td><td>BLDG A - Roof</td><td>HVAC</td><td>Trane</td><td>TAM9</td><td>SN784521</td><td>15 Mar 2029</td><td>CHW_AHU_Manual.pdf</td><td><span class="md-badge md-badge--valid"><svg class="md-ic " aria-hidden="true"><use href="#i-check-c"/></svg><span>Valid</span></span></td><td class="c-act"><button class="md-btn md-btn--icon md-btn--ghost" aria-label="Row actions"><svg class="md-ic " aria-hidden="true"><use href="#i-dots-v"/></svg></button></td></tr><tr><td class="c-check"><input type="checkbox" class="md-check" aria-label="Select CHWP-001"></td><td>CHWP-001</td><td>Chilled Water Pump</td><td>Level 1 - Mech</td><td>Pump</td><td>Grundfos</td><td>TP 100</td><td>98234711</td><td>22 Aug 2028</td><td>BMS_Control_Drawing.dwg</td><td><span class="md-badge md-badge--valid"><svg class="md-ic " aria-hidden="true"><use href="#i-check-c"/></svg><span>Valid</span></span></td><td class="c-act"><button class="md-btn md-btn--icon md-btn--ghost" aria-label="Row actions"><svg class="md-ic " aria-hidden="true"><use href="#i-dots-v"/></svg></button></td></tr><tr><td class="c-check"><input type="checkbox" class="md-check" aria-label="Select BO-001"></td><td>BO-001</td><td>Boiler</td><td>Plant Room 1</td><td>Boiler</td><td>Viessmann</td><td>Vitomax 200</td><td>7456231</td><td>10 Nov 2027</td><td>Boiler_Specification.pdf</td><td><span class="md-badge md-badge--valid"><svg class="md-ic " aria-hidden="true"><use href="#i-check-c"/></svg><span>Valid</span></span></td><td class="c-act"><button class="md-btn md-btn--icon md-btn--ghost" aria-label="Row actions"><svg class="md-ic " aria-hidden="true"><use href="#i-dots-v"/></svg></button></td></tr><tr><td class="c-check"><input type="checkbox" class="md-check" aria-label="Select CT-001"></td><td>CT-001</td><td>Cooling Tower</td><td>Roof - North</td><td>Cooling Tower</td><td>BAC</td><td>Series 3000</td><td>CT88921</td><td>05 Jun 2028</td><td>Mechanical_Schedule.pdf</td><td><span class="md-badge md-badge--valid"><svg class="md-ic " aria-hidden="true"><use href="#i-check-c"/></svg><span>Valid</span></span></td><td class="c-act"><button class="md-btn md-btn--icon md-btn--ghost" aria-label="Row actions"><svg class="md-ic " aria-hidden="true"><use href="#i-dots-v"/></svg></button></td></tr><tr aria-selected="true"><td class="c-check"><input type="checkbox" class="md-check" aria-label="Select P-101" checked></td><td>P-101</td><td>Domestic Water Pump</td><td>Level 2 - Plant</td><td>Pump</td><td>Xylem</td><td>e-SV</td><td>4587123</td><td>–</td><td>Pump_Curve.pdf</td><td><span class="md-badge md-badge--missing"><svg class="md-ic " aria-hidden="true"><use href="#i-warn"/></svg><span>Missing Field</span></span></td><td class="c-act"><button class="md-btn md-btn--icon md-btn--ghost" aria-label="Row actions"><svg class="md-ic " aria-hidden="true"><use href="#i-dots-v"/></svg></button></td></tr><tr><td class="c-check"><input type="checkbox" class="md-check" aria-label="Select AHU-002"></td><td>AHU-002</td><td>Air Handling Unit</td><td>BLDG B - Roof</td><td>HVAC</td><td>Trane</td><td>TAM9</td><td>SN784522</td><td>15 Mar 2029</td><td>CHW_AHU_Manual.pdf</td><td><span class="md-badge md-badge--valid"><svg class="md-ic " aria-hidden="true"><use href="#i-check-c"/></svg><span>Valid</span></span></td><td class="c-act"><button class="md-btn md-btn--icon md-btn--ghost" aria-label="Row actions"><svg class="md-ic " aria-hidden="true"><use href="#i-dots-v"/></svg></button></td></tr><tr><td class="c-check"><input type="checkbox" class="md-check" aria-label="Select FCU-201"></td><td>FCU-201</td><td>Fan Coil Unit</td><td>Level 2</td><td>FCU</td><td>Daikin</td><td>FXDQ20</td><td>D556231</td><td>18 Jan 2028</td><td>As-Built_Drawings.dwg</td><td><span class="md-badge md-badge--valid"><svg class="md-ic " aria-hidden="true"><use href="#i-check-c"/></svg><span>Valid</span></span></td><td class="c-act"><button class="md-btn md-btn--icon md-btn--ghost" aria-label="Row actions"><svg class="md-ic " aria-hidden="true"><use href="#i-dots-v"/></svg></button></td></tr><tr><td class="c-check"><input type="checkbox" class="md-check" aria-label="Select VAV-101"></td><td>VAV-101</td><td>VAV Box</td><td>Level 3</td><td>VAV</td><td>Siemens</td><td>GDB181.1E</td><td>Q782311</td><td>–</td><td>Technical_Datasheet.pdf</td><td><span class="md-badge md-badge--review"><svg class="md-ic " aria-hidden="true"><use href="#i-alert"/></svg><span>Review</span></span></td><td class="c-act"><button class="md-btn md-btn--icon md-btn--ghost" aria-label="Row actions"><svg class="md-ic " aria-hidden="true"><use href="#i-dots-v"/></svg></button></td></tr><tr><td class="c-check"><input type="checkbox" class="md-check" aria-label="Select GEN-001"></td><td>GEN-001</td><td>Generator</td><td>External - East</td><td>Generator</td><td>Caterpillar</td><td>C32</td><td>CAT03211</td><td>12 Sep 2028</td><td>Warranty_Contract.pdf</td><td><span class="md-badge md-badge--valid"><svg class="md-ic " aria-hidden="true"><use href="#i-check-c"/></svg><span>Valid</span></span></td><td class="c-act"><button class="md-btn md-btn--icon md-btn--ghost" aria-label="Row actions"><svg class="md-ic " aria-hidden="true"><use href="#i-dots-v"/></svg></button></td></tr><tr><td class="c-check"><input type="checkbox" class="md-check" aria-label="Select P-101A"></td><td>P-101A</td><td>Domestic Water Pump</td><td>Level 2 - Plant</td><td>Pump</td><td>Xylem</td><td>e-SV</td><td>4587123</td><td>–</td><td>Pump_Install_Guide.pdf</td><td><span class="md-badge md-badge--duplicate"><svg class="md-ic " aria-hidden="true"><use href="#i-copy"/></svg><span>Duplicate</span></span></td><td class="c-act"><button class="md-btn md-btn--icon md-btn--ghost" aria-label="Row actions"><svg class="md-ic " aria-hidden="true"><use href="#i-dots-v"/></svg></button></td></tr><tr><td class="c-check"><input type="checkbox" class="md-check" aria-label="Select COMP-001"></td><td>COMP-001</td><td>Air Compressor</td><td>Level 1</td><td>Compressor</td><td>Atlas Copco</td><td>GA 110</td><td>AC99871</td><td>20 Feb 2027</td><td>Commissioning_Report.pdf</td><td><span class="md-badge md-badge--review"><svg class="md-ic " aria-hidden="true"><use href="#i-alert"/></svg><span>Review</span></span></td><td class="c-act"><button class="md-btn md-btn--icon md-btn--ghost" aria-label="Row actions"><svg class="md-ic " aria-hidden="true"><use href="#i-dots-v"/></svg></button></td></tr><tr><td class="c-check"><input type="checkbox" class="md-check" aria-label="Select T-001"></td><td>T-001</td><td>Expansion Tank</td><td>Plant Room 1</td><td>Tank</td><td>Reflex</td><td>NG 300</td><td>7834412</td><td>–</td><td>P&amp;ID_Sheet.pdf</td><td><span class="md-badge md-badge--valid"><svg class="md-ic " aria-hidden="true"><use href="#i-check-c"/></svg><span>Valid</span></span></td><td class="c-act"><button class="md-btn md-btn--icon md-btn--ghost" aria-label="Row actions"><svg class="md-ic " aria-hidden="true"><use href="#i-dots-v"/></svg></button></td></tr></tbody></table></section>
+</main>
+<aside class="pg-right">
+  <section class="md-card pg-panel">
+    <div class="pg-panel-h"><h2 class="md-card__title">Source Document Preview</h2>
+      <div class="pg-pager"><button class="md-btn md-btn--icon" aria-label="Previous document"><svg class="md-ic " aria-hidden="true"><use href="#i-chev-l"/></svg></button><span><svg class="md-ic " aria-hidden="true"><use href="#i-chev-l"/></svg> 1/3 <svg class="md-ic " aria-hidden="true"><use href="#i-chev-r"/></svg></span><button class="md-btn md-btn--icon" aria-label="Next document"><svg class="md-ic " aria-hidden="true"><use href="#i-chev-r"/></svg></button></div></div>
+    <div class="pg-doc"><svg class="pg-sheet" viewBox="0 0 400 200" role="img" aria-label="Pump data sheet, page 1"><rect width="400" height="200" fill="#f4f5f2"/><g stroke="#b8bcb5" stroke-width=".6" fill="none"><path d="M14 8v184M26 8v184"/><path d="M14 20h12"/><path d="M14 34h12"/><path d="M14 48h12"/><path d="M14 62h12"/><path d="M14 76h12"/><path d="M14 90h12"/><path d="M14 104h12"/><path d="M14 118h12"/><path d="M14 132h12"/><path d="M14 146h12"/><path d="M14 160h12"/><path d="M14 174h12"/><rect x="232" y="128" width="150" height="56"/><path d="M232 142h150M232 156h150M232 170h150M290 128v56"/></g><text x="94" y="30" font-family="Barlow,Arial" font-weight="700" font-size="13" fill="#1b1f24">PUMP DATA SHEET</text><g font-family="Barlow,Arial" font-weight="700" fill="#0b2a12"><rect x="94" y="40" width="64" height="24" rx="2" fill="#8de89c" stroke="#2fd46b"/><text x="102" y="58" font-size="17">P-101</text><text x="94" y="86" font-size="13" fill="#1b1f24">Model:</text><rect x="140" y="72" width="58" height="20" rx="2" fill="#8de89c" stroke="#2fd46b"/><text x="148" y="87" font-size="13">e-SV</text><text x="94" y="114" font-size="13" fill="#1b1f24">SN:</text><rect x="118" y="100" width="72" height="20" rx="2" fill="#8de89c" stroke="#2fd46b"/><text x="124" y="115" font-size="13">4587123</text></g><g fill="none" stroke="#3a3f45" stroke-width="1.1"><circle cx="300" cy="78" r="34"/><circle cx="300" cy="78" r="22"/><circle cx="300" cy="78" r="6"/><rect x="246" y="64" width="20" height="28"/><rect x="334" y="64" width="30" height="28"/><path d="M270 112h60v12h-60zM286 30v14h28V30"/><path d="M276 50l-6-6M324 50l6-6M276 106l-6 6M324 106l6 6"/></g><g font-family="Barlow,Arial" font-size="6" fill="#6b7076"><text x="40" y="150">Rated flow ..... 12.0 m³/h</text><text x="40" y="160">Rated head ..... 48 m</text><text x="40" y="170">Motor .......... 3.0 kW / 2900 rpm</text><text x="40" y="180">Fluid .......... Potable water</text></g></svg><div class="pg-doc-f"><span class="pg-pdf">PDF</span>Pump_Curve.pdf<span class="pg-page">Page 1 of 3</span></div></div>
+    <div class="pg-panel-h pg-ev"><h2 class="md-card__title">Extracted Values</h2><label class="pg-hl">Source Highlight <input type="checkbox" class="md-toggle" checked></label></div>
+    <table class="md-kv"><thead><tr><th>Field</th><th>Extracted Value</th><th>Confidence</th><th>Suggested Value</th></tr></thead><tbody><tr><th scope="row">Asset Tag</th><td>P-101</td><td class="md-conf">98%</td><td>P-101</td></tr><tr><th scope="row">Description</th><td>Domestic Water Pump</td><td class="md-conf">95%</td><td>Domestic Water Pump</td></tr><tr><th scope="row">Location</th><td>Level 2 - Plant</td><td class="md-conf">87%</td><td>Level 2 - Plant</td></tr><tr><th scope="row">Asset Type</th><td>Pump</td><td class="md-conf">96%</td><td>Pump</td></tr><tr><th scope="row">Manufacturer</th><td>Xylem</td><td class="md-conf">93%</td><td>Xylem</td></tr><tr><th scope="row">Model</th><td>e-SV</td><td class="md-conf">92%</td><td>e-SV</td></tr><tr><th scope="row">Serial No.</th><td>4587123</td><td class="md-conf">91%</td><td>4587123</td></tr><tr><th scope="row">Warranty Expiry</th><td><span class="md-notfound"><svg class="md-ic " aria-hidden="true"><use href="#i-alert"/></svg>Not found</span></td><td>–</td><td><button class="md-select">Select value… <svg class="md-ic " aria-hidden="true"><use href="#i-chev-d"/></svg></button></td></tr></tbody></table>
+    <div class="pg-acts"><button class="md-btn"><svg class="md-ic " aria-hidden="true"><use href="#i-pen"/></svg>Edit Field</button><button class="md-btn"><svg class="md-ic " aria-hidden="true"><use href="#i-copy"/></svg>Mark as Duplicate</button><button class="md-btn md-btn--success"><svg class="md-ic " aria-hidden="true"><use href="#i-check"/></svg>Approve</button></div>
+  </section>
+  <div class="pg-final"><button class="md-btn md-btn--lg"><svg class="md-ic " aria-hidden="true"><use href="#i-file"/></svg>Export Review Report</button><button class="md-btn md-btn--primary md-btn--lg">Import to Maximo <svg class="md-ic " aria-hidden="true"><use href="#i-arrow-r"/></svg></button></div>
+</aside>
+<footer class="pg-foot">
+  <div class="md-step"><svg class="md-ic " aria-hidden="true"><use href="#i-docs"/></svg><div><div class="md-step__t">Project Documents</div><div class="md-step__s">Drawings | Manuals | Contracts</div></div></div>
+  <div class="md-arrows"><svg class="md-ic " aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="md-ic " aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="md-ic " aria-hidden="true"><use href="#i-chev-r"/></svg></div>
+  <div class="md-step"><svg class="md-ic " aria-hidden="true"><use href="#i-db"/></svg><div><div class="md-step__t">Extracted Data</div><div class="md-step__s">AI-powered data extraction</div></div></div>
+  <div class="md-arrows"><svg class="md-ic " aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="md-ic " aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="md-ic " aria-hidden="true"><use href="#i-chev-r"/></svg></div>
+  <div class="md-step md-step--active"><svg class="md-ic " aria-hidden="true"><use href="#i-search"/></svg><div><div class="md-step__t">Review &amp; Validation</div><div class="md-step__s">Verify | Correct | Approve</div></div></div>
+  <div class="md-arrows"><svg class="md-ic " aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="md-ic " aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="md-ic " aria-hidden="true"><use href="#i-chev-r"/></svg></div>
+  <div class="pg-target">IBM Maximo</div>
+  <div class="pg-partner"><b>eSolutions</b><span>maximo</span></div>
+</footer>
+</div>
+<script>
+// Light interactivity: filter chips, row selection
+document.querySelectorAll('.pg-toolbar .md-chip[aria-pressed]').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('.pg-toolbar .md-chip[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed','true');}));
+document.querySelectorAll('.md-table tbody tr').forEach(r=>r.addEventListener('click',e=>{
+  if(e.target.closest('button'))return;const on=r.getAttribute('aria-selected')!=='true';r.toggleAttribute('aria-selected',on);if(on)r.setAttribute('aria-selected','true');r.querySelector('.md-check').checked=on;}));
+</script>
+</body></html>

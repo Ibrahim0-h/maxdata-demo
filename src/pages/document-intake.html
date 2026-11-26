@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" data-theme="blue">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#040b1c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b63d6'/%3E%3Cpath d='M8 23V9l8 9 8-9v14' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <script>
+    // Apply the stored theme before first paint so the default palette never flashes.
+    (function () {
+      var root = document.documentElement;
+      var pref = 'blue';
+      try { pref = localStorage.getItem('maxdata.theme') || 'blue'; } catch (e) {}
+      var system = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'daylight' : 'blue';
+      root.setAttribute('data-theme', pref === 'auto' ? system : pref);
+    })();
+  </script>
+  <script>
+    // Demo session guard: redirect before paint when there is no signed-in user.
+    (function () {
+      try {
+        if (localStorage.getItem('maxdata.session') || sessionStorage.getItem('maxdata.session')) return;
+      } catch (e) {}
+      var page = location.pathname.split('/').pop();
+      if (page !== 'document-intake.html' && page !== 'extraction-review.html') page = 'document-intake.html';
+      location.replace('login.html?next=' + encodeURIComponent(page));
+    })();
+  </script>
+  <title><%= htmlWebpackPlugin.options.title %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<%= icons %>
+
+<div class="md-root wk-app wk-intake">
+  <header class="wk-bar">
+    <a class="wk-brand" href="document-intake.html" aria-label="MaxData home">
+      <svg class="md-ic wk-logo" aria-hidden="true"><use href="#i-logo"/></svg>
+      <span class="wk-wordmark">Max<b>Data</b></span>
+    </a>
+
+    <button class="wk-project" type="button" aria-label="Switch project">
+      <span class="wk-project__text">
+        <span class="wk-project__name" id="projName">Riverside Medical Campus</span>
+        <span class="wk-project__meta" id="projMeta">Healthcare <span>|</span> New Build <span>|</span> Handover Phase</span>
+      </span>
+      <svg class="md-ic" aria-hidden="true"><use href="#i-chev-d"/></svg>
+    </button>
+
+    <label class="md-search wk-search">
+      <svg class="md-ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <input placeholder="Search projects, folders, documents…" aria-label="Global search">
+      <kbd>⌘K</kbd>
+    </label>
+
+    <div class="wk-bar__end">
+      <div class="wk-live" role="status" aria-live="polite">
+        <span class="wk-live__dot" aria-hidden="true"></span>
+        <span class="wk-live__text">
+          <b id="projStatus">Scanning in progress</b>
+          <small id="projSub">Ingesting project documents…</small>
+        </span>
+      </div>
+      <div data-theme-picker></div>
+      <button class="md-btn md-btn--icon md-btn--ghost wk-bell" aria-label="Notifications, 1 unread">
+        <svg class="md-ic" aria-hidden="true"><use href="#i-bell"/></svg><i></i>
+      </button>
+      <div class="md-user wk-user">
+        <span class="md-avatar">JD</span>
+        <div>
+          <div class="md-user__n">Jane Doe</div>
+          <div class="md-user__r">Project Manager</div>
+        </div>
+      </div>
+      <button class="md-btn md-btn--icon md-btn--ghost wk-signout" type="button" data-signout aria-label="Sign out" title="Sign out">
+        <svg class="md-ic" aria-hidden="true"><use href="#i-logout"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="wk-rail" aria-label="Primary">
+    <span class="wk-rail__item wk-rail__item--disabled" role="link" aria-disabled="true" title="Not available yet"><svg class="md-ic" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></span>
+    <span class="wk-rail__item wk-rail__item--disabled" role="link" aria-disabled="true" title="Not available yet"><svg class="md-ic" aria-hidden="true"><use href="#i-folder"/></svg><span>Projects</span></span>
+    <a class="wk-rail__item" href="document-intake.html" aria-current="page"><svg class="md-ic" aria-hidden="true"><use href="#i-file"/></svg><span>Intake</span></a>
+    <span class="wk-rail__item wk-rail__item--disabled" role="link" aria-disabled="true" title="Not available yet"><svg class="md-ic" aria-hidden="true"><use href="#i-gear"/></svg><span>Extract</span></span>
+    <a class="wk-rail__item" href="extraction-review.html"><svg class="md-ic" aria-hidden="true"><use href="#i-search"/></svg><span>Review</span></a>
+    <span class="wk-rail__item wk-rail__item--disabled" role="link" aria-disabled="true" title="Not available yet"><svg class="md-ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Validate</span></span>
+    <span class="wk-rail__item wk-rail__item--disabled" role="link" aria-disabled="true" title="Not available yet"><svg class="md-ic" aria-hidden="true"><use href="#i-upload"/></svg><span>Import</span></span>
+    <span class="wk-rail__item wk-rail__item--disabled" role="link" aria-disabled="true" title="Not available yet"><svg class="md-ic" aria-hidden="true"><use href="#i-chart"/></svg><span>Reports</span></span>
+  </nav>
+
+  <div class="wk-work wk-work--intake">
+    <aside class="wk-panel wk-folders" aria-label="Project folders">
+      <div class="wk-panel__h">
+        <h2>Project folders</h2>
+        <span id="fdCount">8 folders</span>
+        <button class="wk-add" id="btnAddFolder" aria-label="Upload folder" title="Upload folder">
+          <svg class="md-ic" aria-hidden="true"><use href="#i-plus"/></svg>
+        </button>
+      </div>
+
+      <dl class="wk-facts">
+        <div><dt>Project</dt><dd id="projId">RMC-001</dd></div>
+        <div><dt>Started</dt><dd id="projStart">12 Mar 2024</dd></div>
+        <div><dt>Go-live</dt><dd id="projGoLive">30 Apr 2024</dd></div>
+      </dl>
+
+      <div id="folderList" role="list" aria-busy="true"></div>
+    </aside>
+
+    <main class="wk-main">
+      <div class="wk-main__h">
+        <svg class="in-fd__ic" id="dtIcon" aria-hidden="true"><use href="#i-folder"/></svg>
+        <div class="wk-main__title">
+          <h1 id="dtTitle">O&amp;M Manuals</h1>
+          <p><span id="dtFiles">245 files in this folder</span><span class="wk-sep">·</span><span id="dtTypes">PDF, DWG, XLS, DOC, JPG</span></p>
+        </div>
+        <button class="md-btn wk-upload-file" id="btnUploadFile" type="button"><svg class="md-ic" aria-hidden="true"><use href="#i-upload"/></svg>Upload file</button>
+      </div>
+
+      <ol class="in-steps" id="steps" aria-label="Intake progress">
+        <li class="done" id="stepSelect">
+          <span class="in-dot"><svg class="md-ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <span class="in-step__t"><b>Folder selected</b><small id="s1">O&amp;M Manuals</small></span>
+        </li>
+        <li class="active" id="stepIngest">
+          <span class="in-dot">2</span>
+          <span class="in-step__t"><b>Files ingested</b><small id="s2">245 / 245 files</small></span>
+        </li>
+        <li id="stepClassify">
+          <span class="in-dot">3</span>
+          <span class="in-step__t"><b>Extract files</b><small id="s3">Not started</small></span>
+        </li>
+        <li id="stepExtract">
+          <span class="in-dot">4</span>
+          <span class="in-step__t"><b>Build locations</b><small id="s4">Not started</small></span>
+        </li>
+      </ol>
+
+      <section class="in-prog" aria-label="Scan progress">
+        <div class="in-prog__top">
+          <span class="in-prog__t" id="pTitle">Scanning files…</span>
+          <span class="in-prog__pct" id="pPct">78%</span>
+        </div>
+        <div class="in-bar" role="progressbar" aria-label="Scan progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="78" id="pBar"><i style="width:78%"></i></div>
+        <div id="pFileProg" hidden>
+          <div class="in-prog__top">
+            <span class="in-prog__t">Current file</span>
+            <span class="in-prog__pct" id="pFilePct">0%</span>
+          </div>
+          <div class="in-bar" role="progressbar" aria-label="Current file progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pFileBar"><i style="width:0%"></i></div>
+        </div>
+        <div class="in-prog__f">
+          <span id="pFile">Scanning and indexing: CHW_AHU_Manual.pdf</span>
+          <span id="pEta">12 seconds remaining</span>
+        </div>
+      </section>
+
+      <div id="processingResults" role="status" hidden></div>
+
+      <section class="wk-files" aria-label="Folder documents">
+        <div class="in-tabs" role="tablist" aria-label="Folder views">
+          <button class="in-tab" role="tab" aria-selected="true" aria-controls="tp-queue" id="tb-queue">File Queue (<span id="qCount">245</span>)</button>
+          <button class="in-tab" role="tab" aria-selected="false" aria-controls="tp-thumbs" id="tb-thumbs" tabindex="-1">Document Thumbnails</button>
+          <button class="in-tab" role="tab" aria-selected="false" aria-controls="tp-locations" id="tb-locations" tabindex="-1">Locations (<span id="locationCount">0</span>)</button>
+        </div>
+        <div class="in-panel md-table-wrap wk-tablecard" role="tabpanel" id="tp-queue" aria-labelledby="tb-queue">
+          <table class="md-table">
+            <thead>
+              <tr>
+                <th>File Name</th><th>Type</th><th>Size</th><th>Status</th><th>Classification</th><th>Last Updated</th>
+                <th class="c-act"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="queue"></tbody>
+          </table>
+        </div>
+        <div class="in-panel" role="tabpanel" id="tp-thumbs" aria-labelledby="tb-thumbs" hidden>
+          <div class="in-thumbs" id="thumbs"></div>
+        </div>
+        <div class="in-panel" role="tabpanel" id="tp-locations" aria-labelledby="tb-locations" hidden>
+          <div class="wk-location-toolbar"><span>All project locations</span><button class="md-btn md-btn--ghost" id="btnRefreshLocations" type="button">Refresh</button></div>
+          <div id="locations" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="wk-panel wk-summary" aria-label="Intake summary">
+      <div class="wk-panel__h">
+        <h2>Intake</h2>
+        <span class="wk-live wk-live--sm"><i></i>Live</span>
+      </div>
+
+      <dl class="wk-stats">
+        <div class="wk-stat">
+          <dt><svg class="md-ic" aria-hidden="true"><use href="#i-folder"/></svg>Total folders</dt>
+          <dd id="kFolders">8</dd>
+        </div>
+        <div class="wk-stat">
+          <dt><svg class="md-ic" aria-hidden="true"><use href="#i-file"/></svg>Uploaded files</dt>
+          <dd id="kFiles">1,481</dd>
+        </div>
+        <div class="wk-stat wk-stat--meter wk-stat--ok">
+          <dt><svg class="md-ic" aria-hidden="true"><use href="#i-doc-check"/></svg>Classified<span id="kClassifiedPct">74%</span></dt>
+          <dd id="kClassified">1,096</dd>
+          <div class="wk-meter"><i id="kClassifiedBar" style="width:74%"></i></div>
+        </div>
+        <div class="wk-stat wk-stat--meter">
+          <dt><svg class="md-ic" aria-hidden="true"><use href="#i-docs"/></svg>Extraction ready<span id="kReadyPct">66%</span></dt>
+          <dd id="kReady">975</dd>
+          <div class="wk-meter"><i id="kReadyBar" style="width:66%"></i></div>
+        </div>
+        <div class="wk-stat wk-stat--danger">
+          <dt><svg class="md-ic" aria-hidden="true"><use href="#i-warn"/></svg>Exceptions<span id="kExceptionsPct">3%</span></dt>
+          <dd id="kExceptions">48</dd>
+        </div>
+        <div class="wk-stat">
+          <dt><svg class="md-ic" aria-hidden="true"><use href="#i-clock"/></svg>Estimated completion</dt>
+          <dd class="wk-stat__text" id="kEta">~ 36 minutes</dd>
+        </div>
+      </dl>
+
+      <div class="wk-actions">
+        <button class="md-btn md-btn--primary" id="btnScan"><svg class="md-ic" aria-hidden="true"><use href="#i-folder-scan"/></svg>Extract folder</button>
+        <button class="md-btn" id="btnClassify"><svg class="md-ic" aria-hidden="true"><use href="#i-folder"/></svg>View locations</button>
+        <button class="md-btn" id="btnExtract" disabled><svg class="md-ic" aria-hidden="true"><use href="#i-arrow-r"/></svg>Review assets</button>
+      </div>
+    </aside>
+  </div>
+  <dialog class="wk-upload" id="uploadDialog" aria-labelledby="uploadTitle">
+    <form id="uploadForm">
+      <h2 id="uploadTitle">Upload file</h2>
+      <label>Destination folder<input class="md-cell-input" id="uploadPath" placeholder="Upload root"></label>
+      <p class="wk-upload__hint">Leave the destination empty to upload at the root. A folder upload keeps the selected folder and its subfolders.</p>
+      <label id="uploadFileLabel">Choose a file<input id="uploadFileInput" type="file"></label>
+      <label id="uploadFolderLabel" hidden>Choose a folder<input id="uploadFolderInput" type="file" webkitdirectory multiple></label>
+      <p class="wk-upload__hint" id="uploadLimits">Loading upload limits…</p>
+      <p id="uploadSelection"></p>
+      <progress id="uploadProgress" max="100" value="0" hidden aria-label="Upload progress"></progress>
+      <p id="uploadStatus" role="status" aria-live="polite"></p>
+      <ul id="uploadResults"></ul>
+      <div class="wk-upload__actions">
+        <button class="md-btn" id="uploadClose" type="button">Close</button>
+        <button class="md-btn md-btn--primary" id="uploadSubmit" type="submit" disabled>Upload</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+</body>
+</html>

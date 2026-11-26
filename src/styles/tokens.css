@@ -1,0 +1,353 @@
+/* ==========================================================================
+   MaxData design tokens (source: tokens.json)
+
+   Every visual theme fills the same palette contract. A theme is selected by
+   `data-theme` on <html>; `src/js/shared/theme.js` owns the list, storage and
+   the header picker, and the inline boot script in each page template applies
+   the stored choice before first paint.
+
+   Palette contract (per theme)
+     surfaces   --bg-900 --bg-800 --bg-700 --bg-600
+     lines      --line-100 --line-200
+     text       --ink --ink-muted --ink-subtle
+     brand      --brand-400 (accent text/border) --brand-500 (hover)
+                --brand-600 (primary fill) --accent (headings/wordmark)
+     status     --success --warning --danger --violet
+     on-colour  --on-fill (text on status fill) --on-primary (text on primary)
+                --knob (toggle knob) --check-tick (checkmark on brand fill)
+     media      --thumb-paper (document page)
+   Everything else (soft tints, glows, gradients) is derived from those, so a
+   new theme is a palette block and nothing more.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Theme-independent: typography, spacing, radii, motion
+   -------------------------------------------------------------------------- */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  --font-sans: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --font-condensed: "Barlow Semi Condensed", "Barlow", "Segoe UI", sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   Derived effects — resolve against whichever palette is active
+   -------------------------------------------------------------------------- */
+:root {
+  --glow: 0 0 0 1px var(--line-200), 0 0 22px color-mix(in srgb, var(--brand-400) 14%, transparent);
+  --glow-strong: 0 0 0 1px var(--brand-400), 0 0 18px color-mix(in srgb, var(--brand-400) 45%, transparent);
+
+  --shell-glow: radial-gradient(
+    1200px 600px at 60% -10%,
+    color-mix(in srgb, var(--brand-600) 25%, transparent),
+    transparent 60%
+  );
+  --card-grad: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg-600) 55%, transparent),
+    color-mix(in srgb, var(--bg-800) 60%, transparent)
+  );
+  --inset-bg: color-mix(in srgb, var(--bg-900) 60%, transparent);
+  --row-hover: color-mix(in srgb, var(--bg-600) 60%, transparent);
+  --brand-grad: linear-gradient(90deg, var(--brand-600), var(--brand-400) 70%, var(--accent));
+  --nav-active-grad: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent) 35%, transparent),
+    color-mix(in srgb, var(--bg-600) 40%, transparent)
+  );
+
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --accent-soft-strong: color-mix(in srgb, var(--accent) 20%, transparent);
+  --accent-hairline: color-mix(in srgb, var(--accent) 8%, transparent);
+
+  --success-soft: color-mix(in srgb, var(--success) 12%, transparent);
+  --success-soft-line: color-mix(in srgb, var(--success) 55%, transparent);
+  --warning-soft: color-mix(in srgb, var(--warning) 13%, transparent);
+  --warning-soft-line: color-mix(in srgb, var(--warning) 60%, transparent);
+  --danger-soft: color-mix(in srgb, var(--danger) 13%, transparent);
+  --danger-soft-line: color-mix(in srgb, var(--danger) 60%, transparent);
+  --violet-soft: color-mix(in srgb, var(--violet) 14%, transparent);
+  --violet-soft-line: color-mix(in srgb, var(--violet) 60%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   1. MaxData Blue — the product default (marine surfaces, electric blue)
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="blue"] {
+  color-scheme: dark;
+
+  --bg-900: #040b1c;
+  --bg-800: #071530;
+  --bg-700: #0a1c3c;
+  --bg-600: #0f2652;
+
+  --line-100: #15305c;
+  --line-200: #3169bb;
+
+  --ink: #eaf2ff;
+  --ink-muted: #9db2d4;
+  --ink-subtle: #7a92b8;
+
+  --brand-400: #38b6ff;
+  --brand-500: #1580e8;
+  --brand-600: #0f6fd1;
+  --accent: #3cc8ff;
+
+  --success: #2fd46b;
+  --warning: #f5b423;
+  --danger: #ff5a66;
+  --violet: #b48cff;
+
+  --on-fill: #03150a;
+  --on-primary: #ffffff;
+  --knob: #ffffff;
+  --check-tick: #04213a;
+
+  --thumb-paper: #e9edf2;
+}
+
+/* --------------------------------------------------------------------------
+   2. Graphite & Amber — industrial control panel, warm accent
+   -------------------------------------------------------------------------- */
+[data-theme="graphite"] {
+  color-scheme: dark;
+
+  --bg-900: #0b0d10;
+  --bg-800: #14171c;
+  --bg-700: #1c2026;
+  --bg-600: #262b33;
+
+  --line-100: #2c333d;
+  --line-200: #4a5462;
+
+  --ink: #f3f5f8;
+  --ink-muted: #a9b3c0;
+  --ink-subtle: #808b99;
+
+  --brand-400: #f5a524;
+  --brand-500: #e0940f;
+  --brand-600: #cf8209;
+  --accent: #ffc14d;
+
+  --success: #3ddc84;
+  --warning: #ffb020;
+  --danger: #ff5f5f;
+  --violet: #c4a0ff;
+
+  --on-fill: #1a1204;
+  --on-primary: #1b1203;
+  --knob: #ffffff;
+  --check-tick: #1b1203;
+
+  --thumb-paper: #e9edf2;
+}
+
+/* --------------------------------------------------------------------------
+   3. Carbon Dark — IBM Carbon gray-100, Maximo-native
+   -------------------------------------------------------------------------- */
+[data-theme="carbon"] {
+  color-scheme: dark;
+
+  --bg-900: #0d0d0d;
+  --bg-800: #161616;
+  --bg-700: #1f1f1f;
+  --bg-600: #262626;
+
+  --line-100: #333333;
+  --line-200: #525252;
+
+  --ink: #f4f4f4;
+  --ink-muted: #c6c6c6;
+  --ink-subtle: #8d8d8d;
+
+  --brand-400: #4589ff;
+  --brand-500: #0f62fe;
+  --brand-600: #0043ce;
+  --accent: #78a9ff;
+
+  --success: #42be65;
+  --warning: #f1c21b;
+  --danger: #fa4d56;
+  --violet: #be95ff;
+
+  --on-fill: #04140a;
+  --on-primary: #ffffff;
+  --knob: #ffffff;
+  --check-tick: #0d0d0d;
+
+  --thumb-paper: #e9edf2;
+}
+
+/* --------------------------------------------------------------------------
+   4. Control Room Teal — operations-room green over deep slate
+   -------------------------------------------------------------------------- */
+[data-theme="teal"] {
+  color-scheme: dark;
+
+  --bg-900: #04120f;
+  --bg-800: #071a16;
+  --bg-700: #0b241e;
+  --bg-600: #103129;
+
+  --line-100: #17403a;
+  --line-200: #2f6f61;
+
+  --ink: #e8fbf4;
+  --ink-muted: #9ec9bd;
+  --ink-subtle: #77a396;
+
+  --brand-400: #34d399;
+  --brand-500: #10b981;
+  --brand-600: #0c7f5b;
+  --accent: #5eead4;
+
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+  --violet: #a5b4fc;
+
+  --on-fill: #04170d;
+  --on-primary: #ffffff;
+  --knob: #ffffff;
+  --check-tick: #04231a;
+
+  --thumb-paper: #e9edf2;
+}
+
+/* --------------------------------------------------------------------------
+   5. Violet Ink — deep indigo, product/analytics feel
+   -------------------------------------------------------------------------- */
+[data-theme="violet"] {
+  color-scheme: dark;
+
+  --bg-900: #08061a;
+  --bg-800: #0e0b26;
+  --bg-700: #161034;
+  --bg-600: #1f1646;
+
+  --line-100: #2a2058;
+  --line-200: #4d3d93;
+
+  --ink: #f0ecff;
+  --ink-muted: #b4a9d9;
+  --ink-subtle: #8d80b8;
+
+  --brand-400: #a78bfa;
+  --brand-500: #8b5cf6;
+  --brand-600: #6d28d9;
+  --accent: #c4b5fd;
+
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+  --violet: #d8b4fe;
+
+  --on-fill: #08130d;
+  --on-primary: #ffffff;
+  --knob: #ffffff;
+  --check-tick: #140a2b;
+
+  --thumb-paper: #e9edf2;
+}
+
+/* --------------------------------------------------------------------------
+   6. Daylight — light theme for bright rooms and projectors
+   -------------------------------------------------------------------------- */
+[data-theme="daylight"] {
+  color-scheme: light;
+
+  --bg-900: #eef2f7;
+  --bg-800: #ffffff;
+  --bg-700: #ffffff;
+  --bg-600: #e8edf5;
+
+  --line-100: #d8e0ea;
+  --line-200: #bcc8d8;
+
+  --ink: #0e1a2b;
+  --ink-muted: #46586f;
+  --ink-subtle: #5b6e84;
+
+  --brand-400: #0b64c2;
+  --brand-500: #0a55a8;
+  --brand-600: #0d5cb8;
+  --accent: #0a6bc4;
+
+  --success: #0f7a3f;
+  --warning: #8a5a00;
+  --danger: #b3202b;
+  --violet: #5b3bc0;
+
+  --on-fill: #ffffff;
+  --on-primary: #ffffff;
+  --knob: #ffffff;
+  --check-tick: #ffffff;
+
+  --thumb-paper: #f7f9fc;
+
+  /* Light surfaces need their own gradients: the dark ones read as grey wash */
+  --card-grad: linear-gradient(180deg, #ffffff, #fbfcfe);
+  --inset-bg: #ffffff;
+  --shell-glow: radial-gradient(
+    1200px 600px at 60% -10%,
+    color-mix(in srgb, var(--accent) 8%, transparent),
+    transparent 60%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   7. High Contrast — WCAG-AAA black/yellow, no glow
+   -------------------------------------------------------------------------- */
+[data-theme="contrast"] {
+  color-scheme: dark;
+
+  --bg-900: #000000;
+  --bg-800: #0a0a0a;
+  --bg-700: #141414;
+  --bg-600: #1c1c1c;
+
+  --line-100: #4d4d4d;
+  --line-200: #9a9a9a;
+
+  --ink: #ffffff;
+  --ink-muted: #e8e8e8;
+  --ink-subtle: #c9c9c9;
+
+  --brand-400: #ffd400;
+  --brand-500: #ffe14d;
+  --brand-600: #ffd400;
+  --accent: #ffee66;
+
+  --success: #33ff99;
+  --warning: #ffd400;
+  --danger: #ff7a7a;
+  --violet: #d9b3ff;
+
+  --on-fill: #000000;
+  --on-primary: #000000;
+  --knob: #000000;
+  --check-tick: #000000;
+
+  --thumb-paper: #ffffff;
+
+  --glow: 0 0 0 1px var(--line-200);
+  --glow-strong: 0 0 0 2px var(--brand-400);
+  --shell-glow: none;
+  --card-grad: linear-gradient(180deg, var(--bg-800), var(--bg-800));
+  --row-hover: #1c1c1c;
+  --accent-soft: color-mix(in srgb, var(--accent) 22%, transparent);
+  --success-soft-line: color-mix(in srgb, var(--success) 85%, transparent);
+  --warning-soft-line: color-mix(in srgb, var(--warning) 85%, transparent);
+  --danger-soft-line: color-mix(in srgb, var(--danger) 85%, transparent);
+  --violet-soft-line: color-mix(in srgb, var(--violet) 85%, transparent);
+}

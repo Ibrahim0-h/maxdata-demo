@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaxData Document Intake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== MaxData tokens (from tokens.json) ===== */
+:root{
+  --bg-900:#040b1c;--bg-800:#071530;--bg-700:#0a1c3c;--bg-600:#0f2652;
+  --line-100:#15305c;--line-200:#3169bb;
+  --ink:#eaf2ff;--ink-muted:#9db2d4;--ink-subtle:#7a92b8;
+  --brand-400:#38b6ff;--brand-600:#0f6fd1;--accent:#3cc8ff;
+  --success:#2fd46b;--warning:#f5b423;--danger:#ff5a66;--violet:#b48cff;--on-fill:#03150a;
+  --font-sans:"Barlow","Segoe UI",system-ui,sans-serif;
+  --font-condensed:"Barlow Semi Condensed","Barlow","Segoe UI",sans-serif;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;
+  --radius-sm:4px;--radius-md:6px;--radius-lg:10px;--radius-pill:999px;
+  --glow:0 0 0 1px #3169bb,0 0 22px rgba(30,155,255,.14);
+  --glow-strong:0 0 0 1px #38b6ff,0 0 18px rgba(56,182,255,.45);
+  color-scheme:dark;
+}
+
+/* ===== MaxData components (subset of bundle.css) ===== */
+.md-root,.md-root *{box-sizing:border-box}
+.md-root{font-family:var(--font-sans);font-size:14px;line-height:20px;color:var(--ink);background:var(--bg-900);-webkit-font-smoothing:antialiased}
+.md-ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+:where(.md-root) :focus-visible{outline:2px solid var(--brand-400);outline-offset:2px}
+.md-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);height:42px;padding:0 var(--space-4);border-radius:var(--radius-md);border:1px solid var(--line-200);background:var(--bg-700);color:var(--ink);font:600 14px/1 var(--font-sans);cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s;white-space:nowrap}
+.md-btn:hover{border-color:var(--brand-400);box-shadow:0 0 12px rgba(56,182,255,.25)}
+.md-btn--primary{background:var(--brand-600);border-color:var(--brand-400);color:#fff;box-shadow:var(--glow-strong)}
+.md-btn--primary:hover{background:#1580e8}
+.md-btn--icon{width:32px;height:32px;padding:0}
+.md-btn--ghost{background:transparent;border-color:transparent}
+.md-btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.md-search{display:flex;align-items:center;gap:var(--space-2);height:36px;padding:0 var(--space-3);border-radius:var(--radius-md);border:1px solid var(--line-200);background:var(--bg-800);color:var(--ink-muted)}
+.md-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:400 13px var(--font-sans)}
+.md-search input::placeholder{color:var(--ink-subtle)}
+.md-search:focus-within{border-color:var(--brand-400)}
+.md-search--lg{height:40px}.md-search--lg input{font-size:14px}
+.md-card{background:linear-gradient(180deg,rgba(15,38,82,.55),rgba(7,21,48,.6));border:1px solid var(--line-200);border-radius:var(--radius-lg);box-shadow:var(--glow)}
+.md-card__title{margin:0;color:var(--accent);font:600 16px/22px var(--font-sans);letter-spacing:.4px;text-transform:uppercase}
+.md-table-wrap{overflow:auto}
+.md-table{width:100%;border-collapse:collapse;font:500 12px/16px var(--font-condensed);color:var(--ink)}
+.md-table th{position:sticky;top:0;background:var(--bg-800);text-align:left;font:600 10.5px/13px var(--font-condensed);letter-spacing:.5px;text-transform:uppercase;color:var(--ink-muted);padding:8px 7px;border-bottom:1px solid var(--line-200);white-space:nowrap}
+.md-table td{padding:5px 7px;height:28px;border-bottom:1px solid var(--line-100);white-space:nowrap}
+.md-table tbody tr:hover td{background:rgba(15,38,82,.6)}
+.md-table .c-act{width:30px;text-align:center;color:var(--ink-muted)}
+.md-table .c-act .md-btn{width:24px;height:24px}
+.md-nav{display:flex;flex-direction:column;padding:var(--space-6) 0}
+.md-nav a{position:relative;display:flex;align-items:center;gap:14px;height:59px;padding:0 20px;white-space:nowrap;color:var(--ink);text-decoration:none;font:500 16px/20px var(--font-sans)}
+.md-nav a .md-ic{width:24px;height:24px;color:var(--ink-muted)}
+.md-nav a:hover{background:rgba(15,38,82,.6)}
+.md-nav a[aria-current="page"]{background:linear-gradient(90deg,rgba(30,155,255,.35),rgba(15,38,82,.4));font-weight:600}
+.md-nav a[aria-current="page"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--brand-400);box-shadow:0 0 10px var(--brand-400)}
+.md-nav a[aria-current="page"] .md-ic{color:var(--ink)}
+.md-user{display:flex;align-items:center;gap:var(--space-3)}
+.md-avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--radius-pill);border:1.5px solid var(--brand-400);background:var(--bg-700);font:600 15px var(--font-sans)}
+.md-user__n{font-weight:500;font-size:13px;line-height:17px}.md-user__r{color:var(--ink-muted);font-size:12.5px}
+.md-crumbs{display:flex;align-items:center;gap:6px;color:var(--ink-muted);font-size:13px;flex-wrap:wrap}
+.md-crumbs a{color:inherit;text-decoration:none}.md-crumbs a:hover{color:var(--ink)}
+.md-crumbs [aria-current]{color:var(--ink)}.md-crumbs .md-ic{width:13px;height:13px}
+.md-arrows{display:flex;color:var(--brand-400)}.md-arrows .md-ic{width:20px;height:28px;margin-left:-8px;stroke-width:2.2}
+.md-arrows .md-ic:nth-child(1){opacity:.45}.md-arrows .md-ic:nth-child(2){opacity:.7}
+
+/* ===== Page layout (pg-*, shared with ExtractionReviewScreen) ===== */
+html,body{margin:0;background:var(--bg-900)}
+.pg-app{min-height:100vh;display:grid;grid-template-columns:196px minmax(0,1fr) 300px;grid-template-rows:auto 1fr auto;grid-template-areas:"head head head" "side main right" "foot foot foot";background:radial-gradient(1200px 600px at 60% -10%,rgba(30,90,180,.25),transparent 60%),var(--bg-900)}
+.pg-head{grid-area:head;display:flex;align-items:center;gap:var(--space-6);padding:14px var(--space-6);background:var(--bg-800);border-bottom:1px solid var(--line-200);box-shadow:0 1px 18px rgba(30,155,255,.15)}
+.pg-brand{display:flex;align-items:center;gap:14px;padding-right:var(--space-6);border-right:1px solid var(--line-200)}
+.pg-logo{width:62px;height:62px;stroke-width:1.2;color:var(--ink)}
+.pg-wordmark{font:700 52px/1 var(--font-sans);letter-spacing:-.5px}.pg-wordmark b{color:var(--accent);font-weight:700}
+.pg-title{flex:1;min-width:0}.pg-title h1{margin:0;font:500 28px/34px var(--font-sans)}.pg-title p{margin:2px 0 0;color:var(--brand-400);font-size:15px}
+.pg-gsearch{width:300px;flex:none}
+.pg-bell{position:relative;width:40px;height:40px}.pg-bell .md-ic{width:24px;height:24px}.pg-bell i{position:absolute;top:7px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--danger)}
+.pg-tag{font:600 10px/15px var(--font-sans);letter-spacing:1.6px;text-transform:uppercase;color:var(--ink-muted);padding-left:var(--space-4);border-left:1px solid var(--line-200)}
+.pg-side{grid-area:side;display:flex;flex-direction:column;justify-content:space-between;background:var(--bg-800);border-right:1px solid var(--line-200)}
+.pg-motto{margin:0;padding:var(--space-6);font:600 11px/17px var(--font-sans);letter-spacing:3px;text-transform:uppercase;color:var(--brand-400)}
+.pg-motto span{display:block;width:28px;height:1px;background:var(--ink-muted);margin-bottom:var(--space-4)}
+.pg-main{grid-area:main;display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-3) var(--space-3) var(--space-3) var(--space-4);min-width:0}
+.pg-project{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-3)}
+.pg-building{width:140px;height:80px;border-radius:var(--radius-sm);flex:none}
+.pg-proj-name{flex:1;min-width:0}.pg-proj-name h2{margin:0;font:600 23px/28px var(--font-sans)}.pg-proj-name p{margin:6px 0 0;color:var(--ink-muted);font-size:14px}.pg-proj-name p span{margin:0 6px;color:var(--line-200)}
+.pg-meta{display:flex;margin:0}.pg-meta div{padding:0 var(--space-4);white-space:nowrap}.pg-meta dt{color:var(--ink-muted);font-size:12.5px}.pg-meta dd{margin:6px 0 0;font-size:15px}
+.pg-foot{grid-area:foot;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-4) var(--space-6) var(--space-4) 56px;background:var(--bg-800);border-top:1px solid var(--line-200)}
+.pg-partner{display:flex;flex-direction:column;line-height:1;text-align:right}.pg-partner b{color:var(--brand-400);font-size:20px}.pg-partner span{font-size:30px;font-weight:500}
+
+/* ===== Intake-specific ===== */
+.in-status{display:flex;align-items:center;gap:var(--space-3);padding:0 var(--space-6);border-left:1px solid var(--line-200);border-right:1px solid var(--line-200);min-width:250px}
+.in-status b{display:block;color:var(--success);font:600 17px/22px var(--font-sans)}
+.in-status small{color:var(--ink);font-size:13.5px}
+.in-ring{width:38px;height:38px;flex:none}
+.in-ring .seg{transform-origin:20px 20px;animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.in-work{flex:1;display:grid;grid-template-columns:minmax(300px,375px) minmax(0,1fr);gap:var(--space-3);min-height:0}
+.in-folders{padding:var(--space-3);display:flex;flex-direction:column;gap:var(--space-2)}
+.in-folders__h{display:flex;align-items:center;gap:var(--space-2);padding:2px 2px 6px}
+.in-folders__h .md-card__title{font-size:13.5px;flex:1;white-space:nowrap}
+.in-folders__h small{color:var(--ink-muted);font-size:12.5px;white-space:nowrap}
+.in-add{height:26px;padding:0 8px;font:500 12px/1 var(--font-sans);color:var(--brand-400)}
+.in-add .md-ic{width:13px;height:13px}
+.in-fd{display:flex;align-items:center;gap:var(--space-4);width:100%;min-height:56px;padding:6px var(--space-3);border-radius:var(--radius-md);border:1px solid var(--line-100);background:rgba(10,28,60,.7);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.in-fd:hover{border-color:var(--line-200);background:var(--bg-600)}
+.in-fd[aria-current="true"]{border-color:var(--brand-400);background:linear-gradient(90deg,rgba(30,155,255,.28),rgba(15,38,82,.5));box-shadow:var(--glow-strong)}
+.in-fd__ic{width:36px;height:30px;flex:none}
+.in-fd__t{flex:1;min-width:0}
+.in-fd__t b{display:block;font:500 15px/19px var(--font-sans)}
+.in-fd__t span{color:var(--ink-muted);font-size:13px}
+.in-fd .md-ic{color:var(--ink-muted)}
+
+.in-detail{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
+.in-detail__h{display:flex;align-items:flex-start;gap:var(--space-3)}
+.in-detail__h .in-fd__ic{width:34px;height:30px;margin-top:2px}
+.in-detail__h h2{margin:0;font:600 21px/26px var(--font-sans)}
+.in-detail__h p{margin:2px 0 0;color:var(--ink);font-size:14px}
+.in-detail__meta{margin-left:auto;text-align:right;font-size:13.5px}
+.in-detail__meta span{display:block;color:var(--ink-muted);font-size:12.5px}
+
+.in-steps{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;margin:0;padding:0;counter-reset:s}
+.in-steps li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.in-steps li::before{content:"";position:absolute;top:16px;left:calc(-50% + 20px);right:calc(50% + 20px);height:2px;background:var(--line-200)}
+.in-steps li:first-child::before{display:none}
+.in-steps li.done+li::before,.in-steps li.done::before{background:var(--brand-400);box-shadow:0 0 8px rgba(56,182,255,.6)}
+.in-dot{position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--line-200);background:var(--bg-800);font:600 15px/1 var(--font-sans);color:var(--ink)}
+.in-steps .done .in-dot{background:var(--success);border-color:#7ff0a8;color:var(--on-fill);box-shadow:0 0 14px rgba(47,212,107,.6)}
+.in-steps .done .in-dot .md-ic{stroke-width:2.6}
+.in-steps .active .in-dot{border-color:var(--brand-400);box-shadow:var(--glow-strong)}
+.in-steps b{font:500 15px/19px var(--font-sans)}
+.in-steps small{color:var(--ink-muted);font-size:13px}
+
+.in-prog{padding:var(--space-3) var(--space-4);border:1px solid var(--line-200);border-radius:var(--radius-md);background:rgba(4,11,28,.55)}
+.in-prog__t{font-weight:500;font-size:14.5px}
+.in-prog__row{display:flex;align-items:center;gap:var(--space-4);margin:8px 0}
+.in-bar{flex:1;height:12px;border-radius:var(--radius-pill);background:var(--line-100);overflow:hidden}
+.in-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#1e7fe0,var(--brand-400) 70%,#8fe0ff);box-shadow:0 0 12px rgba(56,182,255,.7);transition:width .4s linear}
+.in-prog__pct{font:600 19px/1 var(--font-sans);min-width:46px;text-align:right}
+.in-prog__f{display:flex;justify-content:space-between;gap:var(--space-3);color:var(--ink-muted);font-size:13px;flex-wrap:wrap}
+.in-prog__f span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+
+.in-tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line-200)}
+.in-tab{flex:none;white-space:nowrap;height:34px;padding:0 var(--space-6);border:1px solid var(--line-100);border-bottom:0;border-radius:var(--radius-md) var(--radius-md) 0 0;background:var(--bg-800);color:var(--ink);font:500 13px/1 var(--font-sans);cursor:pointer}
+.in-tab:hover{border-color:var(--line-200)}
+.in-tab[aria-selected="true"]{background:linear-gradient(180deg,rgba(30,155,255,.3),rgba(15,38,82,.6));border-color:var(--brand-400);box-shadow:0 -2px 12px rgba(56,182,255,.3)}
+.in-panel{margin-top:-8px;min-height:220px}
+.in-panel[hidden]{display:none}
+
+.in-type{display:inline-grid;place-items:center;width:18px;height:22px;border-radius:2px;font:700 6.5px/1 var(--font-sans);color:#fff;letter-spacing:.2px}
+.t-pdf{background:#c8202e}.t-dwg,.t-doc{background:#1667b0}.t-xls{background:#1d7a43}.t-jpg{background:#8a4fd1}
+.in-st{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.in-st .md-ic{width:16px;height:16px}
+.st-done{color:var(--success)}
+.st-done .md-ic{stroke-width:2.4}
+.st-proc{color:var(--brand-400)}
+.st-proc .md-ic{animation:spin 2s linear infinite}
+.st-queue{color:var(--ink-muted)}
+
+.in-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:var(--space-3);padding-top:var(--space-3)}
+.in-thumb{border:1px solid var(--line-100);border-radius:var(--radius-md);background:var(--bg-700);overflow:hidden;font-size:12px}
+.in-thumb svg{display:block;width:100%;height:90px;background:#e9edf2}
+.in-thumb div{display:flex;align-items:center;gap:6px;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.in-cls{display:flex;flex-direction:column;gap:10px;padding-top:var(--space-4)}
+.in-cls__r{display:grid;grid-template-columns:150px 1fr 44px;align-items:center;gap:var(--space-3);font-size:13px}
+.in-cls__r .in-bar{height:8px}
+.in-cls__r b{text-align:right;font-weight:600}
+
+/* Summary aside */
+.pg-right{grid-area:right;min-width:0;padding:var(--space-3) var(--space-3) var(--space-3) 0;display:flex}
+.in-sum{flex:1;padding:var(--space-4);display:flex;flex-direction:column;gap:10px}
+.in-sum__h{display:flex;align-items:center;justify-content:space-between}
+.in-live{display:inline-flex;align-items:center;gap:6px;color:var(--success);font-weight:600}
+.in-live i{width:8px;height:8px;border-radius:50%;background:var(--success);box-shadow:0 0 8px var(--success);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.in-stat{display:grid;grid-template-columns:44px 1fr auto;align-items:center;column-gap:var(--space-3);padding:10px var(--space-3);border:1px solid var(--line-200);border-radius:var(--radius-md);background:rgba(10,28,60,.7)}
+.in-stat .md-ic{width:36px;height:36px;stroke-width:1.4;color:var(--brand-400);grid-row:span 2}
+.in-stat b{font:600 22px/26px var(--font-sans)}
+.in-stat span{grid-column:2;color:var(--ink);font-size:14px}
+.in-stat em{grid-column:3;grid-row:2;font-style:normal;font-size:13px;color:var(--ink-muted)}
+.in-stat .in-bar{grid-column:2/4;height:4px;margin-top:6px}
+.s-green .md-ic{color:var(--success)}.s-green .in-bar i{background:var(--success);box-shadow:0 0 8px rgba(47,212,107,.7)}
+.s-red .md-ic{color:var(--danger)}.s-red em{color:var(--danger)}
+.in-next{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.in-next .md-card__title{font-size:14px}
+.in-acts{display:flex;flex-direction:column;gap:var(--space-2)}
+.in-acts .md-btn{justify-content:flex-start;gap:var(--space-4);font-weight:500;font-size:14.5px}
+.in-acts .md-btn .md-ic{width:22px;height:22px}
+
+/* Pipeline footer */
+.in-flow{display:flex;align-items:center;gap:var(--space-4);min-width:0}
+.in-flow .md-ic{width:48px;height:48px;stroke-width:1.3;color:var(--ink)}
+.in-flow b{display:block;font:600 18px/22px var(--font-sans)}
+.in-flow small{color:var(--ink-muted);font-size:13.5px}
+.in-flow--core .md-ic{color:var(--brand-400);filter:drop-shadow(0 0 6px rgba(56,182,255,.7))}
+.in-flow--core b{font:700 30px/1 var(--font-sans)}.in-flow--core b em{font-style:normal;color:var(--accent)}
+.in-flow--core small{display:flex;align-items:center;gap:4px;margin-top:4px;color:var(--ink)}
+.in-flow--core small .md-ic{width:11px;height:11px;filter:none;color:var(--ink-muted);stroke-width:2}
+.in-target{display:flex;align-items:center;gap:var(--space-3)}
+.in-target small{font-size:13.5px;line-height:18px}
+.in-target strong{font:700 26px/1 var(--font-sans);letter-spacing:.3px}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media (max-width:1400px){.pg-tag{display:none}.pg-app{grid-template-columns:180px minmax(0,1fr) 280px}.pg-gsearch{width:240px}.pg-building{display:none}}
+@media (max-width:1200px){.pg-app{grid-template-columns:minmax(0,1fr) 280px;grid-template-areas:"head head" "main right" "foot foot"}.pg-side{display:none}.pg-project{flex-wrap:wrap}.in-status{border:0;padding:0}}
+@media (max-width:980px){
+  .pg-app{grid-template-columns:1fr;grid-template-areas:"head" "main" "right" "foot"}
+  .pg-head{flex-wrap:wrap}.pg-gsearch{width:100%;order:9}
+  .in-work{grid-template-columns:minmax(0,1fr)}
+  .pg-right{padding:0 var(--space-3) var(--space-3)}
+  .pg-foot{flex-wrap:wrap;padding-left:var(--space-6)}.md-arrows{display:none}
+}
+@media (max-width:640px){
+  .pg-head{padding:12px 16px;gap:12px}.pg-brand{border:0;padding:0}.pg-wordmark{font-size:34px}.pg-logo{width:40px;height:40px}
+  .pg-title{flex-basis:100%;order:5}.pg-title h1{font-size:20px;line-height:26px}.pg-title p{font-size:13px}
+  .md-user>div,.md-user>.md-ic{display:none}
+  .pg-main{padding:var(--space-3) 16px}.pg-right{padding:0 16px 16px}
+  .pg-meta{width:100%}.pg-meta div:first-child{padding-left:0}
+  .in-detail{padding:var(--space-3)}.in-detail__h{flex-wrap:wrap}.in-detail__meta{margin-left:0;text-align:left;flex-basis:100%}
+  .in-steps{grid-template-columns:1fr 1fr;row-gap:var(--space-4)}.in-steps li:nth-child(3)::before{display:none}
+  .in-tab{padding:0 12px}
+  .pg-proj-name,.in-status{flex-basis:100%}.in-status{min-width:0}
+  .in-folders__h{flex-wrap:wrap}.in-folders__h .md-card__title{flex-basis:100%}.in-add{margin-left:auto}
+  .in-cls__r{grid-template-columns:110px 1fr 36px}
+  .pg-foot{padding:var(--space-4) 16px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M3 10h18"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5h7M8.5 16h7"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/><circle cx="12" cy="12" r="6.5"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 10"/><path d="M12 12v8M9 14.5l3-3 3 3"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M8 16.5v-4M12 16.5v-8M16 16.5v-6"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol><symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol><symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.8 2.8L16.2 9.5"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.3" r=".6" fill="currentColor"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M3.5 5h17l-6.5 8v6l-4 1.5V13z"/></symbol><symbol id="i-dots-h" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="18" cy="12" r="1" fill="currentColor"/></symbol><symbol id="i-dots-v" viewBox="0 0 24 24"><circle cx="12" cy="6" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="18" r="1" fill="currentColor"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/><path d="M4 22h16"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></symbol><symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-docs" viewBox="0 0 24 24"><rect x="7" y="7" width="13" height="14" rx="1.5"/><path d="M4 17V4.5A1.5 1.5 0 0 1 5.5 3H16"/><path d="M10 11.5h7M10 15h7"/></symbol><symbol id="i-logo" viewBox="0 0 24 24"><path d="M7 3.5h8l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 7 20z"/><path d="M15 3.5v4h4"/><path d="M10 10h6M10 13h6M10 16h4"/><path d="M2.5 7V2.5H7M2.5 17v4.5H7M21.5 2.5v0"/></symbol><symbol id="i-doc-check" viewBox="0 0 24 24"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5h7M8.5 16h4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol><symbol id="i-folder-scan" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v3"/><path d="M3 6.5v12A1.5 1.5 0 0 0 4.5 20H11"/><path d="M15 15h6M18 12v6"/></symbol><symbol id="i-spin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 3.2"/></symbol><symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/></symbol></svg>
+<div class="md-root pg-app">
+<header class="pg-head">
+  <div class="pg-brand"><svg class="md-ic pg-logo" aria-hidden="true"><use href="#i-logo"/></svg><span class="pg-wordmark">Max<b>Data</b></span></div>
+  <div class="pg-title"><h1>Document Intake &amp; Scanning</h1><p>From project documents to structured asset data</p></div>
+  <label class="md-search md-search--lg pg-gsearch"><svg class="md-ic" aria-hidden="true"><use href="#i-search"/></svg><input placeholder="Search projects, files, or keywords…" aria-label="Global search"></label>
+  <button class="md-btn md-btn--icon md-btn--ghost pg-bell" aria-label="Notifications, 1 unread"><svg class="md-ic" aria-hidden="true"><use href="#i-bell"/></svg><i></i></button>
+  <div class="md-user"><span class="md-avatar">JD</span><div><div class="md-user__n">Jane Doe</div><div class="md-user__r">Project Manager</div></div><svg class="md-ic" aria-hidden="true"><use href="#i-chev-d"/></svg></div>
+  <div class="pg-tag">Build<br>Operate<br>Transform</div><div class="pg-tag">A smarter<br>tomorrow<br>with data</div>
+</header>
+
+<nav class="pg-side" aria-label="Primary"><div class="md-nav">
+  <a href="#"><svg class="md-ic" aria-hidden="true"><use href="#i-home"/></svg>Dashboard</a>
+  <a href="#"><svg class="md-ic" aria-hidden="true"><use href="#i-folder"/></svg>Projects</a>
+  <a href="#" aria-current="page"><svg class="md-ic" aria-hidden="true"><use href="#i-file"/></svg>Document Intake</a>
+  <a href="#"><svg class="md-ic" aria-hidden="true"><use href="#i-gear"/></svg>Extraction</a>
+  <a href="#"><svg class="md-ic" aria-hidden="true"><use href="#i-search"/></svg>Review</a>
+  <a href="#"><svg class="md-ic" aria-hidden="true"><use href="#i-shield"/></svg>Validation</a>
+  <a href="#"><svg class="md-ic" aria-hidden="true"><use href="#i-upload"/></svg>Import</a>
+  <a href="#"><svg class="md-ic" aria-hidden="true"><use href="#i-chart"/></svg>Reports</a></div>
+  <p class="pg-motto"><span></span>Project<br>documents<br>today.<br>A smarter<br>tomorrow.</p>
+</nav>
+
+<main class="pg-main">
+  <nav class="md-crumbs" aria-label="Breadcrumb"><a href="#">Projects</a><svg class="md-ic" aria-hidden="true"><use href="#i-chev-r"/></svg><a href="#">Riverside Medical Campus</a><svg class="md-ic" aria-hidden="true"><use href="#i-chev-r"/></svg><span aria-current="page">Document Intake</span></nav>
+
+  <section class="md-card pg-project">
+    <svg class="pg-building" viewBox="0 0 140 80" role="img" aria-label="Project building"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa6e6"/><stop offset="1" stop-color="#cfe6f7"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a6fb3"/><stop offset="1" stop-color="#9fd0f2"/></linearGradient></defs><rect width="140" height="80" fill="url(#sky)"/><rect x="18" y="22" width="62" height="52" fill="#e9eef3"/><g fill="url(#glass)"><rect x="22" y="26" width="8" height="6"/><rect x="32" y="26" width="8" height="6"/><rect x="42" y="26" width="8" height="6"/><rect x="52" y="26" width="8" height="6"/><rect x="62" y="26" width="8" height="6"/><rect x="72" y="26" width="8" height="6"/><rect x="22" y="35" width="8" height="6"/><rect x="32" y="35" width="8" height="6"/><rect x="42" y="35" width="8" height="6"/><rect x="52" y="35" width="8" height="6"/><rect x="62" y="35" width="8" height="6"/><rect x="72" y="35" width="8" height="6"/><rect x="22" y="44" width="8" height="6"/><rect x="32" y="44" width="8" height="6"/><rect x="42" y="44" width="8" height="6"/><rect x="52" y="44" width="8" height="6"/><rect x="62" y="44" width="8" height="6"/><rect x="72" y="44" width="8" height="6"/><rect x="22" y="53" width="8" height="6"/><rect x="32" y="53" width="8" height="6"/><rect x="42" y="53" width="8" height="6"/><rect x="52" y="53" width="8" height="6"/><rect x="62" y="53" width="8" height="6"/><rect x="72" y="53" width="8" height="6"/><rect x="22" y="62" width="8" height="6"/><rect x="32" y="62" width="8" height="6"/><rect x="42" y="62" width="8" height="6"/><rect x="52" y="62" width="8" height="6"/><rect x="62" y="62" width="8" height="6"/><rect x="72" y="62" width="8" height="6"/></g><rect x="76" y="12" width="46" height="62" fill="#dfe6ec"/><g fill="url(#glass)"><rect x="80" y="16" width="7" height="5.5"/><rect x="89" y="16" width="7" height="5.5"/><rect x="98" y="16" width="7" height="5.5"/><rect x="107" y="16" width="7" height="5.5"/><rect x="116" y="16" width="7" height="5.5"/><rect x="80" y="24" width="7" height="5.5"/><rect x="89" y="24" width="7" height="5.5"/><rect x="98" y="24" width="7" height="5.5"/><rect x="107" y="24" width="7" height="5.5"/><rect x="116" y="24" width="7" height="5.5"/><rect x="80" y="32" width="7" height="5.5"/><rect x="89" y="32" width="7" height="5.5"/><rect x="98" y="32" width="7" height="5.5"/><rect x="107" y="32" width="7" height="5.5"/><rect x="116" y="32" width="7" height="5.5"/><rect x="80" y="40" width="7" height="5.5"/><rect x="89" y="40" width="7" height="5.5"/><rect x="98" y="40" width="7" height="5.5"/><rect x="107" y="40" width="7" height="5.5"/><rect x="116" y="40" width="7" height="5.5"/><rect x="80" y="48" width="7" height="5.5"/><rect x="89" y="48" width="7" height="5.5"/><rect x="98" y="48" width="7" height="5.5"/><rect x="107" y="48" width="7" height="5.5"/><rect x="116" y="48" width="7" height="5.5"/><rect x="80" y="56" width="7" height="5.5"/><rect x="89" y="56" width="7" height="5.5"/><rect x="98" y="56" width="7" height="5.5"/><rect x="107" y="56" width="7" height="5.5"/><rect x="116" y="56" width="7" height="5.5"/><rect x="80" y="64" width="7" height="5.5"/><rect x="89" y="64" width="7" height="5.5"/><rect x="98" y="64" width="7" height="5.5"/><rect x="107" y="64" width="7" height="5.5"/><rect x="116" y="64" width="7" height="5.5"/></g><rect x="0" y="72" width="140" height="8" fill="#6c8a6a"/><circle cx="10" cy="68" r="6" fill="#3f6b3c"/><circle cx="130" cy="68" r="7" fill="#3f6b3c"/></svg>
+    <div class="pg-proj-name"><h2>Riverside Medical Campus</h2><p>Healthcare <span>|</span> New Build <span>|</span> Handover Phase</p></div>
+    <div class="in-status" role="status" aria-live="polite">
+      <svg class="in-ring" viewBox="0 0 40 40" aria-hidden="true" id="ring"><g class="seg" fill="none" stroke-width="3.2" stroke-linecap="round"><path d="M20 3a17 17 0 0 1 14.7 8.5" stroke="#2fd46b"/><path d="M36.6 17a17 17 0 0 1-4.6 15" stroke="#3cc8ff"/><path d="M27 35.5a17 17 0 0 1-15 0" stroke="#2fd46b"/><path d="M8 32a17 17 0 0 1-4.6-15" stroke="#3cc8ff"/><path d="M5.3 11.5A17 17 0 0 1 14 4.1" stroke="#2fd46b"/></g></svg>
+      <div><b id="projStatus">Scanning in progress</b><small id="projSub">Ingesting project documents…</small></div>
+    </div>
+    <dl class="pg-meta"><div><dt>Project ID</dt><dd>RMC-001</dd></div><div><dt>Start Date</dt><dd>12 Mar 2024</dd></div><div><dt>Target Go-Live</dt><dd>30 Apr 2024</dd></div></dl>
+  </section>
+
+  <div class="in-work">
+    <section class="md-card in-folders" aria-labelledby="fdTitle">
+      <div class="in-folders__h"><h2 class="md-card__title" id="fdTitle">Project Document Folders</h2><small id="fdCount">8 folders</small><button class="md-btn in-add"><svg class="md-ic" aria-hidden="true"><use href="#i-plus"/></svg>Add Folder</button></div>
+      <div id="folderList" role="list"></div>
+    </section>
+
+    <section class="md-card in-detail" aria-labelledby="dtTitle">
+      <div class="in-detail__h">
+        <svg class="in-fd__ic" id="dtIcon" aria-hidden="true"></svg>
+        <div><h2 id="dtTitle">O&amp;M Manuals</h2><p>Scanning and classifying documents</p></div>
+        <div class="in-detail__meta"><div id="dtFiles">245 files in this folder</div><span id="dtTypes">PDF, DWG, XLS, DOC, JPG</span></div>
+      </div>
+
+      <ol class="in-steps" aria-label="Intake progress">
+        <li class="done"><span class="in-dot"><svg class="md-ic" aria-hidden="true"><use href="#i-check"/></svg></span><b>Folder selected</b><small id="s1">O&amp;M Manuals</small></li>
+        <li class="active" id="st2"><span class="in-dot">2</span><b>Files ingested</b><small id="s2">245 / 245 files</small></li>
+        <li><span class="in-dot">3</span><b>Document classified</b><small id="s3">182 / 245 (74%)</small></li>
+        <li><span class="in-dot">4</span><b>Extraction ready</b><small id="s4">162 / 245 (66%)</small></li>
+      </ol>
+
+      <div class="in-prog">
+        <div class="in-prog__t" id="pTitle">Scanning files…</div>
+        <div class="in-prog__row"><div class="in-bar" role="progressbar" aria-label="Scan progress" aria-valuemin="0" aria-valuemax="100" id="pBar"><i style="width:78%"></i></div><span class="in-prog__pct" id="pPct">78%</span></div>
+        <div class="in-prog__f"><span id="pFile">Scanning and indexing: CHW_AHU_Manual.pdf</span><span id="pEta">12 seconds remaining</span></div>
+      </div>
+
+      <div>
+        <div class="in-tabs" role="tablist" aria-label="Folder views">
+          <button class="in-tab" role="tab" aria-selected="true" aria-controls="tp-queue" id="tb-queue">File Queue (<span id="qCount">245</span>)</button>
+          <button class="in-tab" role="tab" aria-selected="false" aria-controls="tp-thumbs" id="tb-thumbs" tabindex="-1">Document Thumbnails</button>
+          <button class="in-tab" role="tab" aria-selected="false" aria-controls="tp-cls" id="tb-cls" tabindex="-1">Classification View</button>
+        </div>
+        <div class="in-panel md-table-wrap" role="tabpanel" id="tp-queue" aria-labelledby="tb-queue">
+          <table class="md-table"><thead><tr><th>File Name</th><th>Type</th><th>Size</th><th>Status</th><th>Classification</th><th>Last Updated</th><th class="c-act"><span class="sr-only">Actions</span></th></tr></thead><tbody id="queue"></tbody></table>
+        </div>
+        <div class="in-panel" role="tabpanel" id="tp-thumbs" aria-labelledby="tb-thumbs" hidden><div class="in-thumbs" id="thumbs"></div></div>
+        <div class="in-panel" role="tabpanel" id="tp-cls" aria-labelledby="tb-cls" hidden><div class="in-cls" id="cls"></div></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<aside class="pg-right" aria-label="Intake summary">
+  <section class="md-card in-sum">
+    <div class="in-sum__h"><h2 class="md-card__title">Intake Summary</h2><span class="in-live"><i></i>Live</span></div>
+    <div class="in-stat"><svg class="md-ic" aria-hidden="true"><use href="#i-folder"/></svg><b id="kFolders">8</b><span>Total Folders</span></div>
+    <div class="in-stat"><svg class="md-ic" aria-hidden="true"><use href="#i-file"/></svg><b>1,481</b><span>Total Files Scanned</span></div>
+    <div class="in-stat s-green"><svg class="md-ic" aria-hidden="true"><use href="#i-doc-check"/></svg><b>1,096</b><span>Files Classified</span><em>74%</em><div class="in-bar"><i style="width:74%"></i></div></div>
+    <div class="in-stat"><svg class="md-ic" aria-hidden="true"><use href="#i-docs"/></svg><b>975</b><span>Extraction Ready</span><em>66%</em><div class="in-bar"><i style="width:66%"></i></div></div>
+    <div class="in-stat s-red"><svg class="md-ic" aria-hidden="true"><use href="#i-warn"/></svg><b>48</b><span>Exceptions</span><em>3%</em></div>
+    <div class="in-stat"><svg class="md-ic" aria-hidden="true"><use href="#i-clock"/></svg><b>~ 36 minutes</b><span>Estimated Completion</span></div>
+    <div class="in-next"><h2 class="md-card__title">Next Steps</h2><div class="md-arrows" aria-hidden="true"><svg class="md-ic"><use href="#i-chev-r"/></svg><svg class="md-ic"><use href="#i-chev-r"/></svg><svg class="md-ic"><use href="#i-chev-r"/></svg></div></div>
+    <div class="in-acts">
+      <button class="md-btn md-btn--primary" id="btnScan"><svg class="md-ic" aria-hidden="true"><use href="#i-folder-scan"/></svg>Scan Folder</button>
+      <button class="md-btn" id="btnClassify"><svg class="md-ic" aria-hidden="true"><use href="#i-gear"/></svg>Start Classification</button>
+      <button class="md-btn" id="btnExtract" disabled><svg class="md-ic" aria-hidden="true"><use href="#i-arrow-r"/></svg>Proceed to Extraction</button>
+    </div>
+  </section>
+</aside>
+
+<footer class="pg-foot">
+  <div class="in-flow"><svg class="md-ic" aria-hidden="true"><use href="#i-docs"/></svg><div><b>Unstructured project documents</b><small>Handover | Operations | Compliance</small></div></div>
+  <div class="md-arrows" aria-hidden="true"><svg class="md-ic"><use href="#i-chev-r"/></svg><svg class="md-ic"><use href="#i-chev-r"/></svg><svg class="md-ic"><use href="#i-chev-r"/></svg></div>
+  <div class="in-flow in-flow--core"><svg class="md-ic" aria-hidden="true"><use href="#i-logo"/></svg><div><b>Max<em>Data</em></b><small>Scan <svg class="md-ic" aria-hidden="true"><use href="#i-chev-r"/></svg> Classify <svg class="md-ic" aria-hidden="true"><use href="#i-chev-r"/></svg> Extract <svg class="md-ic" aria-hidden="true"><use href="#i-chev-r"/></svg> Validate</small></div></div>
+  <div class="md-arrows" aria-hidden="true"><svg class="md-ic"><use href="#i-chev-r"/></svg><svg class="md-ic"><use href="#i-chev-r"/></svg><svg class="md-ic"><use href="#i-chev-r"/></svg></div>
+  <div class="in-target"><svg class="md-ic" style="width:44px;height:44px;color:var(--brand-400)" aria-hidden="true"><use href="#i-db"/></svg><small>Structured asset<br>data for</small><strong>IBM Maximo</strong></div>
+  <div class="pg-partner"><b>eSolutions</b><span>maximo</span></div>
+</footer>
+</div>
+
+<script>
+(function(){
+  var FOLDERS=[
+    {name:"O&M Manuals",n:245,color:"#3aa0ff",types:"PDF, DWG, XLS, DOC, JPG",cls:182,ready:162,scan:78,cur:"CHW_AHU_Manual.pdf",
+      files:[["CHW_AHU_Manual.pdf","pdf","12.4 MB","Scanned","O&M Manual","10:24:17"],["BMS_Control_Drawing.dwg","dwg","8.7 MB","Scanned","As-Built Drawing","10:24:12"],["AHU_Maintenance.docx","doc","2.1 MB","Classified","O&M Manual","10:23:56"],["Pump_Curve.pdf","pdf","1.8 MB","Classified","Technical Datasheet","10:23:41"],["Warranty_Termsheet.pdf","pdf","3.4 MB","Classified","Warranty Contract","10:23:28"],["SpareParts_List.xlsx","xls","0.9 MB","Processing","Spare Parts List","10:23:16"],["Commissioning_Report.pdf","pdf","6.2 MB","Queued","Commissioning Report","10:23:03"]]},
+    {name:"As-Built Drawings",n:412,color:"#3fd07a",types:"DWG, PDF",cls:300,ready:268,
+      files:[["L1_Mechanical_Layout.dwg","dwg","14.2 MB","Classified","As-Built Drawing","09:58:40"],["L2_Plumbing_Riser.dwg","dwg","9.6 MB","Classified","As-Built Drawing","09:58:22"],["Roof_Plant_GA.pdf","pdf","5.3 MB","Classified","As-Built Drawing","09:57:51"],["Electrical_SLD.pdf","pdf","3.9 MB","Scanned","As-Built Drawing","09:57:30"],["Fire_Alarm_Zones.dwg","dwg","7.1 MB","Scanned","As-Built Drawing","09:57:02"]]},
+    {name:"Warranty Contracts",n:128,color:"#f5b84a",types:"PDF, DOC",cls:98,ready:86,
+      files:[["Chiller_Warranty.pdf","pdf","1.2 MB","Classified","Warranty Contract","09:41:12"],["Lifts_Service_Agreement.docx","doc","0.8 MB","Classified","Warranty Contract","09:40:55"],["Generator_Warranty.pdf","pdf","1.6 MB","Classified","Warranty Contract","09:40:31"],["Roofing_Guarantee.pdf","pdf","2.4 MB","Scanned","Warranty Contract","09:40:02"]]},
+    {name:"Asset Lists",n:96,color:"#9b7bff",types:"XLS, PDF",cls:74,ready:66,
+      files:[["Asset_Register_BldgA.xlsx","xls","1.1 MB","Classified","Asset List","09:22:48"],["Asset_Register_BldgB.xlsx","xls","1.0 MB","Classified","Asset List","09:22:31"],["Equipment_Schedule.pdf","pdf","2.7 MB","Scanned","Asset List","09:22:10"]]},
+    {name:"Technical Datasheets",n:287,color:"#2fd0d0",types:"PDF, JPG",cls:211,ready:188,
+      files:[["Trane_TAM9_Datasheet.pdf","pdf","2.2 MB","Classified","Technical Datasheet","09:10:44"],["Grundfos_TP100.pdf","pdf","1.4 MB","Classified","Technical Datasheet","09:10:20"],["Daikin_FXDQ_Spec.pdf","pdf","3.1 MB","Classified","Technical Datasheet","09:09:58"],["Nameplate_AHU001.jpg","jpg","0.6 MB","Scanned","Technical Datasheet","09:09:31"]]},
+    {name:"Commissioning Reports",n:134,color:"#ff6b78",types:"PDF, XLS",cls:96,ready:85,
+      files:[["HVAC_Cx_Report.pdf","pdf","8.4 MB","Classified","Commissioning Report","08:52:16"],["Balancing_Results.xlsx","xls","0.7 MB","Classified","Commissioning Report","08:51:50"],["Fire_Pump_Test.pdf","pdf","2.0 MB","Scanned","Commissioning Report","08:51:22"]]},
+    {name:"Spare Parts Lists",n:76,color:"#b9c6d8",types:"XLS",cls:58,ready:52,gear:true,
+      files:[["AHU_Spares.xlsx","xls","0.4 MB","Classified","Spare Parts List","08:31:05"],["Pump_Spares.xlsx","xls","0.3 MB","Classified","Spare Parts List","08:30:47"],["Chiller_Spares.xlsx","xls","0.5 MB","Scanned","Spare Parts List","08:30:20"]]},
+    {name:"Other Handover Documents",n:103,color:"#6f7dff",types:"PDF, DOC, JPG",cls:77,ready:68,
+      files:[["Handover_Certificate.pdf","pdf","0.9 MB","Classified","Handover Record","08:12:40"],["Training_Attendance.docx","doc","0.3 MB","Classified","Training Record","08:12:18"],["Site_Photos_Plantroom.jpg","jpg","4.6 MB","Scanned","Photo Record","08:11:52"]]}
+  ];
+  FOLDERS.forEach(function(f){if(f.scan==null)f.scan=100;});
+  var sel=0,timer=null,eta=12;
+  var $=function(id){return document.getElementById(id)};
+  var esc=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")};
+  var pct=function(a,b){return Math.round(a/b*100)};
+  var fmt=function(n){return n.toLocaleString("en-US")};
+
+  function folderIcon(f){
+    if(f.gear) return '<svg class="in-fd__ic" viewBox="0 0 36 30" aria-hidden="true"><g transform="translate(6 3)" fill="none" stroke="'+f.color+'" stroke-width="3"><circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M4.2 19.8 7 17M17 7l2.8-2.8"/></g></svg>';
+    return '<svg class="in-fd__ic" viewBox="0 0 36 30" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h9l3 3h16a2 2 0 0 1 2 2v3H2z" fill="'+f.color+'" opacity=".7"/><path d="M2 9h32v17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="'+f.color+'"/><path d="M2 9h32v3H2z" fill="#fff" opacity=".18"/></svg>';
+  }
+  function renderFolders(){
+    $("folderList").innerHTML=FOLDERS.map(function(f,i){
+      return '<div role="listitem"><button class="in-fd" data-i="'+i+'" aria-current="'+(i===sel)+'">'+folderIcon(f)+'<span class="in-fd__t"><b>'+esc(f.name)+'</b><span>'+f.n+' files</span></span><svg class="md-ic" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div>';
+    }).join("");
+  }
+  function statusCell(s){
+    if(s==="Processing") return '<span class="in-st st-proc"><svg class="md-ic" aria-hidden="true"><use href="#i-spin"/></svg>Processing</span>';
+    if(s==="Queued") return '<span class="in-st st-queue"><svg class="md-ic" aria-hidden="true"><use href="#i-circle"/></svg>Queued</span>';
+    return '<span class="in-st st-done"><svg class="md-ic" aria-hidden="true"><use href="#i-check-c"/></svg>'+s+'</span>';
+  }
+  function renderDetail(){
+    var f=FOLDERS[sel];
+    $("dtIcon").outerHTML=folderIcon(f).replace('class="in-fd__ic"','class="in-fd__ic" id="dtIcon"');
+    $("dtTitle").textContent=f.name;
+    $("dtFiles").textContent=f.n+" files in this folder";
+    $("dtTypes").textContent=f.types;
+    $("s1").textContent=f.name;
+    $("s2").textContent=f.n+" / "+f.n+" files";
+    $("s3").textContent=f.cls+" / "+f.n+" ("+pct(f.cls,f.n)+"%)";
+    $("s4").textContent=f.ready+" / "+f.n+" ("+pct(f.ready,f.n)+"%)";
+    $("qCount").textContent=f.n;
+    $("queue").innerHTML=f.files.map(function(r){
+      return '<tr><td>'+esc(r[0])+'</td><td><span class="in-type t-'+r[1]+'">'+r[1].toUpperCase()+'</span></td><td>'+r[2]+'</td><td>'+statusCell(r[3])+'</td><td>'+esc(r[4])+'</td><td>'+r[5]+'</td><td class="c-act"><button class="md-btn md-btn--icon md-btn--ghost" aria-label="Actions for '+esc(r[0])+'"><svg class="md-ic" aria-hidden="true"><use href="#i-dots-v"/></svg></button></td></tr>';
+    }).join("");
+    $("thumbs").innerHTML=f.files.map(function(r){
+      return '<div class="in-thumb"><svg viewBox="0 0 130 90" aria-hidden="true"><rect x="30" y="8" width="70" height="82" fill="#fff" stroke="#c9d1db"/><g stroke="#aab4c2" stroke-width="2"><path d="M38 20h44M38 28h54M38 36h50M38 44h40"/></g><rect x="38" y="54" width="54" height="26" fill="none" stroke="#c9d1db"/></svg><div><span class="in-type t-'+r[1]+'">'+r[1].toUpperCase()+'</span>'+esc(r[0])+'</div></div>';
+    }).join("");
+    var classes=[["Classified",f.cls,"var(--success)"],["Extraction ready",f.ready,"var(--brand-400)"],["Awaiting classification",f.n-f.cls,"var(--warning)"]];
+    $("cls").innerHTML=classes.map(function(c){
+      return '<div class="in-cls__r"><span>'+c[0]+'</span><div class="in-bar"><i style="width:'+pct(c[1],f.n)+'%;background:'+c[2]+';box-shadow:none"></i></div><b>'+c[1]+'</b></div>';
+    }).join("");
+    renderProgress();
+  }
+  function renderProgress(){
+    var f=FOLDERS[sel],done=f.scan>=100;
+    $("pBar").firstChild.style.width=f.scan+"%";
+    $("pBar").setAttribute("aria-valuenow",Math.round(f.scan));
+    $("pPct").textContent=Math.round(f.scan)+"%";
+    $("pTitle").textContent=done?"Scan complete":"Scanning files…";
+    $("pFile").textContent=done?"All "+f.n+" files scanned and indexed":"Scanning and indexing: "+(f.cur||f.files[0][0]);
+    $("pEta").textContent=done?"Done":eta+" seconds remaining";
+    var any=FOLDERS.some(function(x){return x.scan<100});
+    $("projStatus").textContent=any?"Scanning in progress":"Scanning complete";
+    $("projSub").textContent=any?"Ingesting project documents…":"All folders ingested";
+    $("ring").querySelector(".seg").style.animationPlayState=any?"running":"paused";
+    $("btnExtract").disabled=any;
+  }
+  function tick(){
+    var running=FOLDERS.filter(function(x){return x.scan<100});
+    if(!running.length){clearInterval(timer);timer=null;return;}
+    var finished=false;
+    running.forEach(function(x){
+      x.scan=Math.min(100,x.scan+x.step);
+      if(x.scan>=100){finished=true;x.files.forEach(function(r){if(r[3]==="Processing")r[3]="Classified";else if(r[3]==="Queued")r[3]="Scanned";});}
+    });
+    eta=Math.max(0,eta-1);
+    if(finished)renderDetail();else renderProgress();
+  }
+  function startScan(f,from,secs){
+    f.scan=from;f.step=(100-from)/secs;eta=secs;
+    if(!timer)timer=setInterval(tick,1000);
+  }
+
+  $("folderList").addEventListener("click",function(e){
+    var b=e.target.closest(".in-fd");if(!b)return;
+    sel=+b.dataset.i;renderFolders();renderDetail();
+    var cur=document.querySelector('.in-fd[data-i="'+sel+'"]');if(cur)cur.focus();
+  });
+  var tabs=[].slice.call(document.querySelectorAll(".in-tab"));
+  function selectTab(t){
+    tabs.forEach(function(x){var on=x===t;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;$(x.getAttribute("aria-controls")).hidden=!on;});
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener("click",function(){selectTab(t)});
+    t.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){var n=tabs[(i+d+tabs.length)%tabs.length];selectTab(n);n.focus();}});
+  });
+  $("btnScan").addEventListener("click",function(){var f=FOLDERS[sel];f.cur=f.files[0][0];startScan(f,0,10);renderProgress();});
+  $("btnClassify").addEventListener("click",function(){selectTab($("tb-cls"))});
+
+  renderFolders();renderDetail();
+  startScan(FOLDERS[0],78,12);
+})();
+</script>
+</body>
+</html>
