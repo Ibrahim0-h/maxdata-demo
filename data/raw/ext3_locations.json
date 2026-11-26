@@ -1,0 +1,1150 @@
+[
+  {
+    "Location": "1ST",
+    "Parent": "CUCGNB",
+    "Description": null,
+    "Location Encoding": "CUCGNBFF",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-001",
+    "Parent": "1ST",
+    "Description": "STAIR (1)",
+    "Location Encoding": "CUCGNBFFS001",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-002",
+    "Parent": "1ST",
+    "Description": "STAIR (2)",
+    "Location Encoding": "CUCGNBFFS002",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-003",
+    "Parent": "1ST",
+    "Description": "STAIR (3)",
+    "Location Encoding": "CUCGNBFFS003",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-004",
+    "Parent": "1ST",
+    "Description": "STORE (1)",
+    "Location Encoding": "CUCGNBFFSTR004",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-005",
+    "Parent": "1ST",
+    "Description": "PANTRY",
+    "Location Encoding": "CUCGNBFFPN005",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-006",
+    "Parent": "1ST",
+    "Description": "TOILETS",
+    "Location Encoding": "CUCGNBFFTLT006",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-007",
+    "Parent": "1ST",
+    "Description": "ROOM (1) MECHANICL",
+    "Location Encoding": "CUCGNBFFMER007",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-008",
+    "Parent": "1ST",
+    "Description": "WORKSHOP MECHANICL",
+    "Location Encoding": "CUCGNBFFMEWS008",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-009",
+    "Parent": "1ST",
+    "Description": "AHU ROOM",
+    "Location Encoding": "CUCGNBFFAHU009",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-01",
+    "Parent": "1ST",
+    "Description": "STAIR",
+    "Location Encoding": "CUCGNBFFS01",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-010",
+    "Parent": "1ST",
+    "Description": "ROOM  OPERATOR",
+    "Location Encoding": "CUCGNBFFR010",
+    "Encoding Remarks": "No 'Operator Room' in dictionary; used R (ROOM)"
+  },
+  {
+    "Location": "1ST-011",
+    "Parent": "1ST",
+    "Description": "OFFICE (1)",
+    "Location Encoding": "CUCGNBFFO011",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-012",
+    "Parent": "1ST",
+    "Description": "ROOM (1) TELECOM",
+    "Location Encoding": "CUCGNBFFTER012",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-013",
+    "Parent": "1ST",
+    "Description": "OFFICE (2)",
+    "Location Encoding": "CUCGNBFFO013",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-014",
+    "Parent": "1ST",
+    "Description": "OFFICE (3)",
+    "Location Encoding": "CUCGNBFFO014",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-015",
+    "Parent": "1ST",
+    "Description": "OFFICE (4)",
+    "Location Encoding": "CUCGNBFFO015",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-016",
+    "Parent": "1ST",
+    "Description": "GENERATORS HALL",
+    "Location Encoding": "CUCGNBFFGNR016",
+    "Encoding Remarks": "No 'Generators Hall' in dictionary; used GNR (GENERATOR ROOM)"
+  },
+  {
+    "Location": "1ST-017",
+    "Parent": "1ST",
+    "Description": "OFFICE (5)",
+    "Location Encoding": "CUCGNBFFO017",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-018",
+    "Parent": "1ST",
+    "Description": "CORRIDOR",
+    "Location Encoding": "CUCGNBFFCRD018",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-019",
+    "Parent": "1ST",
+    "Description": "STORE (2)",
+    "Location Encoding": "CUCGNBFFSTR019",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-02",
+    "Parent": "1ST",
+    "Description": "TELECOM ROOM",
+    "Location Encoding": "CUCGNBFFTER02",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-020",
+    "Parent": "1ST",
+    "Description": "ROOM (3) MECHANICL",
+    "Location Encoding": "CUCGNBFFMER020",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-021",
+    "Parent": "1ST",
+    "Description": "ROOM  MCC ROOM (1)",
+    "Location Encoding": "CUCGNBFFMCCR021",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-022",
+    "Parent": "1ST",
+    "Description": "ROOM  SCADA",
+    "Location Encoding": "CUCGNBFFSCR022",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-023",
+    "Parent": "1ST",
+    "Description": "ROOM  MCC ROOM (2)",
+    "Location Encoding": "CUCGNBFFMCCR023",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-024",
+    "Parent": "1ST",
+    "Description": "ROOM (4) MECHANICL",
+    "Location Encoding": "CUCGNBFFMER024",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-025",
+    "Parent": "1ST",
+    "Description": "ROOM (2) TELECOM CONTROL",
+    "Location Encoding": "CUCGNBFFTEL025",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-026",
+    "Parent": "1ST",
+    "Description": "OFFICE (6)",
+    "Location Encoding": "CUCGNBFFO026",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-027",
+    "Parent": "1ST",
+    "Description": "ROOM (3) MECHANICL",
+    "Location Encoding": "CUCGNBFFMER027",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-028",
+    "Parent": "1ST",
+    "Description": "MCC ROOM (3)",
+    "Location Encoding": "CUCGNBFFMCCR028",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-029",
+    "Parent": "1ST",
+    "Description": "SHOP (2) WORK",
+    "Location Encoding": "CUCGNBFFWRS029",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-03",
+    "Parent": "1ST",
+    "Description": "TOILETS",
+    "Location Encoding": "CUCGNBFFTLT03",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-030",
+    "Parent": "1ST",
+    "Description": "ROOM (1) TELECOM",
+    "Location Encoding": "CUCGNBFFTER030",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-04",
+    "Parent": "1ST",
+    "Description": "CORRIDOR",
+    "Location Encoding": "CUCGNBFFCRD04",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-05",
+    "Parent": "1ST",
+    "Description": "MV ROOM",
+    "Location Encoding": "CUCGNBFFMVR05",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-06",
+    "Parent": "1ST",
+    "Description": "TRANSFORMER ROOM",
+    "Location Encoding": "CUCGNBFFTRNR06",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-07",
+    "Parent": "1ST",
+    "Description": "LV ROOM",
+    "Location Encoding": "CUCGNBFFLVR07",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-08",
+    "Parent": "1ST",
+    "Description": "TRANSFORMER ROOM",
+    "Location Encoding": "CUCGNBFFTRNR08",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "1ST-09",
+    "Parent": "1ST",
+    "Description": "MV ROOM",
+    "Location Encoding": "CUCGNBFFMVR09",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "2ND",
+    "Parent": "CUCGNB",
+    "Description": null,
+    "Location Encoding": "CUCGNBSF",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "2ND-17",
+    "Parent": "2ND",
+    "Description": "MAIN TELECOM  CONTROL ROOM",
+    "Location Encoding": "CUCGNBSFTEL17",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "2ND-56",
+    "Parent": "2ND",
+    "Description": "TUNNEL T4 MAIN TELECOM  CONTROL ROOM",
+    "Location Encoding": "CUCGNBSFTEL56",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS",
+    "Parent": "CUCGNB",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-001",
+    "Parent": "BS",
+    "Description": "STAIR (1)",
+    "Location Encoding": "CUCGNBBSS001",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-002",
+    "Parent": "BS",
+    "Description": "STAIR (2)",
+    "Location Encoding": "CUCGNBBSS002",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-003",
+    "Parent": "BS",
+    "Description": "ELECTROMECHANICAL SPACE",
+    "Location Encoding": "CUCGNBBSEMS003",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-004",
+    "Parent": "BS",
+    "Description": "LOBBY",
+    "Location Encoding": "CUCGNBBSLB004",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-005",
+    "Parent": "BS",
+    "Description": "LOBBY",
+    "Location Encoding": "CUCGNBBSLB005",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-01",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0201",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-02",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0202",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-03",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0203",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-04",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0204",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-09",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0209",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-10",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0210",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-11",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0211",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-12",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0212",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-13",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0213",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-14",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0214",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-15",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0215",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-16",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0216",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-17",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0217",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-18",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0218",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-19",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0219",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-20",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0220",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-21",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0221",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-22",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0222",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-23",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0223",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-24",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0224",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-25",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0225",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-26",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0226",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-27",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0227",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-28",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0228",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-29",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0229",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-30",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0230",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-31",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0231",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "BS-02-32",
+    "Parent": "BS",
+    "Description": null,
+    "Location Encoding": "CUCGNBBS0232",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-001",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02001",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-002",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02002",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-003",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02003",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-004",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02004",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-101",
+    "Parent": "GF",
+    "Description": "GARBAGE ENCLOSURE",
+    "Location Encoding": "CUCGNBGFGR02101",
+    "Encoding Remarks": "No 'Garbage Enclosure' in dictionary; used GR (GARBAGE ROOM)"
+  },
+  {
+    "Location": "GF-02-102",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Encoding": "CUCGNBGFSTR02102",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-103",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02103",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-104",
+    "Parent": "GF",
+    "Description": "GARBAGE ENCLOSURE",
+    "Location Encoding": "CUCGNBGFGR02104",
+    "Encoding Remarks": "No 'Garbage Enclosure' in dictionary; used GR (GARBAGE ROOM)"
+  },
+  {
+    "Location": "GF-02-105",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Encoding": "CUCGNBGFSTR02105",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-106",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02106",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-301",
+    "Parent": "GF",
+    "Description": "GARBAGE ENCLOSURE",
+    "Location Encoding": "CUCGNBGFGR02301",
+    "Encoding Remarks": "No 'Garbage Enclosure' in dictionary; used GR (GARBAGE ROOM)"
+  },
+  {
+    "Location": "GF-02-302",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02302",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-303",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02303",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-304",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Encoding": "CUCGNBGFSTR02304",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-305",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02305",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-306",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Encoding": "CUCGNBGFSTR02306",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-307",
+    "Parent": "GF",
+    "Description": "GARBAGE ENCLOSURE",
+    "Location Encoding": "CUCGNBGFGR02307",
+    "Encoding Remarks": "No 'Garbage Enclosure' in dictionary; used GR (GARBAGE ROOM)"
+  },
+  {
+    "Location": "GF-02-308",
+    "Parent": "GF",
+    "Description": "GARBAGE ENCLOSURE",
+    "Location Encoding": "CUCGNBGFGR02308",
+    "Encoding Remarks": "No 'Garbage Enclosure' in dictionary; used GR (GARBAGE ROOM)"
+  },
+  {
+    "Location": "GF-02-309",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02309",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-310",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Encoding": "CUCGNBGFSTR02310",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-311",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Encoding": "CUCGNBGFSTR02311",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-312",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02312",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-313",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02313",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-314",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Encoding": "CUCGNBGFSTR02314",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-401",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02401",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-402",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Encoding": "CUCGNBGFSTR02402",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-403",
+    "Parent": "GF",
+    "Description": "GARBAGE ENCLOSURE",
+    "Location Encoding": "CUCGNBGFGR02403",
+    "Encoding Remarks": "No 'Garbage Enclosure' in dictionary; used GR (GARBAGE ROOM)"
+  },
+  {
+    "Location": "GF-02-404",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02404",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-405",
+    "Parent": "GF",
+    "Description": "GARBAGE ENCLOSURE",
+    "Location Encoding": "CUCGNBGFGR02405",
+    "Encoding Remarks": "No 'Garbage Enclosure' in dictionary; used GR (GARBAGE ROOM)"
+  },
+  {
+    "Location": "GF-02-406",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02406",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-407",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02407",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-408",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Encoding": "CUCGNBGFSTR02408",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-501",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02501",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-502",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Encoding": "CUCGNBGFSTR02502",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-503",
+    "Parent": "GF",
+    "Description": "GARBAGE ENCLOSURE",
+    "Location Encoding": "CUCGNBGFGR02503",
+    "Encoding Remarks": "No 'Garbage Enclosure' in dictionary; used GR (GARBAGE ROOM)"
+  },
+  {
+    "Location": "GF-02-504",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02504",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-505",
+    "Parent": "GF",
+    "Description": "GARBAGE ENCLOSURE",
+    "Location Encoding": "CUCGNBGFGR02505",
+    "Encoding Remarks": "No 'Garbage Enclosure' in dictionary; used GR (GARBAGE ROOM)"
+  },
+  {
+    "Location": "GF-02-506",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02506",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-507",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02507",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-508",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Encoding": "CUCGNBGFSTR02508",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-601",
+    "Parent": "GF",
+    "Description": "GARBAGE ENCLOSURE",
+    "Location Encoding": "CUCGNBGFGR02601",
+    "Encoding Remarks": "No 'Garbage Enclosure' in dictionary; used GR (GARBAGE ROOM)"
+  },
+  {
+    "Location": "GF-02-602",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02602",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-603",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02603",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-604",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Encoding": "CUCGNBGFSTR02604",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-605",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02605",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-606",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Encoding": "CUCGNBGFSTR02606",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-607",
+    "Parent": "GF",
+    "Description": "GARBAGE ENCLOSURE",
+    "Location Encoding": "CUCGNBGFGR02607",
+    "Encoding Remarks": "No 'Garbage Enclosure' in dictionary; used GR (GARBAGE ROOM)"
+  },
+  {
+    "Location": "GF-02-608",
+    "Parent": "GF",
+    "Description": "GARBAGE ENCLOSURE",
+    "Location Encoding": "CUCGNBGFGR02608",
+    "Encoding Remarks": "No 'Garbage Enclosure' in dictionary; used GR (GARBAGE ROOM)"
+  },
+  {
+    "Location": "GF-02-609",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02609",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-610",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Encoding": "CUCGNBGFSTR02610",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-611",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Encoding": "CUCGNBGFSTR02611",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-612",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02612",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-613",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Encoding": "CUCGNBGFSEC02613",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GF-02-614",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Encoding": "CUCGNBGFSTR02614",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "GL",
+    "Parent": "CUCGNB",
+    "Description": null,
+    "Location Encoding": "CUCGNBGF",
+    "Encoding Remarks": "GL read as Ground Floor (GF)"
+  },
+  {
+    "Location": "GL-001",
+    "Parent": "GL",
+    "Description": "STAIR (1)",
+    "Location Encoding": "CUCGNBGFS001",
+    "Encoding Remarks": "GL read as Ground Floor (GF)"
+  },
+  {
+    "Location": "GL-002",
+    "Parent": "GL",
+    "Description": "STAIR (2)",
+    "Location Encoding": "CUCGNBGFS002",
+    "Encoding Remarks": "GL read as Ground Floor (GF)"
+  },
+  {
+    "Location": "GL-003",
+    "Parent": "GL",
+    "Description": "STAIR (3)",
+    "Location Encoding": "CUCGNBGFS003",
+    "Encoding Remarks": "GL read as Ground Floor (GF)"
+  },
+  {
+    "Location": "GL-004",
+    "Parent": "GL",
+    "Description": "PANTRY",
+    "Location Encoding": "CUCGNBGFPN004",
+    "Encoding Remarks": "GL read as Ground Floor (GF)"
+  },
+  {
+    "Location": "GL-005",
+    "Parent": "GL",
+    "Description": "TOILETS",
+    "Location Encoding": "CUCGNBGFTLT005",
+    "Encoding Remarks": "GL read as Ground Floor (GF)"
+  },
+  {
+    "Location": "GL-006",
+    "Parent": "GL",
+    "Description": "MECHANICL ROOM",
+    "Location Encoding": "CUCGNBGFMER006",
+    "Encoding Remarks": "GL read as Ground Floor (GF)"
+  },
+  {
+    "Location": "GL-007",
+    "Parent": "GL",
+    "Description": "AUX TR  ROOM (1)",
+    "Location Encoding": "CUCGNBGFTRNR007",
+    "Encoding Remarks": "GL read as Ground Floor (GF); No 'Aux Transformer Room' in dictionary; used TRNR (TRANSFORMER ROOM)"
+  },
+  {
+    "Location": "GL-008",
+    "Parent": "GL",
+    "Description": "AUX TR  ROOM (2)",
+    "Location Encoding": "CUCGNBGFTRNR008",
+    "Encoding Remarks": "GL read as Ground Floor (GF); No 'Aux Transformer Room' in dictionary; used TRNR (TRANSFORMER ROOM)"
+  },
+  {
+    "Location": "GL-009",
+    "Parent": "GL",
+    "Description": "ELEC.ROOM",
+    "Location Encoding": "CUCGNBGFELR009",
+    "Encoding Remarks": "GL read as Ground Floor (GF)"
+  },
+  {
+    "Location": "GL-010",
+    "Parent": "GL",
+    "Description": "TELECOM ROOM",
+    "Location Encoding": "CUCGNBGFTER010",
+    "Encoding Remarks": "GL read as Ground Floor (GF)"
+  },
+  {
+    "Location": "GL-011",
+    "Parent": "GL",
+    "Description": "SWITCHGEAR ROOM (1)",
+    "Location Encoding": "CUCGNBGFSWGR011",
+    "Encoding Remarks": "GL read as Ground Floor (GF)"
+  },
+  {
+    "Location": "GL-012",
+    "Parent": "GL",
+    "Description": "BATT.CHARGER ROOM",
+    "Location Encoding": "CUCGNBGFBTCR012",
+    "Encoding Remarks": "GL read as Ground Floor (GF)"
+  },
+  {
+    "Location": "GL-013",
+    "Parent": "GL",
+    "Description": "LV SWITCHGEAR ROOM",
+    "Location Encoding": "CUCGNBGFLVSWGR013",
+    "Encoding Remarks": "GL read as Ground Floor (GF)"
+  },
+  {
+    "Location": "GL-014",
+    "Parent": "GL",
+    "Description": "SWITCHGEAR ROOM (2)",
+    "Location Encoding": "CUCGNBGFSWGR014",
+    "Encoding Remarks": "GL read as Ground Floor (GF)"
+  },
+  {
+    "Location": "GL-015",
+    "Parent": "GL",
+    "Description": "CORRIDOR",
+    "Location Encoding": "CUCGNBGFCRD015",
+    "Encoding Remarks": "GL read as Ground Floor (GF)"
+  },
+  {
+    "Location": "GL-016",
+    "Parent": "GL",
+    "Description": "GENERATORS HALL",
+    "Location Encoding": "CUCGNBGFGNR016",
+    "Encoding Remarks": "GL read as Ground Floor (GF); No 'Generators Hall' in dictionary; used GNR (GENERATOR ROOM)"
+  },
+  {
+    "Location": "GL-017",
+    "Parent": "GL",
+    "Description": "TRAFO ROOM (1)",
+    "Location Encoding": "CUCGNBGFTRNR017",
+    "Encoding Remarks": "GL read as Ground Floor (GF)"
+  },
+  {
+    "Location": "GL-018",
+    "Parent": "GL",
+    "Description": "TRAFO ROOM (2)",
+    "Location Encoding": "CUCGNBGFTRNR018",
+    "Encoding Remarks": "GL read as Ground Floor (GF)"
+  },
+  {
+    "Location": "GL-019",
+    "Parent": "GL",
+    "Description": "MV ROOM",
+    "Location Encoding": "CUCGNBGFMVR019",
+    "Encoding Remarks": "GL read as Ground Floor (GF)"
+  },
+  {
+    "Location": "GL-020",
+    "Parent": "GL",
+    "Description": "LV SWITCHGEAR ROOM (2)",
+    "Location Encoding": "CUCGNBGFLVSWGR020",
+    "Encoding Remarks": "GL read as Ground Floor (GF)"
+  },
+  {
+    "Location": "GL-021",
+    "Parent": "GL",
+    "Description": "CORRIDOR",
+    "Location Encoding": "CUCGNBGFCRD021",
+    "Encoding Remarks": "GL read as Ground Floor (GF)"
+  },
+  {
+    "Location": "GL-022",
+    "Parent": "GL",
+    "Description": "TELECOM ROOM",
+    "Location Encoding": "CUCGNBGFTER022",
+    "Encoding Remarks": "GL read as Ground Floor (GF)"
+  },
+  {
+    "Location": "H--0201",
+    "Parent": "H-",
+    "Description": null,
+    "Location Encoding": "CUCGNBH0201",
+    "Encoding Remarks": "'H-' has no dictionary match; kept as H"
+  },
+  {
+    "Location": "H--0202",
+    "Parent": "H-",
+    "Description": null,
+    "Location Encoding": "CUCGNBH0202",
+    "Encoding Remarks": "'H-' has no dictionary match; kept as H"
+  },
+  {
+    "Location": "H--0203",
+    "Parent": "H-",
+    "Description": null,
+    "Location Encoding": "CUCGNBH0203",
+    "Encoding Remarks": "'H-' has no dictionary match; kept as H"
+  },
+  {
+    "Location": "H--0204",
+    "Parent": "H-",
+    "Description": null,
+    "Location Encoding": "CUCGNBH0204",
+    "Encoding Remarks": "'H-' has no dictionary match; kept as H"
+  },
+  {
+    "Location": "H--0205",
+    "Parent": "H-",
+    "Description": null,
+    "Location Encoding": "CUCGNBH0205",
+    "Encoding Remarks": "'H-' has no dictionary match; kept as H"
+  },
+  {
+    "Location": "H--0206",
+    "Parent": "H-",
+    "Description": null,
+    "Location Encoding": "CUCGNBH0206",
+    "Encoding Remarks": "'H-' has no dictionary match; kept as H"
+  },
+  {
+    "Location": "M1",
+    "Parent": "CUCGNB",
+    "Description": null,
+    "Location Encoding": "CUCGNBFM",
+    "Encoding Remarks": "M1 read as First Mezzanine Floor (FM)"
+  },
+  {
+    "Location": "M1-001",
+    "Parent": "M1",
+    "Description": "STAIR (2)",
+    "Location Encoding": "CUCGNBFMS001",
+    "Encoding Remarks": "M1 read as First Mezzanine Floor (FM)"
+  },
+  {
+    "Location": "RF",
+    "Parent": "CUCGNB",
+    "Description": null,
+    "Location Encoding": "CUCGNBRF",
+    "Encoding Remarks": null
+  },
+  {
+    "Location": "RF-001",
+    "Parent": "RF",
+    "Description": "STAIR (2)",
+    "Location Encoding": "CUCGNBRFS001",
+    "Encoding Remarks": null
+  }
+]

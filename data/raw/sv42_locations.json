@@ -1,0 +1,5385 @@
+[
+  {
+    "Location": "01",
+    "Parent": null,
+    "Description": null,
+    "Location Code": "SVZ13EMH01",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-0005",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R0005",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-0009",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R0009",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-0010",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R0010",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-0011",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R0011",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-0012",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R0012",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-0013",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R0013",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-0017",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R0017",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-0018",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R0018",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-0019",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R0019",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-0021",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R0021",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-0041",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R0041",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-0046",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R0046",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-0051",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R0051",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-0056",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R0056",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-0061",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R0061",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-0066",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R0066",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-0071",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R0071",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-0076",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R0076",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4055",
+    "Parent": "01",
+    "Description": "MAIN ELECTRICAL",
+    "Location Code": "SVZ13EMH01ELR4055",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4056",
+    "Parent": "01",
+    "Description": "STAIR",
+    "Location Code": "SVZ13EMH01S4056",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4057",
+    "Parent": "01",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMH01LB4057",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4058",
+    "Parent": "01",
+    "Description": "MORTUARY",
+    "Location Code": "SVZ13EMH01R4058",
+    "Encoding Note": "'01' not in dictionary – kept as-is; Description 'MORTUARY' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "01-4059",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4059",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4060",
+    "Parent": "01",
+    "Description": "FEMALE TOILET",
+    "Location Code": "SVZ13EMH01TLT4060",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4061",
+    "Parent": "01",
+    "Description": "FOOD",
+    "Location Code": "SVZ13EMH01R4061",
+    "Encoding Note": "'01' not in dictionary – kept as-is; Description 'FOOD' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "01-4062",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4062",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4063",
+    "Parent": "01",
+    "Description": "MEDICAL SUPPLY",
+    "Location Code": "SVZ13EMH01MDS4063",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4064",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4064",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4065",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4065",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4067",
+    "Parent": "01",
+    "Description": "ELECTRICAL ROOM",
+    "Location Code": "SVZ13EMH01ELR4067",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4068",
+    "Parent": "01",
+    "Description": "BLOOD BANK",
+    "Location Code": "SVZ13EMH01BB4068",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4069",
+    "Parent": "01",
+    "Description": "PHARMACY",
+    "Location Code": "SVZ13EMH01PHY4069",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4070",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4070",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4075",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4075",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4076",
+    "Parent": "01",
+    "Description": "ELECTRICAL ROOM",
+    "Location Code": "SVZ13EMH01ELR4076",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4077",
+    "Parent": "01",
+    "Description": "EMERGENCY",
+    "Location Code": "SVZ13EMH01EGR4077",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4078",
+    "Parent": "01",
+    "Description": "ELECTRICAL ROOM",
+    "Location Code": "SVZ13EMH01ELR4078",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4079",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4079",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4080",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4080",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4081",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4081",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4082",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4082",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4083",
+    "Parent": "01",
+    "Description": "CLEAN SERVICE",
+    "Location Code": "SVZ13EMH01R4083",
+    "Encoding Note": "'01' not in dictionary – kept as-is; Description 'CLEAN SERVICE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "01-4084",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4084",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4085",
+    "Parent": "01",
+    "Description": "MEDICAL WASTE",
+    "Location Code": "SVZ13EMH01R4085",
+    "Encoding Note": "'01' not in dictionary – kept as-is; Description 'MEDICAL WASTE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "01-4086",
+    "Parent": "01",
+    "Description": "CLEAN SERVICE",
+    "Location Code": "SVZ13EMH01R4086",
+    "Encoding Note": "'01' not in dictionary – kept as-is; Description 'CLEAN SERVICE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "01-4087",
+    "Parent": "01",
+    "Description": "SECRETARY",
+    "Location Code": "SVZ13EMH01R4087",
+    "Encoding Note": "'01' not in dictionary – kept as-is; Description 'SECRETARY' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "01-4088",
+    "Parent": "01",
+    "Description": "MECHANICAL ROOM",
+    "Location Code": "SVZ13EMH01MER4088",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4089",
+    "Parent": "01",
+    "Description": "UPS",
+    "Location Code": "SVZ13EMH01UPSR4089",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4145",
+    "Parent": "01",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMH01LB4145",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4146",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4146",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4147",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4147",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4149",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4149",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4150",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4150",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4151",
+    "Parent": "01",
+    "Description": "ISOLATION",
+    "Location Code": "SVZ13EMH01ISR4151",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4154",
+    "Parent": "01",
+    "Description": "MEDICAL",
+    "Location Code": "SVZ13EMH01R4154",
+    "Encoding Note": "'01' not in dictionary – kept as-is; Description 'MEDICAL' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "01-4155",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4155",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4156",
+    "Parent": "01",
+    "Description": "ADMINS.",
+    "Location Code": "SVZ13EMH01R4156",
+    "Encoding Note": "'01' not in dictionary – kept as-is; Description 'ADMINS.' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "01-4157",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4157",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4158",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4158",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4160",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4160",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4161",
+    "Parent": "01",
+    "Description": "MANAGER'S",
+    "Location Code": "SVZ13EMH01MG4161",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4162",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4162",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4163",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4163",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "01-4164",
+    "Parent": "01",
+    "Description": null,
+    "Location Code": "SVZ13EMH01R4164",
+    "Encoding Note": "'01' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "04",
+    "Parent": null,
+    "Description": null,
+    "Location Code": "SVZ13EMH04",
+    "Encoding Note": "'04' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "04-0001",
+    "Parent": "04",
+    "Description": null,
+    "Location Code": "SVZ13EMH04R0001",
+    "Encoding Note": "'04' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "04-0002",
+    "Parent": "04",
+    "Description": null,
+    "Location Code": "SVZ13EMH04R0002",
+    "Encoding Note": "'04' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "04-0003",
+    "Parent": "04",
+    "Description": null,
+    "Location Code": "SVZ13EMH04R0003",
+    "Encoding Note": "'04' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "04-0004",
+    "Parent": "04",
+    "Description": null,
+    "Location Code": "SVZ13EMH04R0004",
+    "Encoding Note": "'04' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "04-0005",
+    "Parent": "04",
+    "Description": null,
+    "Location Code": "SVZ13EMH04R0005",
+    "Encoding Note": "'04' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "04-0006",
+    "Parent": "04",
+    "Description": null,
+    "Location Code": "SVZ13EMH04R0006",
+    "Encoding Note": "'04' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "04-0007",
+    "Parent": "04",
+    "Description": null,
+    "Location Code": "SVZ13EMH04R0007",
+    "Encoding Note": "'04' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "04-0008",
+    "Parent": "04",
+    "Description": null,
+    "Location Code": "SVZ13EMH04R0008",
+    "Encoding Note": "'04' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "04-0009",
+    "Parent": "04",
+    "Description": null,
+    "Location Code": "SVZ13EMH04R0009",
+    "Encoding Note": "'04' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "04-0010",
+    "Parent": "04",
+    "Description": null,
+    "Location Code": "SVZ13EMH04R0010",
+    "Encoding Note": "'04' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "04-0012",
+    "Parent": "04",
+    "Description": null,
+    "Location Code": "SVZ13EMH04R0012",
+    "Encoding Note": "'04' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "13",
+    "Parent": null,
+    "Description": null,
+    "Location Code": "SVZ13EMH13",
+    "Encoding Note": "'13' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "13-01,",
+    "Parent": "13",
+    "Description": null,
+    "Location Code": "SVZ13EMH13R01",
+    "Encoding Note": "'13' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "BM",
+    "Parent": null,
+    "Description": null,
+    "Location Code": "SVZ13EMHBM",
+    "Encoding Note": null
+  },
+  {
+    "Location": "BM-E02-",
+    "Parent": "BM",
+    "Description": null,
+    "Location Code": "SVZ13EMHBMRE02",
+    "Encoding Note": null
+  },
+  {
+    "Location": "BS",
+    "Parent": null,
+    "Description": null,
+    "Location Code": "SVZ13EMHBS",
+    "Encoding Note": null
+  },
+  {
+    "Location": "BS-4018",
+    "Parent": "BS",
+    "Description": null,
+    "Location Code": "SVZ13EMHBSR4018",
+    "Encoding Note": null
+  },
+  {
+    "Location": "BS-4019",
+    "Parent": "BS",
+    "Description": null,
+    "Location Code": "SVZ13EMHBSR4019",
+    "Encoding Note": null
+  },
+  {
+    "Location": "BS-4020",
+    "Parent": "BS",
+    "Description": null,
+    "Location Code": "SVZ13EMHBSR4020",
+    "Encoding Note": null
+  },
+  {
+    "Location": "BS-4021",
+    "Parent": "BS",
+    "Description": null,
+    "Location Code": "SVZ13EMHBSR4021",
+    "Encoding Note": null
+  },
+  {
+    "Location": "BS-4023",
+    "Parent": "BS",
+    "Description": null,
+    "Location Code": "SVZ13EMHBSR4023",
+    "Encoding Note": null
+  },
+  {
+    "Location": "BS-4024",
+    "Parent": "BS",
+    "Description": null,
+    "Location Code": "SVZ13EMHBSR4024",
+    "Encoding Note": null
+  },
+  {
+    "Location": "BS-4025",
+    "Parent": "BS",
+    "Description": null,
+    "Location Code": "SVZ13EMHBSR4025",
+    "Encoding Note": null
+  },
+  {
+    "Location": "BS-4026",
+    "Parent": "BS",
+    "Description": null,
+    "Location Code": "SVZ13EMHBSR4026",
+    "Encoding Note": null
+  },
+  {
+    "Location": "BS-4029",
+    "Parent": "BS",
+    "Description": null,
+    "Location Code": "SVZ13EMHBSR4029",
+    "Encoding Note": null
+  },
+  {
+    "Location": "BS-4031",
+    "Parent": "BS",
+    "Description": null,
+    "Location Code": "SVZ13EMHBSR4031",
+    "Encoding Note": null
+  },
+  {
+    "Location": "BS-4032",
+    "Parent": "BS",
+    "Description": null,
+    "Location Code": "SVZ13EMHBSR4032",
+    "Encoding Note": null
+  },
+  {
+    "Location": "BS-4054",
+    "Parent": "BS",
+    "Description": null,
+    "Location Code": "SVZ13EMHBSR4054",
+    "Encoding Note": null
+  },
+  {
+    "Location": "BS-4055",
+    "Parent": "BS",
+    "Description": null,
+    "Location Code": "SVZ13EMHBSR4055",
+    "Encoding Note": null
+  },
+  {
+    "Location": "EP",
+    "Parent": null,
+    "Description": null,
+    "Location Code": "SVZ13EMHEP",
+    "Encoding Note": "'EP' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "EP-E02-",
+    "Parent": "EP",
+    "Description": null,
+    "Location Code": "SVZ13EMHEPRE02",
+    "Encoding Note": "'EP' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "ER",
+    "Parent": null,
+    "Description": null,
+    "Location Code": "SVZ13EMHER",
+    "Encoding Note": null
+  },
+  {
+    "Location": "ER-E02-",
+    "Parent": "ER",
+    "Description": null,
+    "Location Code": "SVZ13EMHERRE02",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FA",
+    "Parent": null,
+    "Description": null,
+    "Location Code": "SVZ13EMHFA",
+    "Encoding Note": "'FA' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "FA-E02-",
+    "Parent": "FA",
+    "Description": null,
+    "Location Code": "SVZ13EMHFARE02",
+    "Encoding Note": "'FA' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "FF",
+    "Parent": null,
+    "Description": null,
+    "Location Code": "SVZ13EMHFF",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4001",
+    "Parent": "FF",
+    "Description": null,
+    "Location Code": "SVZ13EMHFFR4001",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4002",
+    "Parent": "FF",
+    "Description": null,
+    "Location Code": "SVZ13EMHFFR4002",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4003",
+    "Parent": "FF",
+    "Description": "MECHANICAL ROOM",
+    "Location Code": "SVZ13EMHFFMER4003",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4004",
+    "Parent": "FF",
+    "Description": "ELECTRICAL",
+    "Location Code": "SVZ13EMHFFELR4004",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4005",
+    "Parent": "FF",
+    "Description": "SECURITY",
+    "Location Code": "SVZ13EMHFFSEC4005",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4006",
+    "Parent": "FF",
+    "Description": "ELECTRICAL",
+    "Location Code": "SVZ13EMHFFELR4006",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4007",
+    "Parent": "FF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHFFLCR4007",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4008",
+    "Parent": "FF",
+    "Description": "TARAMS FILLING",
+    "Location Code": "SVZ13EMHFFFIR4008",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4009",
+    "Parent": "FF",
+    "Description": "FAN",
+    "Location Code": "SVZ13EMHFFFNR4009",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4010",
+    "Parent": "FF",
+    "Description": "GARBAGE",
+    "Location Code": "SVZ13EMHFFGR4010",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4011",
+    "Parent": "FF",
+    "Description": "HEAT EXCHANGE & PUMP STATION",
+    "Location Code": "SVZ13EMHFFPR4011",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4012",
+    "Parent": "FF",
+    "Description": "STAIR",
+    "Location Code": "SVZ13EMHFFS4012",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4013",
+    "Parent": "FF",
+    "Description": "SERVICE CORRIDOR",
+    "Location Code": "SVZ13EMHFFSCDR4013",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4014",
+    "Parent": "FF",
+    "Description": "(FAN & AHU )",
+    "Location Code": "SVZ13EMHFFAHU4014",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4015",
+    "Parent": "FF",
+    "Description": "MCC",
+    "Location Code": "SVZ13EMHFFMCCR4015",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4016",
+    "Parent": "FF",
+    "Description": "ENTRANCE LOBBY",
+    "Location Code": "SVZ13EMHFFER4016",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4017",
+    "Parent": "FF",
+    "Description": "TOILETS",
+    "Location Code": "SVZ13EMHFFTLT4017",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4018",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4018",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4019",
+    "Parent": "FF",
+    "Description": "MAIN SPINE CORRIDOR",
+    "Location Code": "SVZ13EMHFFMCRD4019",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4020",
+    "Parent": "FF",
+    "Description": "TOILETS",
+    "Location Code": "SVZ13EMHFFTLT4020",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4021",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4021",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4022",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4022",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4023",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4023",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4024",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4024",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4025",
+    "Parent": "FF",
+    "Description": "FAN",
+    "Location Code": "SVZ13EMHFFFNR4025",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4026",
+    "Parent": "FF",
+    "Description": "TOILETS",
+    "Location Code": "SVZ13EMHFFTLT4026",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4027",
+    "Parent": "FF",
+    "Description": "MAIN ENTRANCE LOBBY",
+    "Location Code": "SVZ13EMHFFMEN4027",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4028",
+    "Parent": "FF",
+    "Description": "TOILETS",
+    "Location Code": "SVZ13EMHFFTLT4028",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4029",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4029",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4030",
+    "Parent": "FF",
+    "Description": "MAIN SPINE CORRIDOR",
+    "Location Code": "SVZ13EMHFFMCRD4030",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4031",
+    "Parent": "FF",
+    "Description": "TOILETS",
+    "Location Code": "SVZ13EMHFFTLT4031",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4032",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4032",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4033",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4033",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4034",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4034",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4035",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4035",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4036",
+    "Parent": "FF",
+    "Description": "ENTRANCE LOBBY",
+    "Location Code": "SVZ13EMHFFER4036",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4037",
+    "Parent": "FF",
+    "Description": "MCC ROOM",
+    "Location Code": "SVZ13EMHFFMCCR4037",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4038",
+    "Parent": "FF",
+    "Description": "FAN",
+    "Location Code": "SVZ13EMHFFFNR4038",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4039",
+    "Parent": "FF",
+    "Description": "ELECTRICAL",
+    "Location Code": "SVZ13EMHFFELR4039",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4040",
+    "Parent": "FF",
+    "Description": "SECURITY",
+    "Location Code": "SVZ13EMHFFSEC4040",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4041",
+    "Parent": "FF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHFFLCR4041",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4042",
+    "Parent": "FF",
+    "Description": "MV SWITCHGEAR",
+    "Location Code": "SVZ13EMHFFMVSWGR4042",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4043",
+    "Parent": "FF",
+    "Description": "DC",
+    "Location Code": "SVZ13EMHFFR4043",
+    "Encoding Note": "Description 'DC' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "FF-4044",
+    "Parent": "FF",
+    "Description": "MECHANICAL ROOM",
+    "Location Code": "SVZ13EMHFFMER4044",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4045",
+    "Parent": "FF",
+    "Description": "FAN & AHU",
+    "Location Code": "SVZ13EMHFFAHU4045",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4046",
+    "Parent": "FF",
+    "Description": "FAN",
+    "Location Code": "SVZ13EMHFFFNR4046",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4047",
+    "Parent": "FF",
+    "Description": "ELECTRICAL",
+    "Location Code": "SVZ13EMHFFELR4047",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4048",
+    "Parent": "FF",
+    "Description": "MDB",
+    "Location Code": "SVZ13EMHFFMDBR4048",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4049",
+    "Parent": "FF",
+    "Description": "UPS",
+    "Location Code": "SVZ13EMHFFUPSR4049",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4050",
+    "Parent": "FF",
+    "Description": "BATTERY",
+    "Location Code": "SVZ13EMHFFBT4050",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4051",
+    "Parent": "FF",
+    "Description": "AHU",
+    "Location Code": "SVZ13EMHFFAHU4051",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4052",
+    "Parent": "FF",
+    "Description": "STAIR",
+    "Location Code": "SVZ13EMHFFS4052",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4053",
+    "Parent": "FF",
+    "Description": "FAN",
+    "Location Code": "SVZ13EMHFFFNR4053",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4054",
+    "Parent": "FF",
+    "Description": "STAIR",
+    "Location Code": "SVZ13EMHFFS4054",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4056",
+    "Parent": "FF",
+    "Description": "STAIR",
+    "Location Code": "SVZ13EMHFFS4056",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4057",
+    "Parent": "FF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHFFLB4057",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4058",
+    "Parent": "FF",
+    "Description": "ZONE VALVE",
+    "Location Code": "SVZ13EMHFFZVR4058",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4059",
+    "Parent": "FF",
+    "Description": "MALE TOILET",
+    "Location Code": "SVZ13EMHFFTLT4059",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4060",
+    "Parent": "FF",
+    "Description": "FEMALE TOILET",
+    "Location Code": "SVZ13EMHFFTLT4060",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4061",
+    "Parent": "FF",
+    "Description": "MEDICAL SUPPLY",
+    "Location Code": "SVZ13EMHFFMDS4061",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4062",
+    "Parent": "FF",
+    "Description": "DRUGSTORE",
+    "Location Code": "SVZ13EMHFFR4062",
+    "Encoding Note": "Description 'DRUGSTORE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "FF-4063",
+    "Parent": "FF",
+    "Description": "SURGERY",
+    "Location Code": "SVZ13EMHFFR4063",
+    "Encoding Note": "Description 'SURGERY' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "FF-4064",
+    "Parent": "FF",
+    "Description": "CHANGING ROOM",
+    "Location Code": "SVZ13EMHFFR4064",
+    "Encoding Note": "Description 'CHANGING ROOM' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "FF-4065",
+    "Parent": "FF",
+    "Description": "GYPSUM ROOM",
+    "Location Code": "SVZ13EMHFFR4065",
+    "Encoding Note": "Description 'GYPSUM ROOM' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "FF-4066",
+    "Parent": "FF",
+    "Description": "STERILIZING ROOM",
+    "Location Code": "SVZ13EMHFFR4066",
+    "Encoding Note": "Description 'STERILIZING ROOM' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "FF-4067",
+    "Parent": "FF",
+    "Description": "UPS",
+    "Location Code": "SVZ13EMHFFUPSR4067",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4068",
+    "Parent": "FF",
+    "Description": "STERILIZING ROOM",
+    "Location Code": "SVZ13EMHFFR4068",
+    "Encoding Note": "Description 'STERILIZING ROOM' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "FF-4069",
+    "Parent": "FF",
+    "Description": "LABORATORY",
+    "Location Code": "SVZ13EMHFFLAB4069",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4070",
+    "Parent": "FF",
+    "Description": "OBSERVATION (2)",
+    "Location Code": "SVZ13EMHFFOBR4070",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4071",
+    "Parent": "FF",
+    "Description": "WAITING AREA",
+    "Location Code": "SVZ13EMHFFWA4071",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4072",
+    "Parent": "FF",
+    "Description": "OBSERVATION (1)",
+    "Location Code": "SVZ13EMHFFOBR4072",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4073",
+    "Parent": "FF",
+    "Description": "WAITING AREA",
+    "Location Code": "SVZ13EMHFFWA4073",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4074",
+    "Parent": "FF",
+    "Description": "NURSING",
+    "Location Code": "SVZ13EMHFFNUS4074",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4075",
+    "Parent": "FF",
+    "Description": "PANTRY",
+    "Location Code": "SVZ13EMHFFPN4075",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4076",
+    "Parent": "FF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHFFLCR4076",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4077",
+    "Parent": "FF",
+    "Description": "EMERGENCY",
+    "Location Code": "SVZ13EMHFFEGR4077",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4078",
+    "Parent": "FF",
+    "Description": "ELECTRICAL",
+    "Location Code": "SVZ13EMHFFELR4078",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4079",
+    "Parent": "FF",
+    "Description": "STAIR",
+    "Location Code": "SVZ13EMHFFS4079",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4080",
+    "Parent": "FF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHFFLB4080",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4081",
+    "Parent": "FF",
+    "Description": null,
+    "Location Code": "SVZ13EMHFFR4081",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4082",
+    "Parent": "FF",
+    "Description": "EMERGENCY UNIT",
+    "Location Code": "SVZ13EMHFFEGR4082",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4083",
+    "Parent": "FF",
+    "Description": "CLEAN SERVICE",
+    "Location Code": "SVZ13EMHFFR4083",
+    "Encoding Note": "Description 'CLEAN SERVICE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "FF-4084",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4084",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4085",
+    "Parent": "FF",
+    "Description": "NON-MEDICAL",
+    "Location Code": "SVZ13EMHFFR4085",
+    "Encoding Note": "Description 'NON-MEDICAL' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "FF-4086",
+    "Parent": "FF",
+    "Description": "DIRTY SERVICE",
+    "Location Code": "SVZ13EMHFFR4086",
+    "Encoding Note": "Description 'DIRTY SERVICE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "FF-4087",
+    "Parent": "FF",
+    "Description": "ONCALL ROOM",
+    "Location Code": "SVZ13EMHFFR4087",
+    "Encoding Note": "Description 'ONCALL ROOM' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "FF-4088",
+    "Parent": "FF",
+    "Description": "PANTRY",
+    "Location Code": "SVZ13EMHFFPN4088",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4089",
+    "Parent": "FF",
+    "Description": "UPS",
+    "Location Code": "SVZ13EMHFFUPSR4089",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4090",
+    "Parent": "FF",
+    "Description": "FAN",
+    "Location Code": "SVZ13EMHFFFNR4090",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4091",
+    "Parent": "FF",
+    "Description": "STAIR",
+    "Location Code": "SVZ13EMHFFS4091",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4092",
+    "Parent": "FF",
+    "Description": "AHU",
+    "Location Code": "SVZ13EMHFFAHU4092",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4093",
+    "Parent": "FF",
+    "Description": "BATTERY",
+    "Location Code": "SVZ13EMHFFBT4093",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4094",
+    "Parent": "FF",
+    "Description": "UPS",
+    "Location Code": "SVZ13EMHFFUPSR4094",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4095",
+    "Parent": "FF",
+    "Description": "MDB",
+    "Location Code": "SVZ13EMHFFMDBR4095",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4096",
+    "Parent": "FF",
+    "Description": "ELECTRICAL",
+    "Location Code": "SVZ13EMHFFELR4096",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4097",
+    "Parent": "FF",
+    "Description": "FAN & AHU",
+    "Location Code": "SVZ13EMHFFAHU4097",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4098",
+    "Parent": "FF",
+    "Description": "SERVICE CORRIDOR",
+    "Location Code": "SVZ13EMHFFSCDR4098",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4099",
+    "Parent": "FF",
+    "Description": "FAN",
+    "Location Code": "SVZ13EMHFFFNR4099",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4100",
+    "Parent": "FF",
+    "Description": "DC",
+    "Location Code": "SVZ13EMHFFR4100",
+    "Encoding Note": "Description 'DC' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "FF-4101",
+    "Parent": "FF",
+    "Description": "ZONE VALVE",
+    "Location Code": "SVZ13EMHFFZVR4101",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4102",
+    "Parent": "FF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHFFLCR4102",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4103",
+    "Parent": "FF",
+    "Description": null,
+    "Location Code": "SVZ13EMHFFR4103",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4104",
+    "Parent": "FF",
+    "Description": "SECURITY",
+    "Location Code": "SVZ13EMHFFSEC4104",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4105",
+    "Parent": "FF",
+    "Description": "FAN",
+    "Location Code": "SVZ13EMHFFFNR4105",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4106",
+    "Parent": "FF",
+    "Description": "ELECTRICAL ROOM",
+    "Location Code": "SVZ13EMHFFELR4106",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4107",
+    "Parent": "FF",
+    "Description": "ENTRANCE LOBBY",
+    "Location Code": "SVZ13EMHFFER4107",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4108",
+    "Parent": "FF",
+    "Description": "MV SWITCHGEAR",
+    "Location Code": "SVZ13EMHFFMVSWGR4108",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4109",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4109",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4110",
+    "Parent": "FF",
+    "Description": "TOILETS",
+    "Location Code": "SVZ13EMHFFTLT4110",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4111",
+    "Parent": "FF",
+    "Description": "MAIN SPINE CORRIDOR",
+    "Location Code": "SVZ13EMHFFMCRD4111",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4112",
+    "Parent": "FF",
+    "Description": "TOILETS",
+    "Location Code": "SVZ13EMHFFTLT4112",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4113",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4113",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4114",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4114",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4115",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4115",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4116",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4116",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4117",
+    "Parent": "FF",
+    "Description": "MAIN ENTRANCE LOBBY",
+    "Location Code": "SVZ13EMHFFMEN4117",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4118",
+    "Parent": "FF",
+    "Description": "TOILETS",
+    "Location Code": "SVZ13EMHFFTLT4118",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4119",
+    "Parent": "FF",
+    "Description": "FAN",
+    "Location Code": "SVZ13EMHFFFNR4119",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4120",
+    "Parent": "FF",
+    "Description": "TOILETS",
+    "Location Code": "SVZ13EMHFFTLT4120",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4121",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4121",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4122",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4122",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4123",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4123",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4124",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4124",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4125",
+    "Parent": "FF",
+    "Description": "MAIN SPINE CORRIDOR",
+    "Location Code": "SVZ13EMHFFMCRD4125",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4126",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4126",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4127",
+    "Parent": "FF",
+    "Description": "TOILETS",
+    "Location Code": "SVZ13EMHFFTLT4127",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4128",
+    "Parent": "FF",
+    "Description": "ENTRANCE LOBBY",
+    "Location Code": "SVZ13EMHFFER4128",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4129",
+    "Parent": "FF",
+    "Description": "STORE",
+    "Location Code": "SVZ13EMHFFSTR4129",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4130",
+    "Parent": "FF",
+    "Description": "STORE",
+    "Location Code": "SVZ13EMHFFSTR4130",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4131",
+    "Parent": "FF",
+    "Description": "ELECTRICAL",
+    "Location Code": "SVZ13EMHFFELR4131",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4132",
+    "Parent": "FF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHFFLB4132",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4133",
+    "Parent": "FF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHFFLCR4133",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4134",
+    "Parent": "FF",
+    "Description": "ELECTRICAL",
+    "Location Code": "SVZ13EMHFFELR4134",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4135",
+    "Parent": "FF",
+    "Description": "ZONE VALVE",
+    "Location Code": "SVZ13EMHFFZVR4135",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4136",
+    "Parent": "FF",
+    "Description": "STORE",
+    "Location Code": "SVZ13EMHFFSTR4136",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4138",
+    "Parent": "FF",
+    "Description": "MCC",
+    "Location Code": "SVZ13EMHFFMCCR4138",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4139",
+    "Parent": "FF",
+    "Description": "GARBAGE",
+    "Location Code": "SVZ13EMHFFGR4139",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4140",
+    "Parent": "FF",
+    "Description": "FAN & AHU",
+    "Location Code": "SVZ13EMHFFAHU4140",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4141",
+    "Parent": "FF",
+    "Description": "GOLF CAR  PARKING",
+    "Location Code": "SVZ13EMHFFR4141",
+    "Encoding Note": "Description 'GOLF CAR  PARKING' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "FF-4142",
+    "Parent": "FF",
+    "Description": "UPS",
+    "Location Code": "SVZ13EMHFFUPSR4142",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4143",
+    "Parent": "FF",
+    "Description": "UPS",
+    "Location Code": "SVZ13EMHFFUPSR4143",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4144",
+    "Parent": "FF",
+    "Description": "UPS",
+    "Location Code": "SVZ13EMHFFUPSR4144",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4145",
+    "Parent": "FF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHFFLB4145",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4146",
+    "Parent": "FF",
+    "Description": "TOILET",
+    "Location Code": "SVZ13EMHFFTLT4146",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4147",
+    "Parent": "FF",
+    "Description": "TOILET",
+    "Location Code": "SVZ13EMHFFTLT4147",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4148",
+    "Parent": "FF",
+    "Description": "CONSULT EXAM",
+    "Location Code": "SVZ13EMHFFCONE4148",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4149",
+    "Parent": "FF",
+    "Description": null,
+    "Location Code": "SVZ13EMHFFR4149",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4150",
+    "Parent": "FF",
+    "Description": "TOILET",
+    "Location Code": "SVZ13EMHFFTLT4150",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4151",
+    "Parent": "FF",
+    "Description": "NURSING",
+    "Location Code": "SVZ13EMHFFNUS4151",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4152",
+    "Parent": "FF",
+    "Description": "STORE",
+    "Location Code": "SVZ13EMHFFSTR4152",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4153",
+    "Parent": "FF",
+    "Description": "STORE",
+    "Location Code": "SVZ13EMHFFSTR4153",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4154",
+    "Parent": "FF",
+    "Description": "STAFF ROOM",
+    "Location Code": "SVZ13EMHFFR4154",
+    "Encoding Note": "Description 'STAFF ROOM' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "FF-4155",
+    "Parent": "FF",
+    "Description": null,
+    "Location Code": "SVZ13EMHFFR4155",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4156",
+    "Parent": "FF",
+    "Description": "STAFF ROOM",
+    "Location Code": "SVZ13EMHFFR4156",
+    "Encoding Note": "Description 'STAFF ROOM' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "FF-4157",
+    "Parent": "FF",
+    "Description": null,
+    "Location Code": "SVZ13EMHFFR4157",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4158",
+    "Parent": "FF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHFFJR4158",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4159",
+    "Parent": "FF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHFFLB4159",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4160",
+    "Parent": "FF",
+    "Description": "CORRIDOR",
+    "Location Code": "SVZ13EMHFFCRD4160",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4161",
+    "Parent": "FF",
+    "Description": "MANAGER'S",
+    "Location Code": "SVZ13EMHFFMG4161",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4162",
+    "Parent": "FF",
+    "Description": null,
+    "Location Code": "SVZ13EMHFFR4162",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4163",
+    "Parent": "FF",
+    "Description": null,
+    "Location Code": "SVZ13EMHFFR4163",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4164",
+    "Parent": "FF",
+    "Description": "CORRIDOR",
+    "Location Code": "SVZ13EMHFFCRD4164",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4165",
+    "Parent": "FF",
+    "Description": null,
+    "Location Code": "SVZ13EMHFFR4165",
+    "Encoding Note": null
+  },
+  {
+    "Location": "FF-4166",
+    "Parent": "FF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHFFLB4166",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF",
+    "Parent": null,
+    "Description": null,
+    "Location Code": "SVZ13EMHGF",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0002",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0002",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0003",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0003",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0004",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0004",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0005",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0005",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0010",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0010",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0011",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0011",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0012",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0012",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0013",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0013",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0014",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0014",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0015",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0015",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0018",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0018",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0019",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0019",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0020",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0020",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0021",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0021",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0022",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0022",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0023",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0023",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0024",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0024",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0028",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0028",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0029",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0029",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0033",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0033",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0034",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0034",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0037",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0037",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0038",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0038",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0048",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0048",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0049",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0049",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0059",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0059",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0060",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0060",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0103",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0103",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0104",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0104",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-0105",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR0105",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-1001",
+    "Parent": "GF",
+    "Description": "UPS",
+    "Location Code": "SVZ13EMHGFUPSR1001",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-1002",
+    "Parent": "GF",
+    "Description": "MECH. SHAFT",
+    "Location Code": "SVZ13EMHGFR1002",
+    "Encoding Note": "Description 'MECH. SHAFT' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-1003",
+    "Parent": "GF",
+    "Description": "FLOOR CONTROL PANEL",
+    "Location Code": "SVZ13EMHGFR1003",
+    "Encoding Note": "Description 'FLOOR CONTROL PANEL' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-1004",
+    "Parent": "GF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHGFLB1004",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-1005",
+    "Parent": "GF",
+    "Description": "CORRIDOR",
+    "Location Code": "SVZ13EMHGFCRD1005",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-1006",
+    "Parent": "GF",
+    "Description": "STAIR",
+    "Location Code": "SVZ13EMHGFS1006",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-1007",
+    "Parent": "GF",
+    "Description": "BATTERY ROOM",
+    "Location Code": "SVZ13EMHGFBTR1007",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-1008",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR1008",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-1009",
+    "Parent": "GF",
+    "Description": "SERVICE CORRIDOR",
+    "Location Code": "SVZ13EMHGFSCDR1009",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-1010",
+    "Parent": "GF",
+    "Description": "ZONE VALVE",
+    "Location Code": "SVZ13EMHGFZVR1010",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-1011",
+    "Parent": "GF",
+    "Description": "CORRIDOR",
+    "Location Code": "SVZ13EMHGFCRD1011",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-1012",
+    "Parent": "GF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHGFLCR1012",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-1013",
+    "Parent": "GF",
+    "Description": "STAIR",
+    "Location Code": "SVZ13EMHGFS1013",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-1014",
+    "Parent": "GF",
+    "Description": "MECH. SHAFT",
+    "Location Code": "SVZ13EMHGFR1014",
+    "Encoding Note": "Description 'MECH. SHAFT' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-1015",
+    "Parent": "GF",
+    "Description": "MAIN CORRIDOR",
+    "Location Code": "SVZ13EMHGFMCRD1015",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-1017",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR1017",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-1018",
+    "Parent": "GF",
+    "Description": "SERVICE CORRIDOR",
+    "Location Code": "SVZ13EMHGFSCDR1018",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-1019",
+    "Parent": "GF",
+    "Description": "FLOOR CONTROL PANEL",
+    "Location Code": "SVZ13EMHGFR1019",
+    "Encoding Note": "Description 'FLOOR CONTROL PANEL' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-1020",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR1020",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-1021",
+    "Parent": "GF",
+    "Description": "FOR CLEANING SYSTEM",
+    "Location Code": "SVZ13EMHGFR1021",
+    "Encoding Note": "Description 'FOR CLEANING SYSTEM' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-1022",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR1022",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-1023",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR1023",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-1024",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR1024",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-1025",
+    "Parent": "GF",
+    "Description": "MAIN ENTRANCE",
+    "Location Code": "SVZ13EMHGFMEN1025",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2001",
+    "Parent": "GF",
+    "Description": "CORRIDOR",
+    "Location Code": "SVZ13EMHGFCRD2001",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2002",
+    "Parent": "GF",
+    "Description": "GREY WASTE & PRV",
+    "Location Code": "SVZ13EMHGFPRV2002",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2003",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR2003",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2004",
+    "Parent": "GF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHGFLCR2004",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2005",
+    "Parent": "GF",
+    "Description": "ELECTRICAL ROOM",
+    "Location Code": "SVZ13EMHGFELR2005",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2006",
+    "Parent": "GF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHGFLB2006",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2007",
+    "Parent": "GF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHGFLB2007",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2008",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Code": "SVZ13EMHGFSTR2008",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2009",
+    "Parent": "GF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHGFJR2009",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2010",
+    "Parent": "GF",
+    "Description": "SERVICE CORRIDOR",
+    "Location Code": "SVZ13EMHGFSCDR2010",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2012",
+    "Parent": "GF",
+    "Description": "FLOOR CONTROL PANEL",
+    "Location Code": "SVZ13EMHGFR2012",
+    "Encoding Note": "Description 'FLOOR CONTROL PANEL' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2013",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR2013",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2014",
+    "Parent": "GF",
+    "Description": "GARBAGE",
+    "Location Code": "SVZ13EMHGFGR2014",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2015",
+    "Parent": "GF",
+    "Description": "WHEEL CHAIR",
+    "Location Code": "SVZ13EMHGFR2015",
+    "Encoding Note": "Description 'WHEEL CHAIR' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2016",
+    "Parent": "GF",
+    "Description": "AHU",
+    "Location Code": "SVZ13EMHGFAHU2016",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2017",
+    "Parent": "GF",
+    "Description": "MEDICAL EVACUATION",
+    "Location Code": "SVZ13EMHGFR2017",
+    "Encoding Note": "Description 'MEDICAL EVACUATION' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2018",
+    "Parent": "GF",
+    "Description": "PUBLIC SERVICE",
+    "Location Code": "SVZ13EMHGFR2018",
+    "Encoding Note": "Description 'PUBLIC SERVICE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2019",
+    "Parent": "GF",
+    "Description": "MAIN SPINE CORRIDOR",
+    "Location Code": "SVZ13EMHGFMCRD2019",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2020",
+    "Parent": "GF",
+    "Description": "TOILETS",
+    "Location Code": "SVZ13EMHGFTLT2020",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2021",
+    "Parent": "GF",
+    "Description": "PUMP",
+    "Location Code": "SVZ13EMHGFPR2021",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2022",
+    "Parent": "GF",
+    "Description": "SERVICE CORRIDOR",
+    "Location Code": "SVZ13EMHGFSCDR2022",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2023",
+    "Parent": "GF",
+    "Description": "EXHAUST FAN",
+    "Location Code": "SVZ13EMHGFXH2023",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2024",
+    "Parent": "GF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHGFJR2024",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2025",
+    "Parent": "GF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHGFJR2025",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2026",
+    "Parent": "GF",
+    "Description": "HANDICAPPED TOILETS",
+    "Location Code": "SVZ13EMHGFTLT2026",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2027",
+    "Parent": "GF",
+    "Description": "ENTRANCE LOBBY",
+    "Location Code": "SVZ13EMHGFER2027",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2028",
+    "Parent": "GF",
+    "Description": "CORRIDOR",
+    "Location Code": "SVZ13EMHGFCRD2028",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2029",
+    "Parent": "GF",
+    "Description": "TRAMES FILLING",
+    "Location Code": "SVZ13EMHGFFIR2029",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2030",
+    "Parent": "GF",
+    "Description": "ZONE VALVE",
+    "Location Code": "SVZ13EMHGFZVR2030",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2031",
+    "Parent": "GF",
+    "Description": "SERVICE",
+    "Location Code": "SVZ13EMHGFR2031",
+    "Encoding Note": "Description 'SERVICE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2033",
+    "Parent": "GF",
+    "Description": "SERVICE CORRIDOR",
+    "Location Code": "SVZ13EMHGFSCDR2033",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2034",
+    "Parent": "GF",
+    "Description": "FLOOR CONTROL PANEL",
+    "Location Code": "SVZ13EMHGFR2034",
+    "Encoding Note": "Description 'FLOOR CONTROL PANEL' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2035",
+    "Parent": "GF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHGFLB2035",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2036",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Code": "SVZ13EMHGFSEC2036",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2037",
+    "Parent": "GF",
+    "Description": "SERVICE",
+    "Location Code": "SVZ13EMHGFR2037",
+    "Encoding Note": "Description 'SERVICE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2038",
+    "Parent": "GF",
+    "Description": "GOLF CAR PARKING",
+    "Location Code": "SVZ13EMHGFR2038",
+    "Encoding Note": "Description 'GOLF CAR PARKING' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2039",
+    "Parent": "GF",
+    "Description": "PUBLIC SERVICE",
+    "Location Code": "SVZ13EMHGFR2039",
+    "Encoding Note": "Description 'PUBLIC SERVICE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2040",
+    "Parent": "GF",
+    "Description": "MCC",
+    "Location Code": "SVZ13EMHGFMCCR2040",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2041",
+    "Parent": "GF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHGFLCR2041",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2042",
+    "Parent": "GF",
+    "Description": "ELECTRICAL ROOM",
+    "Location Code": "SVZ13EMHGFELR2042",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2043",
+    "Parent": "GF",
+    "Description": "UMBRELLA CONTROL PANEL",
+    "Location Code": "SVZ13EMHGFUCR2043",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2044",
+    "Parent": "GF",
+    "Description": "UMBRELLA LOW CURRENT",
+    "Location Code": "SVZ13EMHGFR2044",
+    "Encoding Note": "Description 'UMBRELLA LOW CURRENT' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2045",
+    "Parent": "GF",
+    "Description": "PUBLIC SERVICE",
+    "Location Code": "SVZ13EMHGFR2045",
+    "Encoding Note": "Description 'PUBLIC SERVICE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2046",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR2046",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2050",
+    "Parent": "GF",
+    "Description": "UMBRELLA LOW CURRENT",
+    "Location Code": "SVZ13EMHGFR2050",
+    "Encoding Note": "Description 'UMBRELLA LOW CURRENT' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2051",
+    "Parent": "GF",
+    "Description": "UMBRELLA CONTROL PANEL",
+    "Location Code": "SVZ13EMHGFUCR2051",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2052",
+    "Parent": "GF",
+    "Description": "ELECTRICAL ROOM",
+    "Location Code": "SVZ13EMHGFELR2052",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2053",
+    "Parent": "GF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHGFLCR2053",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2054",
+    "Parent": "GF",
+    "Description": "MCC",
+    "Location Code": "SVZ13EMHGFMCCR2054",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2055",
+    "Parent": "GF",
+    "Description": "PUBLIC SERVICE",
+    "Location Code": "SVZ13EMHGFR2055",
+    "Encoding Note": "Description 'PUBLIC SERVICE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2056",
+    "Parent": "GF",
+    "Description": "GOLF CAR PARKING",
+    "Location Code": "SVZ13EMHGFR2056",
+    "Encoding Note": "Description 'GOLF CAR PARKING' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2057",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Code": "SVZ13EMHGFSEC2057",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2058",
+    "Parent": "GF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHGFLB2058",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2059",
+    "Parent": "GF",
+    "Description": "MECHANICAL ROOM",
+    "Location Code": "SVZ13EMHGFMER2059",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2060",
+    "Parent": "GF",
+    "Description": "FLOOR CONTROL PANEL",
+    "Location Code": "SVZ13EMHGFR2060",
+    "Encoding Note": "Description 'FLOOR CONTROL PANEL' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2061",
+    "Parent": "GF",
+    "Description": "GOLF CAR PARKING",
+    "Location Code": "SVZ13EMHGFR2061",
+    "Encoding Note": "Description 'GOLF CAR PARKING' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2062",
+    "Parent": "GF",
+    "Description": "SERVICE CORRIDOR",
+    "Location Code": "SVZ13EMHGFSCDR2062",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2063",
+    "Parent": "GF",
+    "Description": "TRAMES FILLING",
+    "Location Code": "SVZ13EMHGFFIR2063",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2064",
+    "Parent": "GF",
+    "Description": "CORRIDOR",
+    "Location Code": "SVZ13EMHGFCRD2064",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2065",
+    "Parent": "GF",
+    "Description": "ENTRANCE LOBBY",
+    "Location Code": "SVZ13EMHGFER2065",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2066",
+    "Parent": "GF",
+    "Description": "HANDICAPPED TOILETS",
+    "Location Code": "SVZ13EMHGFTLT2066",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2067",
+    "Parent": "GF",
+    "Description": "EXHAUST FAN",
+    "Location Code": "SVZ13EMHGFXH2067",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2068",
+    "Parent": "GF",
+    "Description": "SERVICE CORRIDOR",
+    "Location Code": "SVZ13EMHGFSCDR2068",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2069",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Code": "SVZ13EMHGFSTR2069",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2070",
+    "Parent": "GF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHGFJR2070",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2071",
+    "Parent": "GF",
+    "Description": "TOILETS",
+    "Location Code": "SVZ13EMHGFTLT2071",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2072",
+    "Parent": "GF",
+    "Description": "MAIN SPINE CORRIDOR",
+    "Location Code": "SVZ13EMHGFMCRD2072",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2073",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR2073",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2074",
+    "Parent": "GF",
+    "Description": "MEDICAL EVACUATION",
+    "Location Code": "SVZ13EMHGFR2074",
+    "Encoding Note": "Description 'MEDICAL EVACUATION' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2075",
+    "Parent": "GF",
+    "Description": "AHU",
+    "Location Code": "SVZ13EMHGFAHU2075",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2076",
+    "Parent": "GF",
+    "Description": "PUBLIC SERVICE",
+    "Location Code": "SVZ13EMHGFR2076",
+    "Encoding Note": "Description 'PUBLIC SERVICE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2077",
+    "Parent": "GF",
+    "Description": "PUBLIC SERVICE",
+    "Location Code": "SVZ13EMHGFR2077",
+    "Encoding Note": "Description 'PUBLIC SERVICE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2079",
+    "Parent": "GF",
+    "Description": "SERVICE ROOM",
+    "Location Code": "SVZ13EMHGFR2079",
+    "Encoding Note": "Description 'SERVICE ROOM' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2080",
+    "Parent": "GF",
+    "Description": "ZONE VALVE",
+    "Location Code": "SVZ13EMHGFZVR2080",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2081",
+    "Parent": "GF",
+    "Description": "PUMP",
+    "Location Code": "SVZ13EMHGFPR2081",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2082",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Code": "SVZ13EMHGFSTR2082",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2083",
+    "Parent": "GF",
+    "Description": "MCC",
+    "Location Code": "SVZ13EMHGFMCCR2083",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2084",
+    "Parent": "GF",
+    "Description": "COMPACTOR",
+    "Location Code": "SVZ13EMHGFGR2084",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2085",
+    "Parent": "GF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHGFLB2085",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2086",
+    "Parent": "GF",
+    "Description": "SERVICE ROOM",
+    "Location Code": "SVZ13EMHGFR2086",
+    "Encoding Note": "Description 'SERVICE ROOM' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2087",
+    "Parent": "GF",
+    "Description": "SERVICE CORRIDOR",
+    "Location Code": "SVZ13EMHGFSCDR2087",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2088",
+    "Parent": "GF",
+    "Description": "FLOOR CONTROL PANEL",
+    "Location Code": "SVZ13EMHGFR2088",
+    "Encoding Note": "Description 'FLOOR CONTROL PANEL' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2089",
+    "Parent": "GF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHGFLCR2089",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2090",
+    "Parent": "GF",
+    "Description": "GRAY WASTE",
+    "Location Code": "SVZ13EMHGFR2090",
+    "Encoding Note": "Description 'GRAY WASTE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2092",
+    "Parent": "GF",
+    "Description": "STAIR",
+    "Location Code": "SVZ13EMHGFS2092",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2093",
+    "Parent": "GF",
+    "Description": "CORRIDOR",
+    "Location Code": "SVZ13EMHGFCRD2093",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2094",
+    "Parent": "GF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHGFLCR2094",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2095",
+    "Parent": "GF",
+    "Description": "UPS",
+    "Location Code": "SVZ13EMHGFUPSR2095",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2096",
+    "Parent": "GF",
+    "Description": "UPS",
+    "Location Code": "SVZ13EMHGFUPSR2096",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2097",
+    "Parent": "GF",
+    "Description": "UPS BATTERY",
+    "Location Code": "SVZ13EMHGFUPSR2097",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2098",
+    "Parent": "GF",
+    "Description": "ACCESS HATCH",
+    "Location Code": "SVZ13EMHGFR2098",
+    "Encoding Note": "Description 'ACCESS HATCH' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-2099",
+    "Parent": "GF",
+    "Description": "ELECTRICAL ROOM",
+    "Location Code": "SVZ13EMHGFELR2099",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2100",
+    "Parent": "GF",
+    "Description": "ELECTRICAL ROOM",
+    "Location Code": "SVZ13EMHGFELR2100",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2101",
+    "Parent": "GF",
+    "Description": "UTILITY ROOM",
+    "Location Code": "SVZ13EMHGFUR2101",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-2102",
+    "Parent": "GF",
+    "Description": "UTILITY ROOM",
+    "Location Code": "SVZ13EMHGFUR2102",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-3001",
+    "Parent": "GF",
+    "Description": "SHAFT",
+    "Location Code": "SVZ13EMHGFR3001",
+    "Encoding Note": "Description 'SHAFT' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-3002",
+    "Parent": "GF",
+    "Description": "ELEVATORS LOBBY",
+    "Location Code": "SVZ13EMHGFEVL3002",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-3003",
+    "Parent": "GF",
+    "Description": "ELEVATORS LOBBY",
+    "Location Code": "SVZ13EMHGFEVL3003",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-3004",
+    "Parent": "GF",
+    "Description": "STAIR",
+    "Location Code": "SVZ13EMHGFS3004",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-3005",
+    "Parent": "GF",
+    "Description": "STAIR",
+    "Location Code": "SVZ13EMHGFS3005",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-3006",
+    "Parent": "GF",
+    "Description": "ELEVATORS LOBBY",
+    "Location Code": "SVZ13EMHGFEVL3006",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-3007",
+    "Parent": "GF",
+    "Description": "ELEVATORS LOBBY",
+    "Location Code": "SVZ13EMHGFEVL3007",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-3008",
+    "Parent": "GF",
+    "Description": "SHAFT",
+    "Location Code": "SVZ13EMHGFR3008",
+    "Encoding Note": "Description 'SHAFT' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-3009",
+    "Parent": "GF",
+    "Description": "MAIN CORRIDOR",
+    "Location Code": "SVZ13EMHGFMCRD3009",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-3010",
+    "Parent": "GF",
+    "Description": "SUMP PIT ROOM",
+    "Location Code": "SVZ13EMHGFSMPT3010",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-3011",
+    "Parent": "GF",
+    "Description": "UTILITY",
+    "Location Code": "SVZ13EMHGFUR3011",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-3012",
+    "Parent": "GF",
+    "Description": "UTILITY",
+    "Location Code": "SVZ13EMHGFUR3012",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-3013",
+    "Parent": "GF",
+    "Description": "MAIN ENTRANCE",
+    "Location Code": "SVZ13EMHGFMEN3013",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4000",
+    "Parent": "GF",
+    "Description": "MAIN SPINE CORRIDOR",
+    "Location Code": "SVZ13EMHGFMCRD4000",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4001",
+    "Parent": "GF",
+    "Description": "MCC ROOM",
+    "Location Code": "SVZ13EMHGFMCCR4001",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4002",
+    "Parent": "GF",
+    "Description": "ZONE VALVE",
+    "Location Code": "SVZ13EMHGFZVR4002",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4003",
+    "Parent": "GF",
+    "Description": "ZONE VALVE",
+    "Location Code": "SVZ13EMHGFZVR4003",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4004",
+    "Parent": "GF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHGFLCR4004",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4005",
+    "Parent": "GF",
+    "Description": "ELECTRICAL",
+    "Location Code": "SVZ13EMHGFELR4005",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4006",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR4006",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4008",
+    "Parent": "GF",
+    "Description": "COMPACTING GARBAGE",
+    "Location Code": "SVZ13EMHGFGR4008",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4009",
+    "Parent": "GF",
+    "Description": "WASHING TARAMES",
+    "Location Code": "SVZ13EMHGFR4009",
+    "Encoding Note": "Description 'WASHING TARAMES' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4010",
+    "Parent": "GF",
+    "Description": "PUMP ROOM",
+    "Location Code": "SVZ13EMHGFPR4010",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4012",
+    "Parent": "GF",
+    "Description": "STAIR",
+    "Location Code": "SVZ13EMHGFS4012",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4013",
+    "Parent": "GF",
+    "Description": "FILLING TARAMES",
+    "Location Code": "SVZ13EMHGFFIR4013",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4014",
+    "Parent": "GF",
+    "Description": "AHU",
+    "Location Code": "SVZ13EMHGFAHU4014",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4015",
+    "Parent": "GF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHGFLCR4015",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4017",
+    "Parent": "GF",
+    "Description": "SERVICE CORRIDOR",
+    "Location Code": "SVZ13EMHGFSCDR4017",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4018",
+    "Parent": "GF",
+    "Description": "PRV. /GREY WASTE",
+    "Location Code": "SVZ13EMHGFPRV4018",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4019",
+    "Parent": "GF",
+    "Description": "MCC ROOM",
+    "Location Code": "SVZ13EMHGFMCCR4019",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4020",
+    "Parent": "GF",
+    "Description": "DRINKING FOUNTAIN",
+    "Location Code": "SVZ13EMHGFR4020",
+    "Encoding Note": "Description 'DRINKING FOUNTAIN' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4021",
+    "Parent": "GF",
+    "Description": "MAIN SPINE CORRIDOR",
+    "Location Code": "SVZ13EMHGFMCRD4021",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4022",
+    "Parent": "GF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHGFLB4022",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4023",
+    "Parent": "GF",
+    "Description": "AHU",
+    "Location Code": "SVZ13EMHGFAHU4023",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4024",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Code": "SVZ13EMHGFSTR4024",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4025",
+    "Parent": "GF",
+    "Description": "EMERGENCY EVACUATION",
+    "Location Code": "SVZ13EMHGFR4025",
+    "Encoding Note": "Description 'EMERGENCY EVACUATION' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4027",
+    "Parent": "GF",
+    "Description": "TOILETS",
+    "Location Code": "SVZ13EMHGFTLT4027",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4028",
+    "Parent": "GF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHGFJR4028",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4029",
+    "Parent": "GF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHGFJR4029",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4030",
+    "Parent": "GF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHGFJR4030",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4031",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Code": "SVZ13EMHGFSTR4031",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4032",
+    "Parent": "GF",
+    "Description": "PUMP STATION",
+    "Location Code": "SVZ13EMHGFPR4032",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4033",
+    "Parent": "GF",
+    "Description": "FAN",
+    "Location Code": "SVZ13EMHGFFNR4033",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4034",
+    "Parent": "GF",
+    "Description": "FAN",
+    "Location Code": "SVZ13EMHGFFNR4034",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4035",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR4035",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4036",
+    "Parent": "GF",
+    "Description": "MAIN ENTRANCE LOBBY",
+    "Location Code": "SVZ13EMHGFMEN4036",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4037",
+    "Parent": "GF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHGFLCR4037",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4038",
+    "Parent": "GF",
+    "Description": "ELECTRICAL",
+    "Location Code": "SVZ13EMHGFELR4038",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4039",
+    "Parent": "GF",
+    "Description": "CONTROL",
+    "Location Code": "SVZ13EMHGFCNT4039",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4040",
+    "Parent": "GF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHGFLB4040",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4041",
+    "Parent": "GF",
+    "Description": "OFFICE",
+    "Location Code": "SVZ13EMHGFO4041",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4042",
+    "Parent": "GF",
+    "Description": "OFFICE",
+    "Location Code": "SVZ13EMHGFO4042",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4043",
+    "Parent": "GF",
+    "Description": "OFFICE",
+    "Location Code": "SVZ13EMHGFO4043",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4044",
+    "Parent": "GF",
+    "Description": "EVAPORATIVE",
+    "Location Code": "SVZ13EMHGFR4044",
+    "Encoding Note": "Description 'EVAPORATIVE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4045",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Code": "SVZ13EMHGFSTR4045",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4046",
+    "Parent": "GF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHGFLB4046",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4047",
+    "Parent": "GF",
+    "Description": "MAIN SPINE CORRIDOR",
+    "Location Code": "SVZ13EMHGFMCRD4047",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4048",
+    "Parent": "GF",
+    "Description": "TOILETS",
+    "Location Code": "SVZ13EMHGFTLT4048",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4049",
+    "Parent": "GF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHGFJR4049",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4050",
+    "Parent": "GF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHGFJR4050",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4051",
+    "Parent": "GF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHGFJR4051",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4052",
+    "Parent": "GF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHGFJR4052",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4053",
+    "Parent": "GF",
+    "Description": "FILLING TARAMES",
+    "Location Code": "SVZ13EMHGFFIR4053",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4054",
+    "Parent": "GF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHGFLCR4054",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4055",
+    "Parent": "GF",
+    "Description": "ELECTRICAL",
+    "Location Code": "SVZ13EMHGFELR4055",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4056",
+    "Parent": "GF",
+    "Description": "MCC ROOM",
+    "Location Code": "SVZ13EMHGFMCCR4056",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4057",
+    "Parent": "GF",
+    "Description": "STAIR",
+    "Location Code": "SVZ13EMHGFS4057",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4058",
+    "Parent": "GF",
+    "Description": "GRAY WASTE  STATION",
+    "Location Code": "SVZ13EMHGFR4058",
+    "Encoding Note": "Description 'GRAY WASTE  STATION' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4059",
+    "Parent": "GF",
+    "Description": "UPS",
+    "Location Code": "SVZ13EMHGFUPSR4059",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4060",
+    "Parent": "GF",
+    "Description": "AHU",
+    "Location Code": "SVZ13EMHGFAHU4060",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4061",
+    "Parent": "GF",
+    "Description": "TOILETS",
+    "Location Code": "SVZ13EMHGFTLT4061",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4062",
+    "Parent": "GF",
+    "Description": "ENTRANCE LOBBY",
+    "Location Code": "SVZ13EMHGFER4062",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4063",
+    "Parent": "GF",
+    "Description": "MAIN SPINE ENTRANCE",
+    "Location Code": "SVZ13EMHGFMEN4063",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4064",
+    "Parent": "GF",
+    "Description": "CORRIDOR",
+    "Location Code": "SVZ13EMHGFCRD4064",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4065",
+    "Parent": "GF",
+    "Description": "OFFICE",
+    "Location Code": "SVZ13EMHGFO4065",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4066",
+    "Parent": "GF",
+    "Description": "OFFICE",
+    "Location Code": "SVZ13EMHGFO4066",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4067",
+    "Parent": "GF",
+    "Description": "OFFICE",
+    "Location Code": "SVZ13EMHGFO4067",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4068",
+    "Parent": "GF",
+    "Description": "MEDICAL GASES PLANT",
+    "Location Code": "SVZ13EMHGFMDG4068",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4069",
+    "Parent": "GF",
+    "Description": "ZONE VALVE",
+    "Location Code": "SVZ13EMHGFZVR4069",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4070",
+    "Parent": "GF",
+    "Description": "AHU & FAN",
+    "Location Code": "SVZ13EMHGFAHU4070",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4071",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR4071",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4072",
+    "Parent": "GF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHGFLB4072",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4073",
+    "Parent": "GF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHGFLB4073",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4074",
+    "Parent": "GF",
+    "Description": "OFFICE",
+    "Location Code": "SVZ13EMHGFO4074",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4075",
+    "Parent": "GF",
+    "Description": "OFFICE",
+    "Location Code": "SVZ13EMHGFO4075",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4076",
+    "Parent": "GF",
+    "Description": "OFFICE",
+    "Location Code": "SVZ13EMHGFO4076",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4077",
+    "Parent": "GF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHGFLB4077",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4078",
+    "Parent": "GF",
+    "Description": "MECHANICAL",
+    "Location Code": "SVZ13EMHGFMER4078",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4079",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR4079",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4080",
+    "Parent": "GF",
+    "Description": "OFFICE",
+    "Location Code": "SVZ13EMHGFO4080",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4081",
+    "Parent": "GF",
+    "Description": "OFFICE",
+    "Location Code": "SVZ13EMHGFO4081",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4083",
+    "Parent": "GF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHGFLCR4083",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4084",
+    "Parent": "GF",
+    "Description": "ELECTRICAL",
+    "Location Code": "SVZ13EMHGFELR4084",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4085",
+    "Parent": "GF",
+    "Description": "AHU",
+    "Location Code": "SVZ13EMHGFAHU4085",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4086",
+    "Parent": "GF",
+    "Description": "CORRIDOR",
+    "Location Code": "SVZ13EMHGFCRD4086",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4087",
+    "Parent": "GF",
+    "Description": "X-RAY ROOM",
+    "Location Code": "SVZ13EMHGFXRR4087",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4088",
+    "Parent": "GF",
+    "Description": "ZONE VALVE",
+    "Location Code": "SVZ13EMHGFZVR4088",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4089",
+    "Parent": "GF",
+    "Description": "CLINIC",
+    "Location Code": "SVZ13EMHGFCI4089",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4090",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Code": "SVZ13EMHGFSEC4090",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4091",
+    "Parent": "GF",
+    "Description": "RECEPTION",
+    "Location Code": "SVZ13EMHGFR4091",
+    "Encoding Note": "Description 'RECEPTION' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4092",
+    "Parent": "GF",
+    "Description": "ENTRANCE LOBBY",
+    "Location Code": "SVZ13EMHGFER4092",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4093",
+    "Parent": "GF",
+    "Description": "SECURITY",
+    "Location Code": "SVZ13EMHGFSEC4093",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4094",
+    "Parent": "GF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHGFJR4094",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4095",
+    "Parent": "GF",
+    "Description": "EMERGENCY",
+    "Location Code": "SVZ13EMHGFEGR4095",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4097",
+    "Parent": "GF",
+    "Description": "MECHANICAL",
+    "Location Code": "SVZ13EMHGFMER4097",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4098",
+    "Parent": "GF",
+    "Description": "UPS",
+    "Location Code": "SVZ13EMHGFUPSR4098",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4099",
+    "Parent": "GF",
+    "Description": "STAIR",
+    "Location Code": "SVZ13EMHGFS4099",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4100",
+    "Parent": "GF",
+    "Description": "AHU & FAN",
+    "Location Code": "SVZ13EMHGFAHU4100",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4101",
+    "Parent": "GF",
+    "Description": "SERVICE CORRIDOR",
+    "Location Code": "SVZ13EMHGFSCDR4101",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4102",
+    "Parent": "GF",
+    "Description": "AMBULANCE BAY",
+    "Location Code": "SVZ13EMHGFR4102",
+    "Encoding Note": "Description 'AMBULANCE BAY' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4103",
+    "Parent": "GF",
+    "Description": "RED CRESCENT",
+    "Location Code": "SVZ13EMHGFR4103",
+    "Encoding Note": "Description 'RED CRESCENT' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4104",
+    "Parent": "GF",
+    "Description": "DRY STORE",
+    "Location Code": "SVZ13EMHGFSTR4104",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4105",
+    "Parent": "GF",
+    "Description": "CORRIDOR",
+    "Location Code": "SVZ13EMHGFCRD4105",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4106",
+    "Parent": "GF",
+    "Description": "UPS",
+    "Location Code": "SVZ13EMHGFUPSR4106",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4107",
+    "Parent": "GF",
+    "Description": "STAIR",
+    "Location Code": "SVZ13EMHGFS4107",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4108",
+    "Parent": "GF",
+    "Description": "GREY WASTE STATION",
+    "Location Code": "SVZ13EMHGFR4108",
+    "Encoding Note": "Description 'GREY WASTE STATION' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4109",
+    "Parent": "GF",
+    "Description": "AHU",
+    "Location Code": "SVZ13EMHGFAHU4109",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4110",
+    "Parent": "GF",
+    "Description": "TOILETS",
+    "Location Code": "SVZ13EMHGFTLT4110",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4111",
+    "Parent": "GF",
+    "Description": "MAIN SPINE ENTRANCE",
+    "Location Code": "SVZ13EMHGFMEN4111",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4112",
+    "Parent": "GF",
+    "Description": "ENTRANCE LOBBY",
+    "Location Code": "SVZ13EMHGFER4112",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4113",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Code": "SVZ13EMHGFSTR4113",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4114",
+    "Parent": "GF",
+    "Description": "EVAPORATIVE",
+    "Location Code": "SVZ13EMHGFR4114",
+    "Encoding Note": "Description 'EVAPORATIVE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4115",
+    "Parent": "GF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHGFLB4115",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4116",
+    "Parent": "GF",
+    "Description": "OFFICE",
+    "Location Code": "SVZ13EMHGFO4116",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4117",
+    "Parent": "GF",
+    "Description": "OFFICE",
+    "Location Code": "SVZ13EMHGFO4117",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4118",
+    "Parent": "GF",
+    "Description": "OFFICE",
+    "Location Code": "SVZ13EMHGFO4118",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4119",
+    "Parent": "GF",
+    "Description": "CONTROL",
+    "Location Code": "SVZ13EMHGFCNT4119",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4120",
+    "Parent": "GF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHGFLB4120",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4121",
+    "Parent": "GF",
+    "Description": "MAIN SPINE CORRIDOR",
+    "Location Code": "SVZ13EMHGFMCRD4121",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4122",
+    "Parent": "GF",
+    "Description": "TOILETS",
+    "Location Code": "SVZ13EMHGFTLT4122",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4123",
+    "Parent": "GF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHGFJR4123",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4124",
+    "Parent": "GF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHGFJR4124",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4125",
+    "Parent": "GF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHGFJR4125",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4126",
+    "Parent": "GF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHGFJR4126",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4127",
+    "Parent": "GF",
+    "Description": "MCC ROOM",
+    "Location Code": "SVZ13EMHGFMCCR4127",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4128",
+    "Parent": "GF",
+    "Description": "ELECTRICAL",
+    "Location Code": "SVZ13EMHGFELR4128",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4129",
+    "Parent": "GF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHGFLCR4129",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4130",
+    "Parent": "GF",
+    "Description": "ZONE VALVE",
+    "Location Code": "SVZ13EMHGFZVR4130",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4131",
+    "Parent": "GF",
+    "Description": "FILLING TARAMES",
+    "Location Code": "SVZ13EMHGFFIR4131",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4132",
+    "Parent": "GF",
+    "Description": "FAN",
+    "Location Code": "SVZ13EMHGFFNR4132",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4133",
+    "Parent": "GF",
+    "Description": "TOILETS",
+    "Location Code": "SVZ13EMHGFTLT4133",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4134",
+    "Parent": "GF",
+    "Description": "MAIN ENTRANCE LOBBY",
+    "Location Code": "SVZ13EMHGFMEN4134",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4135",
+    "Parent": "GF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHGFLCR4135",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4136",
+    "Parent": "GF",
+    "Description": "ELECTRICAL",
+    "Location Code": "SVZ13EMHGFELR4136",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4138",
+    "Parent": "GF",
+    "Description": "EMERGENCY EVACUATION",
+    "Location Code": "SVZ13EMHGFR4138",
+    "Encoding Note": "Description 'EMERGENCY EVACUATION' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4139",
+    "Parent": "GF",
+    "Description": "AHU",
+    "Location Code": "SVZ13EMHGFAHU4139",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4140",
+    "Parent": "GF",
+    "Description": "MAIN SPINE CORRIDOR",
+    "Location Code": "SVZ13EMHGFMCRD4140",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4141",
+    "Parent": "GF",
+    "Description": "TOILETS",
+    "Location Code": "SVZ13EMHGFTLT4141",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4142",
+    "Parent": "GF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHGFJR4142",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4143",
+    "Parent": "GF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHGFJR4143",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4144",
+    "Parent": "GF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHGFJR4144",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4145",
+    "Parent": "GF",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHGFJR4145",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4146",
+    "Parent": "GF",
+    "Description": "PUMP STATION",
+    "Location Code": "SVZ13EMHGFPR4146",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4147",
+    "Parent": "GF",
+    "Description": "DRY STORE",
+    "Location Code": "SVZ13EMHGFSTR4147",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4148",
+    "Parent": "GF",
+    "Description": "MCC ROOM",
+    "Location Code": "SVZ13EMHGFMCCR4148",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4149",
+    "Parent": "GF",
+    "Description": "GOLF CAR PARKING ROOM",
+    "Location Code": "SVZ13EMHGFR4149",
+    "Encoding Note": "Description 'GOLF CAR PARKING ROOM' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4150",
+    "Parent": "GF",
+    "Description": "FAN",
+    "Location Code": "SVZ13EMHGFFNR4150",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4151",
+    "Parent": "GF",
+    "Description": "GREY WASTE & PRV",
+    "Location Code": "SVZ13EMHGFPRV4151",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4152",
+    "Parent": "GF",
+    "Description": "SERVICE CORRIDOR",
+    "Location Code": "SVZ13EMHGFSCDR4152",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4153",
+    "Parent": "GF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHGFLCR4153",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4154",
+    "Parent": "GF",
+    "Description": "ELECTRICAL",
+    "Location Code": "SVZ13EMHGFELR4154",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4155",
+    "Parent": "GF",
+    "Description": "MCC ROOM",
+    "Location Code": "SVZ13EMHGFMCCR4155",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4156",
+    "Parent": "GF",
+    "Description": "DRINKING FOUNTAIN",
+    "Location Code": "SVZ13EMHGFR4156",
+    "Encoding Note": "Description 'DRINKING FOUNTAIN' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4157",
+    "Parent": "GF",
+    "Description": "MAIN SPINE CORRIDOR",
+    "Location Code": "SVZ13EMHGFMCRD4157",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4158",
+    "Parent": "GF",
+    "Description": "ZONE VALVE",
+    "Location Code": "SVZ13EMHGFZVR4158",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4159",
+    "Parent": "GF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHGFLB4159",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4160",
+    "Parent": "GF",
+    "Description": "FAN",
+    "Location Code": "SVZ13EMHGFFNR4160",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4162",
+    "Parent": "GF",
+    "Description": "GOLF CAR PARKING",
+    "Location Code": "SVZ13EMHGFR4162",
+    "Encoding Note": "Description 'GOLF CAR PARKING' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4163",
+    "Parent": "GF",
+    "Description": "MEASUREMENTS",
+    "Location Code": "SVZ13EMHGFR4163",
+    "Encoding Note": "Description 'MEASUREMENTS' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4165",
+    "Parent": "GF",
+    "Description": "OFFICE",
+    "Location Code": "SVZ13EMHGFO4165",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4166",
+    "Parent": "GF",
+    "Description": "UPS",
+    "Location Code": "SVZ13EMHGFUPSR4166",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4167",
+    "Parent": "GF",
+    "Description": "STORE",
+    "Location Code": "SVZ13EMHGFSTR4167",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4168",
+    "Parent": "GF",
+    "Description": "C.P.R",
+    "Location Code": "SVZ13EMHGFCPR4168",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4169",
+    "Parent": "GF",
+    "Description": "EMERGENCY",
+    "Location Code": "SVZ13EMHGFEGR4169",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4170",
+    "Parent": "GF",
+    "Description": "NURSING",
+    "Location Code": "SVZ13EMHGFNUS4170",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4171",
+    "Parent": "GF",
+    "Description": "TOILET",
+    "Location Code": "SVZ13EMHGFTLT4171",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4172",
+    "Parent": "GF",
+    "Description": "ELECTRICAL ROOM",
+    "Location Code": "SVZ13EMHGFELR4172",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4175",
+    "Parent": "GF",
+    "Description": "OFFICE",
+    "Location Code": "SVZ13EMHGFO4175",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4176",
+    "Parent": "GF",
+    "Description": "RECEPTION",
+    "Location Code": "SVZ13EMHGFR4176",
+    "Encoding Note": "Description 'RECEPTION' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4177",
+    "Parent": "GF",
+    "Description": "FEMALE",
+    "Location Code": "SVZ13EMHGFR4177",
+    "Encoding Note": "Description 'FEMALE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4178",
+    "Parent": "GF",
+    "Description": "MANAGER'S",
+    "Location Code": "SVZ13EMHGFMG4178",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4179",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR4179",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4180",
+    "Parent": "GF",
+    "Description": "FIRST AID ROOM",
+    "Location Code": "SVZ13EMHGFR4180",
+    "Encoding Note": "Description 'FIRST AID ROOM' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4181",
+    "Parent": "GF",
+    "Description": "COLD STORE",
+    "Location Code": "SVZ13EMHGFSTR4181",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4183",
+    "Parent": "GF",
+    "Description": "UTILITY ROOM",
+    "Location Code": "SVZ13EMHGFUR4183",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4184",
+    "Parent": "GF",
+    "Description": "UTILITY ROOM",
+    "Location Code": "SVZ13EMHGFUR4184",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4185",
+    "Parent": "GF",
+    "Description": "TOILET",
+    "Location Code": "SVZ13EMHGFTLT4185",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4186",
+    "Parent": "GF",
+    "Description": "ADMINISTRATION",
+    "Location Code": "SVZ13EMHGFR4186",
+    "Encoding Note": "Description 'ADMINISTRATION' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4187",
+    "Parent": "GF",
+    "Description": "PANTRY",
+    "Location Code": "SVZ13EMHGFPN4187",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4188",
+    "Parent": "GF",
+    "Description": "FINANCIAL",
+    "Location Code": "SVZ13EMHGFR4188",
+    "Encoding Note": "Description 'FINANCIAL' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4189",
+    "Parent": "GF",
+    "Description": "LUGGAGE",
+    "Location Code": "SVZ13EMHGFR4189",
+    "Encoding Note": "Description 'LUGGAGE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4190",
+    "Parent": "GF",
+    "Description": "CHECKER'S",
+    "Location Code": "SVZ13EMHGFR4190",
+    "Encoding Note": "Description 'CHECKER'S' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4191",
+    "Parent": "GF",
+    "Description": "TREASURER",
+    "Location Code": "SVZ13EMHGFR4191",
+    "Encoding Note": "Description 'TREASURER' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4192",
+    "Parent": "GF",
+    "Description": "ADMINISTRATION",
+    "Location Code": "SVZ13EMHGFR4192",
+    "Encoding Note": "Description 'ADMINISTRATION' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4193",
+    "Parent": "GF",
+    "Description": "SHOWROOM",
+    "Location Code": "SVZ13EMHGFR4193",
+    "Encoding Note": "Description 'SHOWROOM' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4194",
+    "Parent": "GF",
+    "Description": "MANAGER'S",
+    "Location Code": "SVZ13EMHGFMG4194",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4195",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR4195",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4196",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR4196",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4197",
+    "Parent": "GF",
+    "Description": "LUGGAGE",
+    "Location Code": "SVZ13EMHGFR4197",
+    "Encoding Note": "Description 'LUGGAGE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4198",
+    "Parent": "GF",
+    "Description": "FINANCIAL",
+    "Location Code": "SVZ13EMHGFR4198",
+    "Encoding Note": "Description 'FINANCIAL' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4199",
+    "Parent": "GF",
+    "Description": "PANTRY",
+    "Location Code": "SVZ13EMHGFPN4199",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4200",
+    "Parent": "GF",
+    "Description": "ADMINISTRATION",
+    "Location Code": "SVZ13EMHGFR4200",
+    "Encoding Note": "Description 'ADMINISTRATION' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4201",
+    "Parent": "GF",
+    "Description": "CHECKER'S",
+    "Location Code": "SVZ13EMHGFR4201",
+    "Encoding Note": "Description 'CHECKER'S' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4202",
+    "Parent": "GF",
+    "Description": "TREASURER",
+    "Location Code": "SVZ13EMHGFR4202",
+    "Encoding Note": "Description 'TREASURER' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4203",
+    "Parent": "GF",
+    "Description": "ADMINISTRATION",
+    "Location Code": "SVZ13EMHGFR4203",
+    "Encoding Note": "Description 'ADMINISTRATION' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4204",
+    "Parent": "GF",
+    "Description": "SHOWROOM",
+    "Location Code": "SVZ13EMHGFR4204",
+    "Encoding Note": "Description 'SHOWROOM' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-4205",
+    "Parent": "GF",
+    "Description": "MANAGER'S",
+    "Location Code": "SVZ13EMHGFMG4205",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4206",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR4206",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4207",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR4207",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4208",
+    "Parent": "GF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHGFLB4208",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4209",
+    "Parent": "GF",
+    "Description": "CORRIDOR",
+    "Location Code": "SVZ13EMHGFCRD4209",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4210",
+    "Parent": "GF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHGFLB4210",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4211",
+    "Parent": "GF",
+    "Description": "LOBBY",
+    "Location Code": "SVZ13EMHGFLB4211",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4212",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR4212",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4213",
+    "Parent": "GF",
+    "Description": "DIRTY UTILITY",
+    "Location Code": "SVZ13EMHGFUR4213",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4214",
+    "Parent": "GF",
+    "Description": "ROOM",
+    "Location Code": "SVZ13EMHGFR4214",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-4215",
+    "Parent": "GF",
+    "Description": "MEDICAL GASES",
+    "Location Code": "SVZ13EMHGFMDG4215",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-5001",
+    "Parent": "GF",
+    "Description": "SHAFT",
+    "Location Code": "SVZ13EMHGFR5001",
+    "Encoding Note": "Description 'SHAFT' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-5002",
+    "Parent": "GF",
+    "Description": "ELEVATORS LOBBY",
+    "Location Code": "SVZ13EMHGFEVL5002",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-5003",
+    "Parent": "GF",
+    "Description": "ELEVATORS LOBBY",
+    "Location Code": "SVZ13EMHGFEVL5003",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-5004",
+    "Parent": "GF",
+    "Description": "STAIR",
+    "Location Code": "SVZ13EMHGFS5004",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-5005",
+    "Parent": "GF",
+    "Description": "ZONE VALVE",
+    "Location Code": "SVZ13EMHGFZVR5005",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-5006",
+    "Parent": "GF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHGFLCR5006",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-5007",
+    "Parent": "GF",
+    "Description": "FLOOR CONTROL PANEL",
+    "Location Code": "SVZ13EMHGFR5007",
+    "Encoding Note": "Description 'FLOOR CONTROL PANEL' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-5008",
+    "Parent": "GF",
+    "Description": "CORRIDOR",
+    "Location Code": "SVZ13EMHGFCRD5008",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-5009",
+    "Parent": "GF",
+    "Description": "STAIR",
+    "Location Code": "SVZ13EMHGFS5009",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-5010",
+    "Parent": "GF",
+    "Description": "ELEVATORS LOBBY",
+    "Location Code": "SVZ13EMHGFEVL5010",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-5011",
+    "Parent": "GF",
+    "Description": "ELEVATORS LOBBY",
+    "Location Code": "SVZ13EMHGFEVL5011",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-5012",
+    "Parent": "GF",
+    "Description": "SHAFT",
+    "Location Code": "SVZ13EMHGFR5012",
+    "Encoding Note": "Description 'SHAFT' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-5013",
+    "Parent": "GF",
+    "Description": "MAIN CORRIDOR",
+    "Location Code": "SVZ13EMHGFMCRD5013",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-5014",
+    "Parent": "GF",
+    "Description": "MAIN ENTRANCE",
+    "Location Code": "SVZ13EMHGFMEN5014",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6001",
+    "Parent": "GF",
+    "Description": "STAIRS",
+    "Location Code": "SVZ13EMHGFS6001",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6002",
+    "Parent": "GF",
+    "Description": "BATTERY",
+    "Location Code": "SVZ13EMHGFBT6002",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6003",
+    "Parent": "GF",
+    "Description": "SWITCHING STATION",
+    "Location Code": "SVZ13EMHGFSWS6003",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6004",
+    "Parent": "GF",
+    "Description": "SERVICE CORRIDOR",
+    "Location Code": "SVZ13EMHGFSCDR6004",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6005",
+    "Parent": "GF",
+    "Description": "UTILITY  ROOM",
+    "Location Code": "SVZ13EMHGFUR6005",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6006",
+    "Parent": "GF",
+    "Description": "GARBAGE COMPACTOR",
+    "Location Code": "SVZ13EMHGFGR6006",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6007",
+    "Parent": "GF",
+    "Description": "HEAT EXCHANGER",
+    "Location Code": "SVZ13EMHGFR6007",
+    "Encoding Note": "Description 'HEAT EXCHANGER' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-6008",
+    "Parent": "GF",
+    "Description": "GARBAGE COMPACTOR",
+    "Location Code": "SVZ13EMHGFGR6008",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6009",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR6009",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6010",
+    "Parent": "GF",
+    "Description": "STAIRS",
+    "Location Code": "SVZ13EMHGFS6010",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6011",
+    "Parent": "GF",
+    "Description": "PUMPS",
+    "Location Code": "SVZ13EMHGFPR6011",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6012",
+    "Parent": "GF",
+    "Description": "A.H.U.",
+    "Location Code": "SVZ13EMHGFAHU6012",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6013",
+    "Parent": "GF",
+    "Description": "UTILITY ROOM",
+    "Location Code": "SVZ13EMHGFUR6013",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6014",
+    "Parent": "GF",
+    "Description": "GRAY WASTE STATION",
+    "Location Code": "SVZ13EMHGFR6014",
+    "Encoding Note": "Description 'GRAY WASTE STATION' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-6015",
+    "Parent": "GF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHGFLCR6015",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6016",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR6016",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6017",
+    "Parent": "GF",
+    "Description": "FLOOR CONTROL PANEL",
+    "Location Code": "SVZ13EMHGFR6017",
+    "Encoding Note": "Description 'FLOOR CONTROL PANEL' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-6018",
+    "Parent": "GF",
+    "Description": "UTILITY ROOM",
+    "Location Code": "SVZ13EMHGFUR6018",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6019",
+    "Parent": "GF",
+    "Description": "PARK SPACE",
+    "Location Code": "SVZ13EMHGFPKA6019",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6020",
+    "Parent": "GF",
+    "Description": "UTILITY ROOM",
+    "Location Code": "SVZ13EMHGFUR6020",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6021",
+    "Parent": "GF",
+    "Description": "AHU",
+    "Location Code": "SVZ13EMHGFAHU6021",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6022",
+    "Parent": "GF",
+    "Description": "UTILITY ROOM",
+    "Location Code": "SVZ13EMHGFUR6022",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6023",
+    "Parent": "GF",
+    "Description": "PUBLIC SERVICES",
+    "Location Code": "SVZ13EMHGFR6023",
+    "Encoding Note": "Description 'PUBLIC SERVICES' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-6024",
+    "Parent": "GF",
+    "Description": "PUBLIC SERVICES",
+    "Location Code": "SVZ13EMHGFR6024",
+    "Encoding Note": "Description 'PUBLIC SERVICES' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-6025",
+    "Parent": "GF",
+    "Description": "MEDICAL EVACUATIONS ROOM",
+    "Location Code": "SVZ13EMHGFR6025",
+    "Encoding Note": "Description 'MEDICAL EVACUATIONS ROOM' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-6026",
+    "Parent": "GF",
+    "Description": "ZONE VALVE",
+    "Location Code": "SVZ13EMHGFZVR6026",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6027",
+    "Parent": "GF",
+    "Description": "RED CRESCENT CORRIDOR",
+    "Location Code": "SVZ13EMHGFR6027",
+    "Encoding Note": "Description 'RED CRESCENT CORRIDOR' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-6028",
+    "Parent": "GF",
+    "Description": "SECURITY ROOM",
+    "Location Code": "SVZ13EMHGFSEC6028",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6029",
+    "Parent": "GF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHGFLCR6029",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6030",
+    "Parent": "GF",
+    "Description": "AHU",
+    "Location Code": "SVZ13EMHGFAHU6030",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6031",
+    "Parent": "GF",
+    "Description": "AHU",
+    "Location Code": "SVZ13EMHGFAHU6031",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6032",
+    "Parent": "GF",
+    "Description": "AHU",
+    "Location Code": "SVZ13EMHGFAHU6032",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6033",
+    "Parent": "GF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHGFLCR6033",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6034",
+    "Parent": "GF",
+    "Description": "FLOOR CONTROL PANEL",
+    "Location Code": "SVZ13EMHGFR6034",
+    "Encoding Note": "Description 'FLOOR CONTROL PANEL' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-6036",
+    "Parent": "GF",
+    "Description": "TRANSFORMER",
+    "Location Code": "SVZ13EMHGFTRNR6036",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6037",
+    "Parent": "GF",
+    "Description": "TRANSFORMER",
+    "Location Code": "SVZ13EMHGFTRNR6037",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6038",
+    "Parent": "GF",
+    "Description": "MEDIUM VOLTAGE",
+    "Location Code": "SVZ13EMHGFMVT6038",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6039",
+    "Parent": "GF",
+    "Description": "M.D.B",
+    "Location Code": "SVZ13EMHGFMDBR6039",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6040",
+    "Parent": "GF",
+    "Description": "UPS",
+    "Location Code": "SVZ13EMHGFUPSR6040",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6041",
+    "Parent": "GF",
+    "Description": "MAIN TELECOM CONTROL",
+    "Location Code": "SVZ13EMHGFTCNT6041",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6042",
+    "Parent": "GF",
+    "Description": "HVAC CULVERT",
+    "Location Code": "SVZ13EMHGFCV6042",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6043",
+    "Parent": "GF",
+    "Description": "PARKING AREA",
+    "Location Code": "SVZ13EMHGFPKA6043",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6044",
+    "Parent": "GF",
+    "Description": "ADM OFFICE",
+    "Location Code": "SVZ13EMHGFO6044",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6045",
+    "Parent": "GF",
+    "Description": "FANS",
+    "Location Code": "SVZ13EMHGFFNR6045",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6046",
+    "Parent": "GF",
+    "Description": "FANS",
+    "Location Code": "SVZ13EMHGFFNR6046",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6047",
+    "Parent": "GF",
+    "Description": "MCC",
+    "Location Code": "SVZ13EMHGFMCCR6047",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6048",
+    "Parent": "GF",
+    "Description": "UTILITY ROOM",
+    "Location Code": "SVZ13EMHGFUR6048",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6049",
+    "Parent": "GF",
+    "Description": "UTILITY ROOM",
+    "Location Code": "SVZ13EMHGFUR6049",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6050",
+    "Parent": "GF",
+    "Description": null,
+    "Location Code": "SVZ13EMHGFR6050",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6051",
+    "Parent": "GF",
+    "Description": "PARKING AREA",
+    "Location Code": "SVZ13EMHGFPKA6051",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6052",
+    "Parent": "GF",
+    "Description": "PLUMBING",
+    "Location Code": "SVZ13EMHGFR6052",
+    "Encoding Note": "Description 'PLUMBING' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-6053",
+    "Parent": "GF",
+    "Description": "PLUMBING",
+    "Location Code": "SVZ13EMHGFR6053",
+    "Encoding Note": "Description 'PLUMBING' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-6054",
+    "Parent": "GF",
+    "Description": "TUNNEL",
+    "Location Code": "SVZ13EMHGFT6054",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6055",
+    "Parent": "GF",
+    "Description": "FEMALE WAITING AREA",
+    "Location Code": "SVZ13EMHGFWA6055",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6056",
+    "Parent": "GF",
+    "Description": "MANAGER ROOM",
+    "Location Code": "SVZ13EMHGFMG6056",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6057",
+    "Parent": "GF",
+    "Description": "FIRST AID ROOM",
+    "Location Code": "SVZ13EMHGFR6057",
+    "Encoding Note": "Description 'FIRST AID ROOM' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-6058",
+    "Parent": "GF",
+    "Description": "DRY STORE",
+    "Location Code": "SVZ13EMHGFSTR6058",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6059",
+    "Parent": "GF",
+    "Description": "COLD STORE",
+    "Location Code": "SVZ13EMHGFSTR6059",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6060",
+    "Parent": "GF",
+    "Description": "MEASUREMENT ROOM",
+    "Location Code": "SVZ13EMHGFR6060",
+    "Encoding Note": "Description 'MEASUREMENT ROOM' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-6061",
+    "Parent": "GF",
+    "Description": "LOUNGE",
+    "Location Code": "SVZ13EMHGFR6061",
+    "Encoding Note": "Description 'LOUNGE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-6062",
+    "Parent": "GF",
+    "Description": "CORRIDOR",
+    "Location Code": "SVZ13EMHGFCRD6062",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6063",
+    "Parent": "GF",
+    "Description": "LOUNGE",
+    "Location Code": "SVZ13EMHGFR6063",
+    "Encoding Note": "Description 'LOUNGE' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-6064",
+    "Parent": "GF",
+    "Description": "UTILITY ROOM",
+    "Location Code": "SVZ13EMHGFUR6064",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-6065",
+    "Parent": "GF",
+    "Description": "UTILITY ROOM",
+    "Location Code": "SVZ13EMHGFUR6065",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-7001",
+    "Parent": "GF",
+    "Description": "FLOOR CONTROL PANEL",
+    "Location Code": "SVZ13EMHGFR7001",
+    "Encoding Note": "Description 'FLOOR CONTROL PANEL' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GF-7002",
+    "Parent": "GF",
+    "Description": "STAIR",
+    "Location Code": "SVZ13EMHGFS7002",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-7003",
+    "Parent": "GF",
+    "Description": "CORRIDOR",
+    "Location Code": "SVZ13EMHGFCRD7003",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-7004",
+    "Parent": "GF",
+    "Description": "UPS",
+    "Location Code": "SVZ13EMHGFUPSR7004",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-7005",
+    "Parent": "GF",
+    "Description": "BATTERY ROOM",
+    "Location Code": "SVZ13EMHGFBTR7005",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-7006",
+    "Parent": "GF",
+    "Description": "SERVICE CORRIDOR",
+    "Location Code": "SVZ13EMHGFSCDR7006",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-7007",
+    "Parent": "GF",
+    "Description": "ZONE VALVE",
+    "Location Code": "SVZ13EMHGFZVR7007",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-7008",
+    "Parent": "GF",
+    "Description": "LOW CURRENT",
+    "Location Code": "SVZ13EMHGFLCR7008",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-7009",
+    "Parent": "GF",
+    "Description": "STAIR",
+    "Location Code": "SVZ13EMHGFS7009",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-7010",
+    "Parent": "GF",
+    "Description": "SERVICE CORRIDOR",
+    "Location Code": "SVZ13EMHGFSCDR7010",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-7011",
+    "Parent": "GF",
+    "Description": "SERVICE CORRIDOR",
+    "Location Code": "SVZ13EMHGFSCDR7011",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GF-7016",
+    "Parent": "GF",
+    "Description": "MAIN ENTRANCE",
+    "Location Code": "SVZ13EMHGFMEN7016",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GL",
+    "Parent": null,
+    "Description": null,
+    "Location Code": "SVZ13EMHGL",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4085",
+    "Parent": "GL",
+    "Description": "AHU",
+    "Location Code": "SVZ13EMHGLAHU4085",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4086",
+    "Parent": "GL",
+    "Description": null,
+    "Location Code": "SVZ13EMHGLR4086",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4087",
+    "Parent": "GL",
+    "Description": "X-RAY ROOM",
+    "Location Code": "SVZ13EMHGLXRR4087",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4088",
+    "Parent": "GL",
+    "Description": "ROOM",
+    "Location Code": "SVZ13EMHGLR4088",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4089",
+    "Parent": "GL",
+    "Description": "CLINIC",
+    "Location Code": "SVZ13EMHGLCI4089",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4090",
+    "Parent": "GL",
+    "Description": "SECURITY",
+    "Location Code": "SVZ13EMHGLSEC4090",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4091",
+    "Parent": "GL",
+    "Description": null,
+    "Location Code": "SVZ13EMHGLR4091",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4092",
+    "Parent": "GL",
+    "Description": "ENTRANCE LOBBY",
+    "Location Code": "SVZ13EMHGLER4092",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4093",
+    "Parent": "GL",
+    "Description": "SECURITY",
+    "Location Code": "SVZ13EMHGLSEC4093",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4094",
+    "Parent": "GL",
+    "Description": "JANITOR",
+    "Location Code": "SVZ13EMHGLJR4094",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4095",
+    "Parent": "GL",
+    "Description": "EMERGENCY",
+    "Location Code": "SVZ13EMHGLEGR4095",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4097",
+    "Parent": "GL",
+    "Description": "MECHANICAL ROOM",
+    "Location Code": "SVZ13EMHGLMER4097",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4098",
+    "Parent": "GL",
+    "Description": "UPS",
+    "Location Code": "SVZ13EMHGLUPSR4098",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4099",
+    "Parent": "GL",
+    "Description": "STAIR",
+    "Location Code": "SVZ13EMHGLS4099",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4167",
+    "Parent": "GL",
+    "Description": "STORE",
+    "Location Code": "SVZ13EMHGLSTR4167",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4168",
+    "Parent": "GL",
+    "Description": null,
+    "Location Code": "SVZ13EMHGLR4168",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4169",
+    "Parent": "GL",
+    "Description": "ROOM",
+    "Location Code": "SVZ13EMHGLR4169",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4171",
+    "Parent": "GL",
+    "Description": "TOILET",
+    "Location Code": "SVZ13EMHGLTLT4171",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4172",
+    "Parent": "GL",
+    "Description": "ELECTRICAL ROOM",
+    "Location Code": "SVZ13EMHGLELR4172",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4210",
+    "Parent": "GL",
+    "Description": null,
+    "Location Code": "SVZ13EMHGLR4210",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4212",
+    "Parent": "GL",
+    "Description": null,
+    "Location Code": "SVZ13EMHGLR4212",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-4213",
+    "Parent": "GL",
+    "Description": null,
+    "Location Code": "SVZ13EMHGLR4213",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GL-5006",
+    "Parent": "GL",
+    "Description": null,
+    "Location Code": "SVZ13EMHGLR5006",
+    "Encoding Note": "'GL' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "GM",
+    "Parent": null,
+    "Description": null,
+    "Location Code": "SVZ13EMHGM",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GM-4001",
+    "Parent": "GM",
+    "Description": "ATTIC",
+    "Location Code": "SVZ13EMHGMR4001",
+    "Encoding Note": "Description 'ATTIC' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GM-4002",
+    "Parent": "GM",
+    "Description": "EXHAUST CULVERT",
+    "Location Code": "SVZ13EMHGMCV4002",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GM-4003",
+    "Parent": "GM",
+    "Description": "ATTIC",
+    "Location Code": "SVZ13EMHGMR4003",
+    "Encoding Note": "Description 'ATTIC' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GM-4004",
+    "Parent": "GM",
+    "Description": "ATTIC",
+    "Location Code": "SVZ13EMHGMR4004",
+    "Encoding Note": "Description 'ATTIC' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GM-4005",
+    "Parent": "GM",
+    "Description": "ATTIC",
+    "Location Code": "SVZ13EMHGMR4005",
+    "Encoding Note": "Description 'ATTIC' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GM-4006",
+    "Parent": "GM",
+    "Description": "EXHAUST CULVERT",
+    "Location Code": "SVZ13EMHGMCV4006",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GM-4007",
+    "Parent": "GM",
+    "Description": "ATTIC",
+    "Location Code": "SVZ13EMHGMR4007",
+    "Encoding Note": "Description 'ATTIC' not in dictionary – used R (ROOM)"
+  },
+  {
+    "Location": "GS",
+    "Parent": null,
+    "Description": null,
+    "Location Code": "SVZ13EMHGS",
+    "Encoding Note": null
+  },
+  {
+    "Location": "GS-E02-",
+    "Parent": "GS",
+    "Description": null,
+    "Location Code": "SVZ13EMHGSRE02",
+    "Encoding Note": null
+  },
+  {
+    "Location": "PA",
+    "Parent": null,
+    "Description": null,
+    "Location Code": "SVZ13EMHPA",
+    "Encoding Note": null
+  },
+  {
+    "Location": "PA-E02-",
+    "Parent": "PA",
+    "Description": null,
+    "Location Code": "SVZ13EMHPARE02",
+    "Encoding Note": null
+  },
+  {
+    "Location": "SC",
+    "Parent": null,
+    "Description": null,
+    "Location Code": "SVZ13EMHSC",
+    "Encoding Note": null
+  },
+  {
+    "Location": "SC-S02-",
+    "Parent": "SC",
+    "Description": null,
+    "Location Code": "SVZ13EMHSCRS02",
+    "Encoding Note": null
+  },
+  {
+    "Location": "SF",
+    "Parent": null,
+    "Description": null,
+    "Location Code": "SVZ13EMHSF",
+    "Encoding Note": null
+  },
+  {
+    "Location": "SF-4047",
+    "Parent": "SF",
+    "Description": null,
+    "Location Code": "SVZ13EMHSFR4047",
+    "Encoding Note": null
+  },
+  {
+    "Location": "SF-4059",
+    "Parent": "SF",
+    "Description": null,
+    "Location Code": "SVZ13EMHSFR4059",
+    "Encoding Note": null
+  },
+  {
+    "Location": "SF-4131",
+    "Parent": "SF",
+    "Description": null,
+    "Location Code": "SVZ13EMHSFR4131",
+    "Encoding Note": null
+  },
+  {
+    "Location": "TS",
+    "Parent": null,
+    "Description": null,
+    "Location Code": "SVZ13EMHTS",
+    "Encoding Note": "'TS' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "TS-BSF-",
+    "Parent": "TS",
+    "Description": null,
+    "Location Code": "SVZ13EMHTSRBSF",
+    "Encoding Note": "'TS' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "TS-OMN-",
+    "Parent": "TS",
+    "Description": null,
+    "Location Code": "SVZ13EMHTSROMN",
+    "Encoding Note": "'TS' not in dictionary – kept as-is"
+  },
+  {
+    "Location": "TS-SPT-",
+    "Parent": "TS",
+    "Description": null,
+    "Location Code": "SVZ13EMHTSRSPT",
+    "Encoding Note": "'TS' not in dictionary – kept as-is"
+  }
+]
