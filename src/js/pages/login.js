@@ -1,7 +1,9 @@
 import '../../styles/pages/login.css';
 
+import manifest from '../../data/manifest.json';
 import { DEMO_ACCOUNT, getSession, safeNext, signIn } from '../shared/auth';
-import { byId, qs } from '../shared/dom';
+import { byId, qs, setText } from '../shared/dom';
+import { formatNumber } from '../shared/format';
 import { initThemePicker } from '../shared/theme';
 
 const params = new URLSearchParams(window.location.search);
@@ -33,6 +35,10 @@ if (getSession()) {
 
 function init() {
   initThemePicker();
+  const { bundles } = manifest;
+  setText(byId('demoFileCount'), formatNumber(bundles.reduce((total, bundle) => total + bundle.counts.files, 0)));
+  setText(byId('demoAssetCount'), formatNumber(bundles.reduce((total, bundle) => total + bundle.counts.assets, 0)));
+  setText(byId('demoBundleCount'), formatNumber(bundles.length));
 
   form.addEventListener('submit', handleSubmit);
   togglePassword.addEventListener('click', toggleReveal);

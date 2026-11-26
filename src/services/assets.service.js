@@ -8,10 +8,13 @@ import { bundle, load } from './demo-api';
  */
 export async function list({ status = 'all', search = '' } = {}, dataset = 'assets') {
   const { columns, rows } = await load(dataset);
+  const visibleColumns = columns.filter(({ key }) =>
+    rows.some((row) => row[key] != null && (key !== 'id' || row.id !== row.asset_id))
+  );
   const term = search.trim().toLowerCase();
-  const matches = (row) => columns.some((column) => String(row[column.key] ?? '').toLowerCase().includes(term));
+  const matches = (row) => visibleColumns.some((column) => String(row[column.key] ?? '').toLowerCase().includes(term));
   const items = status === 'all' || status === 'valid' ? rows.filter((row) => !term || matches(row)) : [];
-  return { columns, items, total: items.length };
+  return { columns: visibleColumns, items, total: items.length };
 }
 
 export async function get(id, dataset = 'assets') {

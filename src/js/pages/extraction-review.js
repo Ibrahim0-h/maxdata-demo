@@ -1,47 +1,68 @@
 import '../../styles/pages/extraction-review.css';
 
 import { services } from '../../services';
+import { readStored, writeStored } from '../../services/demo-api';
 import { byId, debounce, escapeHtml, qs, qsa, setBusy, setText } from '../shared/dom';
-import { formatNumber, percent } from '../shared/format';
+import { formatNumber } from '../shared/format';
 import { icon } from '../shared/icons';
 import { initSignOut, requireAuth } from '../shared/auth';
 import { initBundlePicker } from '../shared/bundle-picker';
 import { initThemePicker } from '../shared/theme';
 
+const datasetLabels = {
+  assets: 'Assets',
+  jobplans: 'Job Plans',
+  locations: 'Locations',
+  spareparts: 'Spare Parts',
+  classes: 'Classes',
+};
+const bundle = services.bundles.current;
+const datasets = Object.keys(datasetLabels).filter((dataset) => bundle.datasets.includes(dataset));
+const datasetKey = `maxdata.review.${bundle.id}`;
+
 const state = {
-  dataset: 'assets', // any dataset shaped {columns, rows}; the table renders whichever is open
+  dataset: null,
   columns: [],
   rows: [],
   filter: 'all',
   search: '',
   selectedRowId: null,
   selectedIds: new Set(),
-  extracted: [],
 };
 
 /* --------------------------------------------------------------------------
    Renderers
    -------------------------------------------------------------------------- */
-function renderSummary(summary) {
-  setText(byId('kpiDocuments'), formatNumber(summary.documentsProcessed));
-  setText(byId('kpiAssets'), formatNumber(summary.assetsExtracted));
-  setText(byId('kpiReady'), formatNumber(summary.readyForImport));
-  setText(byId('kpiReadyPct'), percent(summary.readyForImport, summary.assetsExtracted));
-  setText(byId('kpiReview'), formatNumber(summary.needsReview));
-  setText(byId('kpiReviewPct'), percent(summary.needsReview, summary.assetsExtracted));
-  setText(byId('kpiException'), formatNumber(summary.exceptions));
-  setText(byId('kpiExceptionPct'), percent(summary.exceptions, summary.assetsExtracted));
-
-  const counts = {
-    all: summary.assetsExtracted,
-    valid: summary.readyForImport,
-    review: summary.needsReview,
-    exception: summary.exceptions,
-    duplicate: summary.duplicates,
-  };
-
+function renderSummary(counts = {}) {
   qsa('[data-count]').forEach((element) => {
-    setText(element, formatNumber(counts[element.dataset.count] || 0));
+    const count = counts[element.dataset.count];
+    setText(element, count === undefined ? '–' : formatNumber(count));
+  });
+}
+
+function renderTabs() {
+  const tablist = byId('datasetTabs');
+  tablist.innerHTML = datasets.map((dataset) => `
+    <button type="button" class="in-tab" role="tab" id="tab-${dataset}" data-dataset="${dataset}"
+      aria-controls="datasetPanel">${datasetLabels[dataset]} <span>(${formatNumber(bundle.counts[dataset])})</span></button>
+  `).join('');
+
+  const tabs = qsa('[role="tab"]', tablist);
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => openDataset(tab.dataset.dataset));
+    tab.addEventListener('keydown', (event) => {
+      let next;
+      switch (event.key) {
+        case 'ArrowRight': next = (index + 1) % tabs.length; break;
+        case 'ArrowLeft': next = (index - 1 + tabs.length) % tabs.length; break;
+        case 'Home': next = 0; break;
+        case 'End': next = tabs.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      tabs[next].focus();
+      openDataset(tabs[next].dataset.dataset);
+    });
   });
 }
 
@@ -83,10 +104,14 @@ function renderRows() {
   updateSelectAll();
 }
 
-function renderExtracted() {
+function renderExtracted(fields = []) {
   const wrap = byId('extractedRows');
+  if (!fields.length) {
+    wrap.innerHTML = '<p class="md-state">Select a record to review its extracted values.</p>';
+    return;
+  }
 
-  wrap.innerHTML = state.extracted
+  wrap.innerHTML = fields
     .map((field) => {
       const found = field.value !== null && field.value !== undefined && field.value !== '';
       const valueCell = found
@@ -106,16 +131,18 @@ function renderExtracted() {
 
 // no PDFs ship with the demo: the viewer names the file and page instead of showing them
 function renderSourceDocument(document) {
-  const page = document.page ?? null; // null for sheets, e.g. an .xlsx equipment list
-  setText(byId('docFileName'), document.fileName || 'No source document');
+  const { fileName, page = null, path } = document || {};
+  byId('docType').hidden = !/\.pdf$/i.test(fileName || '');
+  setText(byId('docFileName'), fileName || 'Source document');
   setText(byId('docPageLabel'), page === null ? '' : `p.${page}`);
   setText(byId('docPageCount'), page === null ? '' : `Page ${page}`);
-  setText(
-    byId('docPreview'),
-    document.fileName
-      ? `Preview not included in the demo. Source: ${document.path || document.fileName}${page === null ? '' : `, page ${page}`}.`
-      : 'This record cites no source document.'
-  );
+  let preview = 'Select a record to see its source document.';
+  if (document) {
+    preview = fileName
+      ? `Preview not included in the demo. Source: ${path || fileName}${page === null ? '' : `, page ${page}`}.`
+      : 'This record cites no source document.';
+  }
+  setText(byId('docPreview'), preview);
 }
 
 function updateSelectAll() {
@@ -138,30 +165,73 @@ function flashButton(button, label) {
 /* --------------------------------------------------------------------------
    Data loading
    -------------------------------------------------------------------------- */
-async function loadRows() {
+async function openDataset(dataset) {
+  if (state.dataset === dataset) return;
+  state.dataset = dataset;
+  writeStored('localStorage', datasetKey, dataset);
+
+  qsa('#datasetTabs [role="tab"]').forEach((tab) => {
+    const selected = tab.dataset.dataset === dataset;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+  });
+  const panel = byId('datasetPanel');
+  panel.setAttribute('aria-labelledby', `tab-${dataset}`);
+  panel.scrollTo(0, 0);
+  byId('extractedRows').scrollTop = 0;
+
+  const search = byId('assetSearch');
+  const searchLabel = `Search ${datasetLabels[dataset].toLowerCase()}`;
+  search.value = '';
+  search.placeholder = `${searchLabel}…`;
+  search.setAttribute('aria-label', searchLabel);
+  state.search = '';
+  state.filter = 'all';
+  qsa('[data-filter]').forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.filter === 'all')));
+  state.selectedIds.clear();
+  state.selectedRowId = null;
+  state.columns = [];
+  state.rows = [];
+  byId('assetRows').innerHTML = '<tr><td colspan="2" class="md-state">Loading records…</td></tr>';
+  renderHead();
+  updateSelectAll();
+  renderExtracted();
+  renderSourceDocument();
+  renderSummary();
+
+  const summary = await services.extraction.getReviewSummary(dataset);
+  if (dataset !== state.dataset) return;
+  renderSummary(summary);
+  await loadRows(true);
+}
+
+async function loadRows(selectFirst = false) {
+  const { dataset, filter, search } = state;
   const tbody = byId('assetRows');
   setBusy(tbody, true);
 
-  const { columns, items } = await services.assets.list({ status: state.filter, search: state.search }, state.dataset);
+  const { columns, items } = await services.assets.list({ status: filter, search }, dataset);
+  if (dataset !== state.dataset || filter !== state.filter || search !== state.search) return;
   state.columns = columns;
   state.rows = items;
   renderHead();
   renderRows();
   setBusy(tbody, false);
+  if (selectFirst && state.rows.length) await selectRow(state.rows[0].id);
 }
 
 async function loadRowDetail(id) {
+  const { dataset } = state;
   state.selectedRowId = id;
 
   const [fields, document] = await Promise.all([
-    services.extraction.getExtractedValues(id, state.dataset),
-    services.extraction.getSourceDocument(id, state.dataset),
+    services.extraction.getExtractedValues(id, dataset),
+    services.extraction.getSourceDocument(id, dataset),
   ]);
 
-  if (state.selectedRowId !== id) return;
+  if (dataset !== state.dataset || state.selectedRowId !== id) return;
 
-  state.extracted = fields;
-  renderExtracted();
+  renderExtracted(fields);
   renderSourceDocument(document);
 }
 
@@ -290,7 +360,9 @@ function wireEvents() {
   byId('assetSearch').addEventListener(
     'input',
     debounce(() => {
-      state.search = byId('assetSearch').value.trim();
+      const search = byId('assetSearch').value.trim();
+      if (search === state.search) return;
+      state.search = search;
       state.selectedIds.clear();
       loadRows();
     }, 250)
@@ -308,12 +380,11 @@ async function init() {
   initThemePicker();
   initSignOut();
   initBundlePicker();
+  renderTabs();
   wireEvents();
 
-  renderSummary(await services.extraction.getReviewSummary(state.dataset));
-  await loadRows();
-
-  if (state.rows.length) await selectRow(state.rows[0].id);
+  const stored = readStored('localStorage', datasetKey);
+  await openDataset(datasets.includes(stored) ? stored : datasets[0]);
 }
 
 init();

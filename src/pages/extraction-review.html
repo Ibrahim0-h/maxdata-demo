@@ -86,35 +86,33 @@
   </nav>
 
   <div class="wk-work wk-work--review">
-    <dl class="wk-kpis" aria-label="Run summary">
+    <dl class="wk-kpis" aria-label="Dataset summary">
       <div class="wk-kpi">
-        <dt>Documents</dt>
-        <dd id="kpiDocuments">245</dd>
+        <dt>Records</dt>
+        <dd data-count="all">–</dd>
       </div>
       <div class="wk-kpi">
-        <dt>Assets extracted</dt>
-        <dd id="kpiAssets">1,096</dd>
+        <dt>Rows with linked source</dt>
+        <dd data-count="linked">–</dd>
       </div>
-      <div class="wk-kpi wk-kpi--ok">
-        <dt>Ready for import</dt>
-        <dd><span id="kpiReady">975</span> <small><span id="kpiReadyPct">89</span>%</small></dd>
+      <div class="wk-kpi">
+        <dt>Rows with unlinked citation</dt>
+        <dd data-count="unlinked">–</dd>
       </div>
-      <div class="wk-kpi wk-kpi--warn">
-        <dt>Needs review</dt>
-        <dd><span id="kpiReview">73</span> <small><span id="kpiReviewPct">7</span>%</small></dd>
-      </div>
-      <div class="wk-kpi wk-kpi--danger">
-        <dt>Exceptions</dt>
-        <dd><span id="kpiException">48</span> <small><span id="kpiExceptionPct">4</span>%</small></dd>
+      <div class="wk-kpi">
+        <dt>Rows without a citation</dt>
+        <dd data-count="uncited">–</dd>
       </div>
     </dl>
 
     <section class="wk-records" aria-label="Extracted records">
       <div class="wk-records__h">
-        <h2>Records <span data-count="all">0</span></h2>
+        <h2>Records</h2>
         <span class="wk-records__hint">Select a record to review its extracted values</span>
         <span class="wk-records__meta" id="projId"></span>
       </div>
+
+      <div class="in-tabs" role="tablist" id="datasetTabs" aria-label="Review datasets"></div>
 
       <div class="md-chips pg-toolbar wk-toolbar">
         <button class="md-chip" data-filter="all" aria-pressed="true"><span>All (<span data-count="all">0</span>)</span></button>
@@ -134,12 +132,9 @@
           <svg class="md-ic" aria-hidden="true"><use href="#i-search"/></svg>
           <input id="assetSearch" placeholder="Search extracted data…" aria-label="Search extracted data">
         </label>
-        <button class="md-chip">
-          <svg class="md-ic" aria-hidden="true"><use href="#i-filter"/></svg>Filters
-        </button>
       </div>
 
-      <div class="md-table-wrap wk-tablecard">
+      <div class="md-table-wrap wk-tablecard" role="tabpanel" id="datasetPanel">
         <table class="md-table">
           <thead>
             <tr>
@@ -148,7 +143,7 @@
             </tr>
           </thead>
           <tbody id="assetRows">
-            <tr><td colspan="2">Loading extracted assets…</td></tr>
+            <tr><td colspan="2" class="md-state">Loading records…</td></tr>
           </tbody>
         </table>
       </div>
@@ -157,8 +152,8 @@
     <aside class="wk-side" aria-label="Source and extracted values">
       <section class="wk-viewer wk-viewer--compact" aria-label="Source document">
         <div class="wk-viewer__bar">
-          <span class="wk-pdf">PDF</span>
-          <b id="docFileName"></b>
+          <span class="wk-pdf" id="docType" hidden>PDF</span>
+          <b id="docFileName">Source document</b>
           <span class="wk-viewer__page" id="docPageCount"></span>
           <div class="wk-viewer__tools">
             <label class="wk-hl">Source highlight <input type="checkbox" class="md-toggle" id="highlightToggle" checked disabled title="Not in the demo"></label>
@@ -185,7 +180,7 @@
         </div>
 
         <div class="wk-fields" id="extractedRows">
-          <p class="md-state">Select an asset to review its extracted values.</p>
+          <p class="md-state">Select a record to review its extracted values.</p>
         </div>
 
         <div class="wk-inspector__acts">

@@ -1,17 +1,19 @@
 import { get, list } from './assets.service';
+import { load } from './demo-api';
 
-/**
- * Status counters for the extraction review header; every row shows as valid.
- */
 export async function getReviewSummary(dataset = 'assets') {
-  const { items, total } = await list({}, dataset);
+  const { rows } = await load(dataset);
+  const linked = rows.filter((row) => row.source_path).length;
+  const cited = rows.filter((row) => row.source_doc).length;
   return {
-    documentsProcessed: new Set(items.map((row) => row.source_doc).filter(Boolean)).size,
-    assetsExtracted: total,
-    readyForImport: total,
-    needsReview: 0,
-    exceptions: 0,
-    duplicates: 0,
+    all: rows.length,
+    linked,
+    unlinked: cited - linked,
+    uncited: rows.length - cited,
+    valid: rows.length, // demo status
+    review: 0,
+    exception: 0,
+    duplicate: 0,
   };
 }
 

@@ -6,6 +6,21 @@
    workbench shell; these are the page-specific details.
    ========================================================================== */
 
+@media (min-width: 641px) {
+  .wk-review .wk-kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.wk-records .in-tabs {
+  flex: none;
+  padding-inline: 4px;
+}
+.wk-records .in-tab span {
+  color: var(--ink-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
 /* Record table: any dataset's columns, long cells cut (full text in the title) */
 .wk-review .md-table td {
   max-width: 220px;
