@@ -18,7 +18,6 @@ function folder(node) {
   return {
     id: node.path,
     name: node.name,
-    color: '#3aa0ff',
     fileCount: node.files_count,
     types: [...new Set(filesIn(node).map((file) => fileType(file.name).toUpperCase()))],
     children: node.children.filter((child) => child.type === 'directory').map(folder),
@@ -29,8 +28,8 @@ export function countFolders(folders) {
   return folders.reduce((sum, item) => sum + (item.id === '' ? 0 : 1) + countFolders(item.children), 0);
 }
 
-export async function listByProject() {
-  return [folder(await load('tree'))];
+export async function listByProject(project) {
+  return [folder(await load('tree', project))];
 }
 
 export default { listByProject, countFolders };

@@ -1,6 +1,6 @@
 # MaxData demo
 
-Standalone webpack app for document intake and extraction review. Use the header picker to switch between EXT3 (CUC Generator Building) and SV42 (Emergency Hospital). Review lets you browse datasets, inspect source citations, and export the active dataset as CSV.
+Standalone webpack app for document intake and extraction review. Switch between EXT3 (CUC Generator Building) and SV42 (Emergency Hospital) in Intake’s project folders or Review’s header. Both pages show locations in a searchable hierarchy. Review lets you browse datasets, inspect source citations, and export the active dataset as CSV.
 
 ## Run locally
 

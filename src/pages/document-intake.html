@@ -41,14 +41,12 @@
       <span class="wk-wordmark">Max<b>Data</b></span>
     </a>
 
-    <label class="wk-project">
+    <div class="wk-project">
       <span class="wk-project__text">
         <span class="wk-project__name" id="projName"></span>
         <span class="wk-project__meta" id="projMeta"></span>
       </span>
-      <svg class="md-ic" aria-hidden="true"><use href="#i-chev-d"/></svg>
-      <select class="wk-project__select" id="bundlePicker" aria-label="Switch bundle"></select>
-    </label>
+    </div>
 
     <label class="md-search wk-search">
       <svg class="md-ic" aria-hidden="true"><use href="#i-search"/></svg>
@@ -165,7 +163,7 @@
           <table class="md-table">
             <thead>
               <tr>
-                <th>File Name</th><th>Type</th><th>Size</th><th>Status</th><th>Classification</th><th>Last Updated</th>
+                <th>Name</th><th>Type</th><th>Size</th><th>Status</th><th>Classification</th><th>Last Updated</th>
                 <th class="c-act"><span class="sr-only">Actions</span></th>
               </tr>
             </thead>
@@ -176,8 +174,13 @@
           <div class="in-thumbs" id="thumbs"></div>
         </div>
         <div class="in-panel" role="tabpanel" id="tp-locations" aria-labelledby="tb-locations" hidden>
-          <div class="wk-location-toolbar"><span>All project locations</span></div>
-          <div id="locations" aria-live="polite"></div>
+          <div class="wk-location-toolbar">
+            <label class="md-search wk-tsearch">
+              <svg class="md-ic" aria-hidden="true"><use href="#i-search"/></svg>
+              <input type="search" id="locationSearch" placeholder="Search locations…" aria-label="Search locations">
+            </label>
+          </div>
+          <div id="locations"></div>
         </div>
       </section>
     </main>

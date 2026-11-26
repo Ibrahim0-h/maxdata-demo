@@ -22,18 +22,19 @@ const BUNDLE_KEY = 'maxdata.bundle';
 
 export const bundles = manifest.bundles;
 
-// open bundle, e.g. {"id": "EXT3", "name": "CUC Generator Building", "datasets": ["tree", "assets", ...], "counts": {...}}
-// a stored id no longer in the manifest falls back to the first bundle
-export const bundle = bundles.find((item) => item.id === readStored('localStorage', BUNDLE_KEY)) || bundles[0];
+export const storedBundle = () => bundles.find((item) => item.id === readStored('localStorage', BUNDLE_KEY));
+export let bundle = storedBundle() || bundles[0];
 
-// the page reloads after this, so `bundle` stays fixed for a page's life
-export const selectBundle = (id) => writeStored('localStorage', BUNDLE_KEY, id);
+export function selectBundle(project) {
+  bundle = project;
+  writeStored('localStorage', BUNDLE_KEY, project.id);
+}
 
 const loaded = {};
 
-// one dataset of the open bundle, e.g. load('assets') -> {"source": "...", "columns": [...], "rows": [...]}
-// each JSON file is its own lazy chunk, so only what the open bundle uses is fetched
-export function load(dataset) {
-  loaded[dataset] ||= import(`../data/${bundle.id}/${dataset}.json`).then((module) => module.default);
-  return loaded[dataset];
+// One lazy chunk per bundle and dataset.
+export function load(dataset, project = bundle) {
+  const key = `${project.id}/${dataset}`;
+  loaded[key] ||= import(`../data/${key}.json`).then((module) => module.default);
+  return loaded[key];
 }

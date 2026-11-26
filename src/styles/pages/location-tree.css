@@ -1,0 +1,52 @@
+.location-tree {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px;
+}
+.location-tree--nested {
+  margin-inline-start: 16px;
+  padding: 0;
+  border-inline-start: 1px solid var(--line-100);
+}
+.location-tree__row {
+  display: flex;
+  align-items: flex-start;
+  min-height: 28px;
+}
+.location-tree__row .location-tree__toggle {
+  flex: 0 0 28px;
+}
+.location-tree__label {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-width: 0;
+  padding: 6px;
+  overflow-wrap: anywhere;
+}
+button.location-tree__label {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+button.location-tree__label:hover {
+  background: var(--row-hover);
+}
+button.location-tree__label[aria-current="true"] {
+  background: var(--accent-soft);
+}
+.location-tree__label small {
+  color: var(--ink-subtle);
+}
+.wk-toolbar [data-filter][hidden] {
+  display: none;
+}
+#bundleSwitch {
+  flex: none;
+  flex-wrap: nowrap;
+}

@@ -1,20 +1,23 @@
 import '../../styles/pages/document-intake.css';
 
 import { services } from '../../services';
-import { byId, escapeHtml, qsa, setBusy, setText } from '../shared/dom';
+import { byId, debounce, escapeHtml, qsa, setBusy, setText } from '../shared/dom';
 import { formatCount, formatEta, formatNumber } from '../shared/format';
 import { icon } from '../shared/icons';
 import { initSignOut, requireAuth } from '../shared/auth';
-import { initBundlePicker } from '../shared/bundle-picker';
+import { renderBundleHeader } from '../shared/bundle-header';
+import { renderLocationTree } from '../shared/location-tree';
 import { initTabs } from '../shared/tabs';
 import { initThemePicker } from '../shared/theme';
 
 const state = {
+  view: null,
   folders: [],
   documents: [],
   selectedFolderId: null,
   expandedFolders: new Set(),
-  scan: { scanning: false, etaSeconds: 0, result: null, folders: [] },
+  scan: null,
+  filterLocations: null,
   tabs: null,
   stopScanWatch: null,
 };
@@ -42,8 +45,8 @@ function selectedFolder() {
   return findFolder(state.selectedFolderId);
 }
 
-function folderIcon(folder, svgId) {
-  const color = escapeHtml(folder.color);
+function folderIcon(svgId) {
+  const color = '#3aa0ff';
   const id = svgId ? ` id="${svgId}"` : '';
 
   return `<svg class="in-fd__ic"${id} viewBox="0 0 36 30" aria-hidden="true">
@@ -53,36 +56,47 @@ function folderIcon(folder, svgId) {
   </svg>`;
 }
 
-function renderSummary(summary) {
-  setText(byId('kFolders'), formatNumber(summary.folderCount));
-  setText(byId('kFiles'), formatNumber(summary.totalFiles));
+function renderSummary(fileCount, folderCount) {
+  setText(byId('kFolders'), folderCount === undefined ? '—' : formatNumber(folderCount));
+  setText(byId('fdCount'), folderCount === undefined ? '' : formatCount(folderCount, 'folder'));
+  setText(byId('kFiles'), formatNumber(fileCount));
   // no classification in the demo data
   ['kClassified', 'kClassifiedPct', 'kReady', 'kReadyPct', 'kExceptions', 'kExceptionsPct', 'kEta'].forEach((id) => setText(byId(id), '—'));
 }
 
+const bundleFolder = (project) => ({ id: '', name: project.id, fileCount: project.counts.files, types: [], children: [] });
+
 function renderFolderList() {
   const list = byId('folderList');
-  const renderFolders = (folders) => folders.map((folder) => {
-    const children = folder.children;
-    const expanded = state.expandedFolders.has(folder.id);
+  const focused = list.contains(document.activeElement) ? document.activeElement.dataset : {};
+  const renderFolder = (folder, project) => {
+    const root = folder.id === '';
+    const active = project === state.view.project;
+    const expandable = root || folder.children.length > 0;
+    const expanded = active && state.expandedFolders.has(folder.id);
+    const title = root ? project.name : folder.name;
     return `
       <div role="listitem">
-        <button class="in-fd" data-folder-id="${escapeHtml(folder.id)}"
-          aria-current="${folder.id === state.selectedFolderId}"
-          ${children.length ? `aria-expanded="${expanded}"` : ''}>
-          ${folderIcon(folder)}
+        <button class="in-fd" data-folder-id="${escapeHtml(folder.id)}" data-bundle-id="${escapeHtml(project.id)}"
+          aria-current="${active && folder.id === state.selectedFolderId}"
+          ${expandable ? `aria-expanded="${expanded}"` : ''}>
+          ${folderIcon()}
           <span class="in-fd__t">
-            <b title="${escapeHtml(folder.id)}">${escapeHtml(folder.name)}</b>
-            <span>${formatCount(folder.fileCount, 'file')}</span>
+            <b title="${escapeHtml(root ? title : folder.id)}">${escapeHtml(title)}</b>
+            <span>${root ? `${escapeHtml(project.id)} · ` : ''}${formatCount(folder.fileCount, 'file')}</span>
           </span>
-          ${children.length ? icon(expanded ? 'chev-d' : 'chev-r') : ''}
+          ${expandable ? icon(expanded ? 'chev-d' : 'chev-r') : ''}
         </button>
-        ${children.length && expanded ? `<div class="in-fd__children" role="list">${renderFolders(children)}</div>` : ''}
+        ${folder.children.length && expanded ? `<div class="in-fd__children" role="list">${folder.children.map((child) => renderFolder(child, project)).join('')}</div>` : ''}
       </div>`;
-  }).join('');
+  };
 
-  list.innerHTML = renderFolders(state.folders);
-  setText(byId('fdCount'), formatCount(services.folders.countFolders(state.folders), 'folder'));
+  list.innerHTML = services.bundles.list.map((project) =>
+    renderFolder(project === state.view.project ? state.folders[0] : bundleFolder(project), project)
+  ).join('');
+  qsa('.in-fd', list).find(({ dataset }) =>
+    dataset.folderId === focused.folderId && dataset.bundleId === focused.bundleId
+  )?.focus();
   setBusy(list, false);
 }
 
@@ -90,7 +104,7 @@ function renderDetail() {
   const folder = selectedFolder();
   if (!folder) return;
 
-  byId('dtIcon').outerHTML = folderIcon(folder, 'dtIcon');
+  byId('dtIcon').outerHTML = folderIcon('dtIcon');
   setText(byId('dtTitle'), folder.id.includes('/') ? folder.id : folder.name);
   setText(byId('dtFiles'), `${formatCount(folder.fileCount, 'file')} including subfolders`);
   setText(byId('dtTypes'), folder.types.join(', '));
@@ -129,8 +143,8 @@ function renderSteps(folder) {
 
 function renderProgress() {
   const folder = selectedFolder();
-  byId('btnScan').disabled = state.scan.scanning;
-  byId('btnExtract').disabled = state.scan.scanning;
+  byId('btnScan').disabled = state.view.loading || state.scan.scanning;
+  byId('btnExtract').disabled = state.view.loading || state.scan.scanning;
 
   const snapshot = state.scan.folders.find((item) => item.id === folder.id);
   const running = snapshot && state.scan.scanning;
@@ -179,18 +193,15 @@ function renderDocuments() {
 
   const documents = state.documents;
   const queue = byId('queue');
-  setText(byId('qCount'), formatNumber(documents.length));
+  setText(byId('qCount'), formatNumber(folder.children.length + documents.length));
 
-  if (!documents.length) {
-    const message = folder.children.length
-      ? 'No files directly in this folder. Select a child folder to see its files.'
-      : 'No documents in this folder yet.';
-    queue.innerHTML = `<tr><td colspan="7" class="md-state">${message}</td></tr>`;
-    byId('thumbs').innerHTML = `<p class="md-state">${message}</p>`;
-    return;
-  }
-
-  queue.innerHTML = documents
+  const folderRows = folder.children.map((child) => `
+    <tr data-open-folder="${escapeHtml(child.id)}">
+      <td><button type="button" class="md-btn md-btn--ghost">${icon('folder')}${escapeHtml(child.name)}</button></td>
+      <td>Folder</td>
+      <td colspan="5">${formatCount(child.fileCount, 'file')}</td>
+    </tr>`).join('');
+  const fileRows = documents
     .map(
       (document) => `
       <tr>
@@ -208,6 +219,8 @@ function renderDocuments() {
       </tr>`
     )
     .join('');
+  const message = state.view.loading ? 'Loading files…' : 'No documents in this folder yet.';
+  queue.innerHTML = (folderRows + fileRows) || `<tr><td colspan="7" class="md-state">${message}</td></tr>`;
 
   byId('thumbs').innerHTML = documents
     .map(
@@ -223,55 +236,72 @@ function renderDocuments() {
       )}</span>${escapeHtml(document.name)}</div>
       </div>`
     )
-    .join('');
-}
-
-async function loadLocations() {
-  const container = byId('locations');
-  const locations = await services.locations.list();
-  setText(byId('locationCount'), formatNumber(locations.length));
-  const ids = new Set(locations.map((location) => location.id));
-  const children = new Map();
-  for (const location of locations) {
-    const parent = ids.has(location.parent) ? location.parent : null;
-    if (!children.has(parent)) children.set(parent, []);
-    children.get(parent).push(location);
-  }
-  const render = (parent) => `<ul class="wk-locations">${(children.get(parent) || []).map((location) => {
-    const label = `<b>${escapeHtml(location.id)}</b>${location.description ? ` · ${escapeHtml(location.description)}` : ''}<small>${escapeHtml(location.location_code)}</small>`;
-    return `<li class="wk-location">${children.has(location.id)
-      ? `<details open><summary>${label}</summary>${render(location.id)}</details>`
-      : label}</li>`;
-  }).join('')}</ul>`;
-  container.innerHTML = locations.length ? render(null) : '<p class="md-state">No locations for this bundle yet.</p>';
-}
-
-// expand the folder's parents in the tree, then select it
-async function revealFolder(folder) {
-  const parts = folder.id.split('/');
-  state.expandedFolders.add('');
-  parts.forEach((_, index) => state.expandedFolders.add(parts.slice(0, index + 1).join('/')));
-  await selectFolder(folder.id);
+    .join('') || `<p class="md-state">${message}</p>`;
 }
 
 /* --------------------------------------------------------------------------
    Data loading
    -------------------------------------------------------------------------- */
 async function loadDocuments(folderId) {
-  const documents = await services.documents.listByFolder(folderId);
-  if (state.selectedFolderId !== folderId) return;
+  const view = state.view;
+  const documents = await services.documents.listByFolder(folderId, view.project);
+  if (state.view !== view || state.selectedFolderId !== folderId) return;
   state.documents = documents;
   renderDocuments();
 }
 
-async function selectFolder(folderId) {
+async function selectFolder(folderId, expand = true) {
   state.selectedFolderId = folderId;
-  state.expandedFolders.add(folderId);
+  if (expand) {
+    const parts = folderId.split('/');
+    state.expandedFolders.add('');
+    parts.forEach((_, index) => state.expandedFolders.add(parts.slice(0, index + 1).join('/')));
+  }
   state.documents = [];
 
   renderFolderList();
   renderDetail();
   await loadDocuments(folderId);
+}
+
+async function openBundle(project, restoreScan = false) {
+  if (state.view?.project === project) return;
+  const view = { project, loading: true };
+  state.view = view;
+  services.bundles.select(project);
+  state.stopScanWatch?.();
+  state.stopScanWatch = null;
+  state.scan = { scanning: false, folders: [] };
+  state.folders = [bundleFolder(project)];
+  state.selectedFolderId = '';
+  state.expandedFolders.clear();
+  state.documents = [];
+  state.filterLocations = null;
+  byId('locationSearch').value = '';
+  const locations = byId('locations');
+  locations.innerHTML = '<p class="md-state">Loading locations…</p>';
+  setText(byId('locationCount'), formatNumber(project.counts.locations));
+  renderBundleHeader(project);
+  renderSummary(project.counts.files);
+  renderFolderList();
+  renderDetail();
+
+  const [folders, scan, rows] = await Promise.all([
+    services.folders.listByProject(project),
+    services.intake.getScanStatus(project),
+    services.locations.list(project),
+  ]);
+  if (state.view !== view) return;
+
+  view.loading = false;
+  state.folders = folders;
+  state.scan = scan;
+  state.filterLocations = renderLocationTree(locations, rows);
+  if (byId('locationSearch').value) state.filterLocations(byId('locationSearch').value);
+  renderSummary(project.counts.files, services.folders.countFolders(folders));
+  const folderId = restoreScan ? findFolder(scan.folders[0]?.id)?.id || '' : '';
+  await selectFolder(folderId, !restoreScan || Boolean(folderId));
+  if (state.view === view && scan.scanning) startWatchingScan();
 }
 
 /* --------------------------------------------------------------------------
@@ -296,11 +326,14 @@ function startWatchingScan() {
 
 // start = the folder scan or one file's; both report on the selected folder
 async function runScan(start) {
+  const view = state.view;
   const folder = selectedFolder();
   if (!folder) return;
 
-  await handleScanStatus(await start(folder));
-  startWatchingScan();
+  const status = await start(folder);
+  if (state.view !== view) return;
+  await handleScanStatus(status);
+  if (state.view === view) startWatchingScan();
 }
 
 /* --------------------------------------------------------------------------
@@ -313,20 +346,20 @@ function wireEvents() {
     const button = event.target.closest('.in-fd');
     if (!button) return;
 
-    const { folderId } = button.dataset;
+    const { bundleId, folderId } = button.dataset;
+    if (bundleId !== state.view.project.id) {
+      openBundle(services.bundles.list.find((project) => project.id === bundleId));
+      return;
+    }
+    if (state.view.loading) return;
     if (folderId === state.selectedFolderId) {
+      if (!button.hasAttribute('aria-expanded')) return;
       if (state.expandedFolders.has(folderId)) state.expandedFolders.delete(folderId);
       else state.expandedFolders.add(folderId);
       renderFolderList();
-      Array.from(byId('folderList').querySelectorAll('.in-fd'))
-        .find((item) => item.dataset.folderId === folderId)?.focus();
       return;
     }
-    selectFolder(folderId).then(() => {
-      const current = Array.from(byId('folderList').querySelectorAll('.in-fd'))
-        .find((item) => item.dataset.folderId === folderId);
-      if (current) current.focus();
-    });
+    selectFolder(folderId);
   });
 
   byId('btnClassify').addEventListener('click', () => {
@@ -336,6 +369,11 @@ function wireEvents() {
   byId('btnScan').addEventListener('click', () => runScan((folder) => services.intake.startFolderScan(folder.id)));
 
   byId('queue').addEventListener('click', (event) => {
+    const folder = event.target.closest('[data-open-folder]');
+    if (folder) {
+      selectFolder(folder.dataset.openFolder);
+      return;
+    }
     const button = event.target.closest('[data-extract-file]');
     if (button) runScan((folder) => services.intake.startFileScan(folder.id, button.dataset.extractFile));
   });
@@ -343,6 +381,9 @@ function wireEvents() {
   byId('btnExtract').addEventListener('click', () => {
     window.location.href = 'extraction-review.html';
   });
+
+  const search = byId('locationSearch');
+  search.addEventListener('input', debounce(() => state.filterLocations?.(search.value)));
 }
 
 /* --------------------------------------------------------------------------
@@ -352,24 +393,12 @@ async function init() {
   if (!requireAuth()) return;
   initThemePicker();
   initSignOut();
-  initBundlePicker();
   wireEvents();
-  loadLocations();
-
-  const [summary, folders, scan] = await Promise.all([
-    services.intake.getSummary(),
-    services.folders.listByProject(),
-    services.intake.getScanStatus(),
-  ]);
-
-  renderSummary(summary);
-  state.folders = folders;
-  state.scan = scan;
-
-  // back from Review or a reload: open the run's folder, where its progress shows
-  await revealFolder(findFolder(scan.folders[0]?.id) || folders[0]);
-
-  if (scan.scanning) startWatchingScan();
+  window.addEventListener('pageshow', (event) => {
+    const project = event.persisted && services.bundles.stored();
+    if (project) openBundle(project, true);
+  });
+  await openBundle(services.bundles.current, true);
 }
 
 init();

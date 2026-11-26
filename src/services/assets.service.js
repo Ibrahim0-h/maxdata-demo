@@ -33,12 +33,13 @@ export async function importToMaximo(ids) {
  * Review report download descriptor: { fileName, mimeType, content }, a CSV of the rows the table shows.
  */
 export async function exportReviewReport(filters = {}, dataset = 'assets') {
+  const bundleId = bundle.id;
   const { columns, items } = await list(filters, dataset);
   const rows = [columns.map((column) => column.label), ...items.map((row) => columns.map((column) => row[column.key]))];
   const csv = rows.map((row) => row.map((value) => `"${String(value ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
 
   return {
-    fileName: `MaxData_${bundle.id}_${dataset}.csv`,
+    fileName: `MaxData_${bundleId}_${dataset}.csv`,
     mimeType: 'text/csv;charset=utf-8',
     content: `\uFEFF${csv}`, // BOM, so Excel reads UTF-8 (Arabic file names)
   };

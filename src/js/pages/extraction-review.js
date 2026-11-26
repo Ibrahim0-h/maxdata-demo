@@ -6,7 +6,8 @@ import { byId, debounce, escapeHtml, qs, qsa, setBusy, setText } from '../shared
 import { formatNumber } from '../shared/format';
 import { icon } from '../shared/icons';
 import { initSignOut, requireAuth } from '../shared/auth';
-import { initBundlePicker } from '../shared/bundle-picker';
+import { renderBundleHeader } from '../shared/bundle-header';
+import { renderLocationTree } from '../shared/location-tree';
 import { initThemePicker } from '../shared/theme';
 
 const datasetLabels = {
@@ -16,16 +17,17 @@ const datasetLabels = {
   spareparts: 'Spare Parts',
   classes: 'Classes',
 };
-const bundle = services.bundles.current;
-const datasets = Object.keys(datasetLabels).filter((dataset) => bundle.datasets.includes(dataset));
-const datasetKey = `maxdata.review.${bundle.id}`;
+const datasetKey = (project) => `maxdata.review.${project.id}`;
 
 const state = {
+  project: null,
   dataset: null,
+  datasetVersion: 0,
   columns: [],
   rows: [],
   filter: 'all',
   search: '',
+  filterLocations: null,
   selectedRowId: null,
   selectedIds: new Set(),
 };
@@ -40,11 +42,11 @@ function renderSummary(counts = {}) {
   });
 }
 
-function renderTabs() {
+function renderTabs(project, datasets) {
   const tablist = byId('datasetTabs');
   tablist.innerHTML = datasets.map((dataset) => `
     <button type="button" class="in-tab" role="tab" id="tab-${dataset}" data-dataset="${dataset}"
-      aria-controls="datasetPanel">${datasetLabels[dataset]} <span>(${formatNumber(bundle.counts[dataset])})</span></button>
+      aria-controls="datasetPanel">${datasetLabels[dataset]} <span>(${formatNumber(project.counts[dataset])})</span></button>
   `).join('');
 
   const tabs = qsa('[role="tab"]', tablist);
@@ -168,7 +170,9 @@ function flashButton(button, label) {
 async function openDataset(dataset) {
   if (state.dataset === dataset) return;
   state.dataset = dataset;
-  writeStored('localStorage', datasetKey, dataset);
+  const version = ++state.datasetVersion;
+  const isLocations = dataset === 'locations';
+  writeStored('localStorage', datasetKey(state.project), dataset);
 
   qsa('#datasetTabs [role="tab"]').forEach((tab) => {
     const selected = tab.dataset.dataset === dataset;
@@ -187,11 +191,19 @@ async function openDataset(dataset) {
   search.setAttribute('aria-label', searchLabel);
   state.search = '';
   state.filter = 'all';
-  qsa('[data-filter]').forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.filter === 'all')));
+  state.filterLocations = null;
+  qsa('[data-filter]').forEach((chip) => {
+    chip.hidden = isLocations;
+    chip.setAttribute('aria-pressed', String(chip.dataset.filter === 'all'));
+  });
   state.selectedIds.clear();
   state.selectedRowId = null;
   state.columns = [];
   state.rows = [];
+  byId('recordsTable').hidden = isLocations;
+  const locationRows = byId('locationRows');
+  locationRows.hidden = !isLocations;
+  locationRows.innerHTML = isLocations ? '<p class="md-state">Loading locations…</p>' : '';
   byId('assetRows').innerHTML = '<tr><td colspan="2" class="md-state">Loading records…</td></tr>';
   renderHead();
   updateSelectAll();
@@ -200,18 +212,30 @@ async function openDataset(dataset) {
   renderSummary();
 
   const summary = await services.extraction.getReviewSummary(dataset);
-  if (dataset !== state.dataset) return;
+  if (version !== state.datasetVersion) return;
   renderSummary(summary);
-  await loadRows(true);
+  if (isLocations) {
+    const locations = await services.locations.list();
+    if (version !== state.datasetVersion) return;
+    state.rows = locations;
+    state.filterLocations = renderLocationTree(locationRows, locations, (row) => {
+      state.selectedIds.clear();
+      state.selectedIds.add(row.id);
+      loadRowDetail(row.id);
+    });
+    if (state.search) state.rows = state.filterLocations(state.search);
+  } else {
+    await loadRows(true);
+  }
 }
 
 async function loadRows(selectFirst = false) {
-  const { dataset, filter, search } = state;
+  const { dataset, datasetVersion, filter, search } = state;
   const tbody = byId('assetRows');
   setBusy(tbody, true);
 
   const { columns, items } = await services.assets.list({ status: filter, search }, dataset);
-  if (dataset !== state.dataset || filter !== state.filter || search !== state.search) return;
+  if (datasetVersion !== state.datasetVersion || filter !== state.filter || search !== state.search) return;
   state.columns = columns;
   state.rows = items;
   renderHead();
@@ -221,7 +245,7 @@ async function loadRows(selectFirst = false) {
 }
 
 async function loadRowDetail(id) {
-  const { dataset } = state;
+  const { dataset, datasetVersion } = state;
   state.selectedRowId = id;
 
   const [fields, document] = await Promise.all([
@@ -229,7 +253,7 @@ async function loadRowDetail(id) {
     services.extraction.getSourceDocument(id, dataset),
   ]);
 
-  if (dataset !== state.dataset || state.selectedRowId !== id) return;
+  if (datasetVersion !== state.datasetVersion || state.selectedRowId !== id) return;
 
   renderExtracted(fields);
   renderSourceDocument(document);
@@ -291,6 +315,11 @@ async function handleExportReport() {
    Events
    -------------------------------------------------------------------------- */
 function wireEvents() {
+  byId('bundleSwitch').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-bundle-id]');
+    if (button) openBundle(services.bundles.list.find((project) => project.id === button.dataset.bundleId));
+  });
+
   byId('assetRows').addEventListener('click', async (event) => {
     const tr = event.target.closest('tr[data-row-id]');
     if (!tr) return;
@@ -363,8 +392,12 @@ function wireEvents() {
       const search = byId('assetSearch').value.trim();
       if (search === state.search) return;
       state.search = search;
-      state.selectedIds.clear();
-      loadRows();
+      if (state.dataset === 'locations') {
+        if (state.filterLocations) state.rows = state.filterLocations(search);
+      } else {
+        state.selectedIds.clear();
+        loadRows();
+      }
     }, 250)
   );
 
@@ -375,16 +408,37 @@ function wireEvents() {
 /* --------------------------------------------------------------------------
    Bootstrap
    -------------------------------------------------------------------------- */
+function openBundle(project) {
+  if (project === state.project) return;
+  const previous = state.dataset;
+  state.project = project;
+  state.dataset = null;
+  services.bundles.select(project);
+  renderBundleHeader(project);
+  qsa('#bundleSwitch button').forEach((button) =>
+    button.setAttribute('aria-pressed', String(button.dataset.bundleId === project.id))
+  );
+
+  const datasets = Object.keys(datasetLabels).filter((dataset) => project.datasets.includes(dataset));
+  renderTabs(project, datasets);
+  const stored = readStored('localStorage', datasetKey(project));
+  return openDataset([previous, stored].find((dataset) => datasets.includes(dataset)) || datasets[0]);
+}
+
 async function init() {
   if (!requireAuth()) return;
   initThemePicker();
   initSignOut();
-  initBundlePicker();
-  renderTabs();
+  byId('bundleSwitch').innerHTML = services.bundles.list.map((project) => `
+    <button class="md-chip" type="button" data-bundle-id="${escapeHtml(project.id)}"
+      aria-label="${escapeHtml(`${project.id} · ${project.name}`)}">${escapeHtml(project.id)}</button>
+  `).join('');
   wireEvents();
-
-  const stored = readStored('localStorage', datasetKey);
-  await openDataset(datasets.includes(stored) ? stored : datasets[0]);
+  window.addEventListener('pageshow', (event) => {
+    const project = event.persisted && services.bundles.stored();
+    if (project) openBundle(project);
+  });
+  await openBundle(services.bundles.current);
 }
 
 init();

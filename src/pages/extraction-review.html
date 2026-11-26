@@ -41,14 +41,13 @@
       <span class="wk-wordmark">Max<b>Data</b></span>
     </a>
 
-    <label class="wk-project">
+    <div class="wk-project">
       <span class="wk-project__text">
         <span class="wk-project__name" id="projName"></span>
         <span class="wk-project__meta" id="projMeta"></span>
       </span>
-      <svg class="md-ic" aria-hidden="true"><use href="#i-chev-d"/></svg>
-      <select class="wk-project__select" id="bundlePicker" aria-label="Switch bundle"></select>
-    </label>
+      <div class="md-chips" id="bundleSwitch" role="group" aria-label="Switch bundle"></div>
+    </div>
 
     <label class="md-search wk-search">
       <svg class="md-ic" aria-hidden="true"><use href="#i-search"/></svg>
@@ -135,7 +134,7 @@
       </div>
 
       <div class="md-table-wrap wk-tablecard" role="tabpanel" id="datasetPanel">
-        <table class="md-table">
+        <table class="md-table" id="recordsTable">
           <thead>
             <tr>
               <th class="c-check"><input type="checkbox" class="md-check" id="selectAll" aria-label="Select all"></th>
@@ -146,6 +145,7 @@
             <tr><td colspan="2" class="md-state">Loading records…</td></tr>
           </tbody>
         </table>
+        <div id="locationRows" hidden></div>
       </div>
     </section>
 
