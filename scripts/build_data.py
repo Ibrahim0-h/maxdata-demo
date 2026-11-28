@@ -12,7 +12,7 @@ from openpyxl import load_workbook
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/raw"
 OUTPUT = ROOT / "src/data"
-EXT3_EXTRACTS = "ext3_bundle_extractions.xlsx"
+EXT3_EXTRACTS = "ext3_extractions_with_attributes.xlsx"
 EXT3_PARTS = "cuc_spare_parts_list.xlsx"
 EXT3_PLANS = "JobPlans_PM.xlsx"
 SV42_ASSETS = "equipments_extracted.csv"
@@ -160,7 +160,11 @@ def ext3_datasets():
     spareparts, = xlsx_rows(EXT3_PARTS, "spare_parts")
 
     # Two rows contain citations only.
-    assets = [row for row in assets if row["asset_id"] is not None]
+    # Header "attribute values" -> attribute_values.
+    assets = [
+        {key.replace(" ", "_"): value for key, value in row.items()}
+        for row in assets if row["asset_id"] is not None
+    ]
     for row in assets:
         if re.fullmatch(r"1150R1-[\w-]+", row["source_doc"] or ""):
             row["source_doc"] += ".pdf"

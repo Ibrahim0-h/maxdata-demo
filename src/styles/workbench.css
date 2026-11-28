@@ -1088,6 +1088,28 @@ a.wk-rail__item:hover {
   color: var(--warn);
   font: 600 14px/20px var(--font);
 }
+.wk-attrs {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 14px;
+  margin: 4px 0 0;
+}
+.wk-attrs dt {
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 20px;
+  text-transform: capitalize;
+}
+.wk-attrs dd {
+  margin: 0;
+  font: 600 14px/20px var(--font);
+  unicode-bidi: plaintext;
+}
+.wk-attrs dd.is-blank {
+  color: var(--ink-3);
+  font-weight: 400;
+  font-style: italic;
+}
 .wk-field__missing .md-ic {
   width: 15px;
   height: 15px;

@@ -10,11 +10,11 @@ from pathlib import Path, PurePosixPath
 OUTPUT = Path(__file__).resolve().parents[1] / "src/data"
 SOURCES = {
     "EXT3": {
-        "assets": "ext3_bundle_extractions.xlsx#assets",
+        "assets": "ext3_extractions_with_attributes.xlsx#assets",
         "locations": "ext3_locations.json",
         "jobplans": "JobPlans_PM.xlsx#JobTask",
         "spareparts": "cuc_spare_parts_list.xlsx#spare_parts",
-        "classes": "ext3_bundle_extractions.xlsx#classes",
+        "classes": "ext3_extractions_with_attributes.xlsx#classes",
     },
     "SV42": {
         "assets": "equipments_extracted.csv",

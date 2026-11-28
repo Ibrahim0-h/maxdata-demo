@@ -106,6 +106,19 @@ function renderRows() {
   updateSelectAll();
 }
 
+// "pump_type: fuel; flow: not specified" -> one row per attribute; blanks muted
+function attributeList(text) {
+  const rows = String(text)
+    .split(';')
+    .map((pair) => pair.split(/:(.*)/s).map((part) => (part || '').trim()))
+    .filter(([name]) => name)
+    .map(([name, value]) => {
+      const blank = !value || value === '—' || value === 'not specified';
+      return `<dt>${escapeHtml(name.replace(/_/g, ' '))}</dt><dd${blank ? ' class="is-blank"' : ''}>${escapeHtml(blank ? 'not specified' : value)}</dd>`;
+    });
+  return `<dl class="wk-attrs">${rows.join('')}</dl>`;
+}
+
 function renderExtracted(fields = []) {
   const wrap = byId('extractedRows');
   if (!fields.length) {
@@ -116,7 +129,9 @@ function renderExtracted(fields = []) {
   wrap.innerHTML = fields
     .map((field) => {
       const found = field.value !== null && field.value !== undefined && field.value !== '';
-      const valueCell = found
+      const valueCell = found && field.key === 'attribute_values'
+        ? attributeList(field.value)
+        : found
         ? `<input class="md-cell-input wk-field__input" type="text" value="${escapeHtml(field.value)}" aria-label="${escapeHtml(field.field)}" readonly>`
         : `<span class="wk-field__missing">${icon('alert')}Not found</span>`;
 
