@@ -251,7 +251,8 @@ async function loadRows(selectFirst = false) {
 
   const { columns, items } = await services.assets.list({ status: filter, search }, dataset);
   if (datasetVersion !== state.datasetVersion || filter !== state.filter || search !== state.search) return;
-  state.columns = columns;
+  // attribute values: inspector panel only, too long for a cell
+  state.columns = columns.filter((column) => column.key !== 'attribute_values');
   state.rows = items;
   renderHead();
   renderRows();
