@@ -933,101 +933,6 @@ a.wk-rail__item:hover {
   min-height: 0;
 }
 
-/* Source viewer */
-.wk-viewer {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  height: 270px;
-  min-height: 0;
-  overflow: hidden;
-  border: 1px solid var(--rule-2);
-  border-radius: var(--r-2);
-  background: var(--paper);
-}
-.wk-viewer__bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 10px;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--rule);
-}
-.wk-viewer__bar b {
-  flex: 1;
-  min-width: 120px;
-  overflow: hidden;
-  font: 600 13.5px/18px var(--font);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  unicode-bidi: plaintext;
-  text-align: left;
-}
-.wk-viewer__page {
-  color: var(--ink-3);
-  font-size: 12.5px;
-  white-space: nowrap;
-}
-.wk-viewer__tools {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-.wk-hl {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--ink-2);
-  font-size: 13px;
-  white-space: nowrap;
-}
-.pg-pager {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-}
-.pg-pager .md-btn {
-  width: 28px;
-  height: 28px;
-}
-.pg-pager .md-ic {
-  width: 16px;
-  height: 16px;
-}
-.wk-pdf {
-  flex: none;
-  padding: 3px 5px;
-  border-radius: 2px;
-  background: #b42318;
-  color: #ffffff;
-  font: 700 semi-condensed 11px/1 var(--font);
-}
-/* The page itself: a sheet on the desk, citation set like a note on it */
-.pg-doc {
-  display: grid;
-  flex: 1;
-  place-items: center;
-  min-height: 0;
-  padding: 14px 18px;
-  overflow: auto;
-  background: var(--desk);
-}
-.pg-doc .md-state {
-  width: 100%;
-  max-width: 320px;
-  margin: 0;
-  padding: 18px 18px 22px;
-  border-radius: 2px;
-  background: var(--sheet);
-  box-shadow: 0 1px 2px rgba(27, 34, 43, 0.12), 0 6px 18px rgba(27, 34, 43, 0.12);
-  color: #434d59;
-  font-size: 13px;
-  line-height: 19px;
-  overflow-wrap: anywhere;
-}
-
 /* Inspector: a data sheet, label over value, ruled */
 .wk-inspector {
   display: flex;
@@ -1228,12 +1133,7 @@ a.wk-rail__item:hover {
     overflow-y: auto;
   }
   .wk-side {
-    flex-direction: row;
     height: 360px;
-  }
-  .wk-viewer {
-    width: 45%;
-    height: auto;
   }
 }
 
@@ -1285,11 +1185,6 @@ a.wk-rail__item:hover {
     grid-template-columns: 1fr 1fr;
   }
   .wk-side {
-    flex-direction: column;
-    height: auto;
-  }
-  .wk-viewer {
-    width: auto;
-    height: 260px;
+    height: 420px;
   }
 }

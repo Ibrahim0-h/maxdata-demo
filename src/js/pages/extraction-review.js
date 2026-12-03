@@ -146,22 +146,6 @@ function renderExtracted(fields = []) {
     .join('');
 }
 
-// no PDFs ship with the demo: the viewer names the file and page instead of showing them
-function renderSourceDocument(document) {
-  const { fileName, page = null, path } = document || {};
-  byId('docType').hidden = !/\.pdf$/i.test(fileName || '');
-  setText(byId('docFileName'), fileName || 'Source document');
-  setText(byId('docPageLabel'), page === null ? '' : `p.${page}`);
-  setText(byId('docPageCount'), page === null ? '' : `Page ${page}`);
-  let preview = 'Select a record to see its source document.';
-  if (document) {
-    preview = fileName
-      ? `Preview not included in the demo. Source: ${path || fileName}${page === null ? '' : `, page ${page}`}.`
-      : 'This record cites no source document.';
-  }
-  setText(byId('docPreview'), preview);
-}
-
 function updateSelectAll() {
   const checkboxes = qsa('#assetRows tr[data-row-id] .md-check');
   const selectAll = byId('selectAll');
@@ -223,7 +207,6 @@ async function openDataset(dataset) {
   renderHead();
   updateSelectAll();
   renderExtracted();
-  renderSourceDocument();
   renderSummary();
 
   const summary = await services.extraction.getReviewSummary(dataset);
@@ -264,15 +247,11 @@ async function loadRowDetail(id) {
   const { dataset, datasetVersion } = state;
   state.selectedRowId = id;
 
-  const [fields, document] = await Promise.all([
-    services.extraction.getExtractedValues(id, dataset),
-    services.extraction.getSourceDocument(id, dataset),
-  ]);
+  const fields = await services.extraction.getExtractedValues(id, dataset);
 
   if (datasetVersion !== state.datasetVersion || state.selectedRowId !== id) return;
 
   renderExtracted(fields);
-  renderSourceDocument(document);
 }
 
 function findRow(id) {
