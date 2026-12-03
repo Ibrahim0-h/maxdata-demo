@@ -1,7 +1,8 @@
 /* ==========================================================================
    MaxData tokens
 
-   Three palettes fill one contract; `data-theme` on <html> picks one
+   Seven palettes (the MaxData frontend's) fill one contract; `data-theme`
+   on <html> picks one
    (src/js/shared/theme.js owns the list, the inline boot script in each page
    applies the stored choice before first paint).
 
@@ -20,16 +21,16 @@
      table      --head-bg --head-rule --row-h --cell-px
      type/shape --font --font-code --r-1..3 --mark-shape
 
-   Paper / Graphite: yellow means one thing, current or selected; status
-   never uses it. Maximo: a Carbon look (grey layers, blue, square).
+   Each theme block sets the frontend's palette (--bg-*, --line-*, --brand-*,
+   status hues); the mapping block below turns it into this contract.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
    Shared defaults; aliases resolve against the active palette
    -------------------------------------------------------------------------- */
 :root {
-  --font: "Archivo", "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif;
-  --font-code: var(--font);
+  --font: "Barlow", "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  --font-code: "Barlow Semi Condensed", "Barlow", "Noto Sans Arabic", "Segoe UI", sans-serif;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -63,169 +64,310 @@
 }
 
 /* --------------------------------------------------------------------------
-   Paper — drafting paper on a grey desk (default)
+   1. MaxData Blue — the product default (marine surfaces, electric blue)
    -------------------------------------------------------------------------- */
 :root,
-[data-theme="light"] {
-  color-scheme: light;
+[data-theme="blue"] {
+  color-scheme: dark;
 
-  --desk: #e3e6e9;
-  --paper: #ffffff;
-  --paper-2: #f3f5f6;
-  --paper-3: #eaedf0;
+  --bg-900: #040b1c;
+  --bg-800: #071530;
+  --bg-700: #0a1c3c;
+  --bg-600: #0f2652;
 
-  --rule: #dfe3e7;
-  --rule-2: #c7cdd3;
-  --rule-3: #858e98;
+  --line-100: #15305c;
+  --line-200: #3169bb;
 
-  --ink: #1b222b;
-  --ink-2: #434d59;
-  --ink-3: #5b6571;
+  --ink: #eaf2ff;
+  --ink-muted: #9db2d4;
+  --ink-subtle: #7a92b8;
 
-  --primary: #1b222b;
-  --primary-hover: #36404c;
+  --brand-400: #38b6ff;
+  --brand-500: #1580e8;
+  --brand-600: #0f6fd1;
+  --accent: #3cc8ff;
+
+  --success: #2fd46b;
+  --warning: #f5b423;
+  --danger: #ff5a66;
+  --violet: #b48cff;
+
+  --on-fill: #03150a;
   --on-primary: #ffffff;
+  --knob: #ffffff;
+  --check-tick: #04213a;
 
-  --mark: #ffe14d;
-  --mark-soft: #fff3ad;
-  --mark-ink: #1b222b;
-
-  --ok: #16703c;
-  --ok-soft: #e2f2e7;
-  --warn: #a04604;
-  --warn-soft: #fcebdb;
-  --bad: #b3241a;
-  --bad-soft: #fce8e6;
-  --dup: #5a3cc2;
-  --dup-soft: #eeeafb;
-
-  --pop-shadow: 0 14px 36px rgba(27, 34, 43, 0.18), 0 2px 6px rgba(27, 34, 43, 0.08);
-  --sheet: #ffffff;
+  --thumb-paper: #e9edf2;
 }
 
 /* --------------------------------------------------------------------------
-   Graphite — chalk on a graphite board
+   2. Graphite & Amber — industrial control panel, warm accent
    -------------------------------------------------------------------------- */
-[data-theme="dark"] {
+[data-theme="graphite"] {
   color-scheme: dark;
 
-  --desk: #1d2024;
-  --paper: #262a2f;
-  --paper-2: #2d3237;
-  --paper-3: #353b41;
+  --bg-900: #0b0d10;
+  --bg-800: #14171c;
+  --bg-700: #1c2026;
+  --bg-600: #262b33;
 
-  --rule: #363c43;
-  --rule-2: #474e56;
-  --rule-3: #78818b;
+  --line-100: #2c333d;
+  --line-200: #4a5462;
 
-  --ink: #eef0f2;
-  --ink-2: #c5cbd2;
-  --ink-3: #a4acb5;
+  --ink: #f3f5f8;
+  --ink-muted: #a9b3c0;
+  --ink-subtle: #808b99;
 
-  --primary: #eef0f2;
-  --primary-hover: #ffffff;
-  --on-primary: #1b222b;
+  --brand-400: #f5a524;
+  --brand-500: #e0940f;
+  --brand-600: #cf8209;
+  --accent: #ffc14d;
 
-  --mark: #ffe14d;
-  --mark-soft: color-mix(in srgb, #ffe14d 17%, #262a2f);
-  --mark-ink: #1b222b;
+  --success: #3ddc84;
+  --warning: #ffb020;
+  --danger: #ff5f5f;
+  --violet: #c4a0ff;
 
-  --ok: #67cf93;
-  --ok-soft: color-mix(in srgb, #67cf93 14%, transparent);
-  --warn: #f3a35c;
-  --warn-soft: color-mix(in srgb, #f3a35c 14%, transparent);
-  --bad: #ff8f85;
-  --bad-soft: color-mix(in srgb, #ff8f85 14%, transparent);
-  --dup: #bba7ff;
-  --dup-soft: color-mix(in srgb, #bba7ff 15%, transparent);
+  --on-fill: #1a1204;
+  --on-primary: #1b1203;
+  --knob: #ffffff;
+  --check-tick: #1b1203;
+
+  --thumb-paper: #e9edf2;
+}
+
+/* --------------------------------------------------------------------------
+   3. Carbon Dark — IBM Carbon gray-100, Maximo-native
+   -------------------------------------------------------------------------- */
+[data-theme="carbon"] {
+  color-scheme: dark;
+
+  --bg-900: #0d0d0d;
+  --bg-800: #161616;
+  --bg-700: #1f1f1f;
+  --bg-600: #262626;
+
+  --line-100: #333333;
+  --line-200: #525252;
+
+  --ink: #f4f4f4;
+  --ink-muted: #c6c6c6;
+  --ink-subtle: #8d8d8d;
+
+  --brand-400: #4589ff;
+  --brand-500: #0f62fe;
+  --brand-600: #0043ce;
+  --accent: #78a9ff;
+
+  --success: #42be65;
+  --warning: #f1c21b;
+  --danger: #fa4d56;
+  --violet: #be95ff;
+
+  --on-fill: #04140a;
+  --on-primary: #ffffff;
+  --knob: #ffffff;
+  --check-tick: #0d0d0d;
+
+  --thumb-paper: #e9edf2;
+}
+
+/* --------------------------------------------------------------------------
+   4. Control Room Teal — operations-room green over deep slate
+   -------------------------------------------------------------------------- */
+[data-theme="teal"] {
+  color-scheme: dark;
+
+  --bg-900: #04120f;
+  --bg-800: #071a16;
+  --bg-700: #0b241e;
+  --bg-600: #103129;
+
+  --line-100: #17403a;
+  --line-200: #2f6f61;
+
+  --ink: #e8fbf4;
+  --ink-muted: #9ec9bd;
+  --ink-subtle: #77a396;
+
+  --brand-400: #34d399;
+  --brand-500: #10b981;
+  --brand-600: #0c7f5b;
+  --accent: #5eead4;
+
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+  --violet: #a5b4fc;
+
+  --on-fill: #04170d;
+  --on-primary: #ffffff;
+  --knob: #ffffff;
+  --check-tick: #04231a;
+
+  --thumb-paper: #e9edf2;
+}
+
+/* --------------------------------------------------------------------------
+   5. Violet Ink — deep indigo, product/analytics feel
+   -------------------------------------------------------------------------- */
+[data-theme="violet"] {
+  color-scheme: dark;
+
+  --bg-900: #08061a;
+  --bg-800: #0e0b26;
+  --bg-700: #161034;
+  --bg-600: #1f1646;
+
+  --line-100: #2a2058;
+  --line-200: #4d3d93;
+
+  --ink: #f0ecff;
+  --ink-muted: #b4a9d9;
+  --ink-subtle: #8d80b8;
+
+  --brand-400: #a78bfa;
+  --brand-500: #8b5cf6;
+  --brand-600: #6d28d9;
+  --accent: #c4b5fd;
+
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+  --violet: #d8b4fe;
+
+  --on-fill: #08130d;
+  --on-primary: #ffffff;
+  --knob: #ffffff;
+  --check-tick: #140a2b;
+
+  --thumb-paper: #e9edf2;
+}
+
+/* --------------------------------------------------------------------------
+   6. Daylight — light theme for bright rooms and projectors
+   -------------------------------------------------------------------------- */
+[data-theme="daylight"] {
+  color-scheme: light;
+
+  --bg-900: #eef2f7;
+  --bg-800: #ffffff;
+  --bg-700: #ffffff;
+  --bg-600: #e8edf5;
+
+  --line-100: #d8e0ea;
+  --line-200: #bcc8d8;
+
+  --ink: #0e1a2b;
+  --ink-muted: #46586f;
+  --ink-subtle: #5b6e84;
+
+  --brand-400: #0b64c2;
+  --brand-500: #0a55a8;
+  --brand-600: #0d5cb8;
+  --accent: #0a6bc4;
+
+  --success: #0f7a3f;
+  --warning: #8a5a00;
+  --danger: #b3202b;
+  --violet: #5b3bc0;
+
+  --on-fill: #ffffff;
+  --on-primary: #ffffff;
+  --knob: #ffffff;
+  --check-tick: #ffffff;
+
+  --thumb-paper: #f7f9fc;
+
+}
+
+/* --------------------------------------------------------------------------
+   7. High Contrast — WCAG-AAA black/yellow, no glow
+   -------------------------------------------------------------------------- */
+[data-theme="contrast"] {
+  color-scheme: dark;
+
+  --bg-900: #000000;
+  --bg-800: #0a0a0a;
+  --bg-700: #141414;
+  --bg-600: #1c1c1c;
+
+  --line-100: #4d4d4d;
+  --line-200: #9a9a9a;
+
+  --ink: #ffffff;
+  --ink-muted: #e8e8e8;
+  --ink-subtle: #c9c9c9;
+
+  --brand-400: #ffd400;
+  --brand-500: #ffe14d;
+  --brand-600: #ffd400;
+  --accent: #ffee66;
+
+  --success: #33ff99;
+  --warning: #ffd400;
+  --danger: #ff7a7a;
+  --violet: #d9b3ff;
+
+  --on-fill: #000000;
+  --on-primary: #000000;
+  --knob: #000000;
+  --check-tick: #000000;
+
+  --thumb-paper: #ffffff;
+
+}
+
+/* --------------------------------------------------------------------------
+   Contract, from the active palette
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme] {
+  --desk: var(--bg-900);
+  --paper: var(--bg-800);
+  --paper-2: var(--bg-700);
+  --paper-3: var(--bg-600);
+
+  --rule: var(--line-100);
+  --rule-2: color-mix(in srgb, var(--line-100), var(--line-200));
+  --rule-3: var(--line-200);
+  --rule-strong: var(--line-200);
+
+  --ink-2: var(--ink-muted);
+  --ink-3: var(--ink-subtle);
+
+  --primary: var(--brand-600);
+  --primary-hover: var(--brand-500);
+  --focus: var(--brand-400);
+  --link: var(--brand-400);
+  --btn: var(--bg-700);
+  --btn-ink: var(--ink);
+  --btn-rule: var(--line-200);
+  --btn-hover: var(--bg-600);
+
+  --mark: color-mix(in srgb, var(--accent) 24%, var(--bg-800));
+  --mark-soft: color-mix(in srgb, var(--accent) 12%, var(--bg-800));
+  --mark-ink: var(--ink);
+  --mark-edge: var(--accent);
+  --progress: var(--brand-400);
+  --progress-tip: var(--accent);
+
+  --ok: var(--success);
+  --ok-soft: color-mix(in srgb, var(--success) 13%, transparent);
+  --warn: var(--warning);
+  --warn-soft: color-mix(in srgb, var(--warning) 13%, transparent);
+  --bad: var(--danger);
+  --bad-soft: color-mix(in srgb, var(--danger) 13%, transparent);
+  --dup: var(--violet);
+  --dup-soft: color-mix(in srgb, var(--violet) 14%, transparent);
+
+  --head-bg: var(--bg-700);
+  --head-rule: var(--line-200);
 
   --pop-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-  --sheet: #f4f5f2;
+  --sheet: var(--thumb-paper);
 }
 
-/* --------------------------------------------------------------------------
-   Maximo — Carbon g10: grey-10 page, white layers, grey-100 header,
-   interactive blue, square corners, compact grey-headed tables.
-   Carbon green and yellow fail AA as text on white, so status text uses
-   their text-safe steps (green 60, yellow 70); the brand hues go on
-   signals (dots, icons, bars).
-   -------------------------------------------------------------------------- */
-[data-theme="maximo"] {
-  color-scheme: light;
-
-  --font: "IBM Plex Sans", "Noto Sans Arabic", system-ui, sans-serif;
-  --font-code: "IBM Plex Mono", ui-monospace, monospace;
-  --r-1: 0;
-  --r-2: 0;
-  --r-3: 0;
-  --mark-shape: 0;
-
-  --desk: #f4f4f4;
-  --paper: #ffffff;
-  --paper-2: #f4f4f4;
-  --paper-3: #e8e8e8;
-
-  --rule: #e0e0e0;
-  --rule-2: #c6c6c6;
-  --rule-3: #8d8d8d;
-  --rule-strong: #c6c6c6;
-
-  --ink: #161616;
-  --ink-2: #525252;
-  --ink-3: #6f6f6f;
-
-  --primary: #0f62fe;
-  --primary-hover: #0050e6;
-  --on-primary: #ffffff;
-  --focus: #0f62fe;
-  --link: #0f62fe;
-  --btn: #393939;
-  --btn-ink: #ffffff;
-  --btn-rule: #393939;
-  --btn-hover: #4c4c4c;
-
-  --mark: #e0e0e0;
-  --mark-soft: #e0e0e0;
-  --mark-ink: #161616;
-  --mark-edge: #0f62fe;
-  --progress: #0f62fe;
-  --progress-tip: transparent;
-
-  --ok: #198038;
-  --ok-soft: #defbe6;
-  --warn: #8e6a00;
-  --warn-soft: #fcf4d6;
-  --bad: #da1e28;
-  --bad-soft: #fff1f1;
-  --dup: #8a3ffc;
-  --dup-soft: #f6f2ff;
-  --signal-ok: #24a148;
-  --signal-warn: #f1c21b;
-  --signal-bad: #da1e28;
-
-  --head-bg: #e0e0e0;
-  --head-rule: #e0e0e0;
-  --row-h: 32px;
-  --cell-px: 16px;
-
-  --pop-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-  --sheet: #ffffff;
-}
-
-/* grey-100 header: the bar re-declares the palette, so all inside follows */
-[data-theme="maximo"] .wk-bar {
-  color-scheme: dark;
-
-  --paper: #161616;
-  --paper-2: #262626;
-  --paper-3: #393939;
-  --rule: #393939;
-  --rule-2: #393939;
-  --rule-3: #6f6f6f;
-  --rule-strong: #525252;
-  --ink: #f4f4f4;
-  --ink-2: #c6c6c6;
-  --ink-3: #a8a8a8;
-  --primary: #f4f4f4;
-  --on-primary: #161616;
+[data-theme="daylight"] {
+  --pop-shadow: 0 14px 36px rgba(14, 26, 43, 0.18), 0 2px 6px rgba(14, 26, 43, 0.08);
 }
