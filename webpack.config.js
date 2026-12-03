@@ -86,6 +86,24 @@ module.exports = (environment = {}, argv = {}) => {
           })
       ),
 
+      // Static hosts (GitHub Pages) serve index.html at the site root; send it to the intake page.
+      new HtmlWebpackPlugin({
+        filename: 'index.html',
+        chunks: [],
+        inject: false,
+        templateContent: `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="0; url=document-intake.html">
+  <title>MaxData</title>
+  <script>location.replace('document-intake.html');</script>
+</head>
+<body><a href="document-intake.html">Open MaxData</a></body>
+</html>
+`,
+      }),
+
       new MiniCssExtractPlugin({
         filename: isProduction ? 'assets/css/[name].[contenthash:8].css' : 'assets/css/[name].css',
       }),
